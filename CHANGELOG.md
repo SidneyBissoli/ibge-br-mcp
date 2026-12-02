@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **A leitura do envelope para a telemetria passa a vir do `@sbissoli/mcp-telemetry` 0.1.0**
+  (mcp-br-commons): os sete servidores copiavam o mesmo `worker/src/envelope.ts`, e as cópias
+  divergiam. Ganha o PRAZO da leitura medido no senado em 01/12/2026: o `subscriptions/listen` do
+  protocolo 2026-07-28 deixa o stream aberto, e a leitura em `waitUntil` era cancelada pela
+  Cloudflare, perdendo a linha de telemetria. `worker/src/envelope.ts` vira adaptador (a regra de
+  classe daqui ligada ao pacote, mesmos nomes); os testes do envelope passam sem alteração. Só o
+  Worker muda.
+
 ### Fixed
 
 - A remoção de tags HTML do texto das notícias (`decodeHtmlEntities`) repete até estabilizar: uma passada só deixava uma tag inteira para trás quando ela vinha partida por outra (`<scr<b>ipt>`). Achado pelo code scanning (`js/incomplete-multi-character-sanitization`).
