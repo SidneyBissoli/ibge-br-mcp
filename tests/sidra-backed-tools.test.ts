@@ -152,12 +152,12 @@ describe("ibge_datasaude", () => {
   it("formats a known health indicator", async () => {
     mockFetch.mockResolvedValueOnce(mockResponse(sidraPop));
 
-    const result = await ibgeDatasaude({ indicador: "esperanca_vida", nivel_territorial: "3" });
+    const result = await ibgeDatasaude({ indicador: "fecundidade", nivel_territorial: "3" });
 
     expect(result.markdown).toContain("**Fonte:**");
     expect(result.markdown).toContain("São Paulo");
     const s = result.structured as Record<string, unknown>;
-    expect(s.indicador).toBe("esperanca_vida");
+    expect(s.indicador).toBe("fecundidade");
     expect(datasaudeOutputSchema.safeParse(result.structured).success).toBe(true);
   });
 
@@ -171,7 +171,7 @@ describe("ibge_datasaude", () => {
   it("distinguishes an empty result from an upstream failure", async () => {
     mockFetch.mockResolvedValueOnce(mockResponse([]));
 
-    const result = await ibgeDatasaude({ indicador: "esperanca_vida", nivel_territorial: "3" });
+    const result = await ibgeDatasaude({ indicador: "fecundidade", nivel_territorial: "3" });
 
     expect(result.markdown).toContain("Nenhum dado encontrado");
     expect(result.markdown).not.toContain("Código HTTP");
@@ -180,7 +180,7 @@ describe("ibge_datasaude", () => {
   it("surfaces an upstream error gracefully", async () => {
     mockFetch.mockRejectedValue(new Error("HTTP 500: Internal Server Error"));
 
-    const result = await ibgeDatasaude({ indicador: "esperanca_vida", nivel_territorial: "3" });
+    const result = await ibgeDatasaude({ indicador: "fecundidade", nivel_territorial: "3" });
 
     expect(result.markdown).toContain("Erro");
   });

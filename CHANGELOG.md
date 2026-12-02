@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`ibge_datasaude` nunca devolveu valor para `esperanca_vida` nem `mortalidade_infantil`.** A tabela 7362 é
+  a edição 2018 das Projeções da População: o período dela é a EDIÇÃO e o ano projetado (2000 a 2060) é a
+  classificação 1933. Sem a classificação, a fonte responde ".." em toda célula — e as duas tools ainda
+  traziam as duas variáveis juntas. Agora cada uma pede a sua variável (2503, 1940) e lê `periodo` como o ano
+  projetado ("last" = o ano corrente; lista "2020,2030"; "all"), com aviso de que é projeção, não dado
+  observado; ano fora do intervalo é erro que diz o intervalo. Medido ao vivo: Brasil 2026 = 77,98 anos;
+  DF 2010 = 11,99‰ e 2030 = 8,11‰. Os outros sete indicadores de saúde foram conferidos e devolvem valor.
+- **Coluna do SIDRA com rótulo repetido apagava a anterior no resultado estruturado** (`sidraRecords`): na
+  7362, o "Ano" da classificação sobrescrevia o "Ano" do período. O rótulo repetido ganha contador: "Ano (2)".
+
+### Fixed
+
 - **`ibge_vizinhos` listava os 10 primeiros municípios do ESTADO, não os da mesorregião.** A "mesma mesorregião"
   era decidida pelos 4 primeiros dígitos do código, que não codificam mesorregião (UF + sequência): os
   "vizinhos" de Rio Branco incluíam Cruzeiro do Sul e Mâncio Lima, no Vale do Juruá. Agora o critério é o

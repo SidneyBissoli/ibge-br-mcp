@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { IBGE_API } from "../types.js";
-import { CACHE_TTL } from "../cache.js";
+import { CACHE_TTL, cacheKey, cachedFetch } from "../cache.js";
 import { fetchSidra } from "../sidra-agregados.js";
 import { porQueVazio, provenienciaDoVazio } from "./sidra.js";
 import { withMetrics } from "../metrics.js";
@@ -40,6 +40,13 @@ export const INDICADORES_SAUDE: Record<
   {
     tabela: string;
     variaveis?: string;
+    /**
+     * The table's period is the projection EDITION and the projected year is a classification
+     * (table 7362: period 2018, classification 1933 "Ano" = 2000…2060). Without the
+     * classification the API answers ".." for every cell: until 2026-12-02 both indicators
+     * below never returned a value, and each returned both variables.
+     */
+    anoProjetado?: { classificacao: string; edicao: string };
     nome: string;
     descricao: string;
     fonte: string;
@@ -47,15 +54,19 @@ export const INDICADORES_SAUDE: Record<
 > = {
   mortalidade_infantil: {
     tabela: "7362",
+    variaveis: "1940",
+    anoProjetado: { classificacao: "1933", edicao: "2018" },
     nome: "Mortalidade Infantil",
-    descricao: "Taxa de mortalidade infantil (por mil nascidos vivos)",
-    fonte: "IBGE - Projeções da População",
+    descricao: "Taxa de mortalidade infantil (por mil nascidos vivos), projetada",
+    fonte: "IBGE - Projeções da População (edição 2018)",
   },
   esperanca_vida: {
     tabela: "7362",
+    variaveis: "2503",
+    anoProjetado: { classificacao: "1933", edicao: "2018" },
     nome: "Esperança de Vida",
-    descricao: "Esperança de vida ao nascer",
-    fonte: "IBGE - Projeções da População",
+    descricao: "Esperança de vida ao nascer, projetada",
+    fonte: "IBGE - Projeções da População (edição 2018)",
   },
   nascidos_vivos: {
     tabela: "2612",
@@ -123,7 +134,9 @@ export const datasaudeSchema = z.object({
     .string()
     .optional()
     .default("last")
-    .describe("Período: 'last', 'all', ou ano específico"),
+    .describe(
+      "Período: 'last', 'all', ou ano específico. Em mortalidade_infantil e esperanca_vida é o ano PROJETADO (2000 a 2060, projeções de 2018; 'last' = o ano corrente; aceita lista '2020,2030')"
+    ),
   formato: z.enum(["tabela", "json"]).optional().default("tabela").describe("Formato de saída"),
   campos: z
     .string()
@@ -204,12 +217,31 @@ export async function ibgeDatasaude(input: DatasaudeInput): Promise<StructuredTo
     };
 
     try {
+      // Projection tables: the requested period is the projected YEAR (a classification); the
+      // table's own period is the edition.
+      let classificacao: string | undefined;
+      let notaProjecao = "";
+      if (indicadorInfo.anoProjetado) {
+        const r = await anosProjetados(
+          indicadorInfo.tabela,
+          indicadorInfo.anoProjetado.classificacao,
+          input.periodo ?? "last"
+        );
+        if (!r.ok) return erroContrato(r.erro);
+        classificacao = `${indicadorInfo.anoProjetado.classificacao}/${r.categorias}`;
+        notaProjecao =
+          `> **Projeção, não dado observado:** edição ${indicadorInfo.anoProjetado.edicao} das ` +
+          `Projeções da População do IBGE, ano projetado ${r.rotulo}.\n\n`;
+      }
+
       // Build SIDRA query
       const caminho = buildSidraPath(
         indicadorInfo.tabela,
         nivel,
         input.localidade ?? "all",
-        input.periodo ?? "last"
+        indicadorInfo.anoProjetado ? "last" : (input.periodo ?? "last"),
+        indicadorInfo.variaveis,
+        classificacao
       );
 
       // Pela API de Agregados v3 (ver src/sidra-agregados.ts), cache curto.
@@ -263,6 +295,7 @@ export async function ibgeDatasaude(input: DatasaudeInput): Promise<StructuredTo
         let cabecalho = `## ${indicadorInfo.nome}\n\n`;
         cabecalho += `**Descrição:** ${indicadorInfo.descricao}\n`;
         cabecalho += `**Fonte:** ${indicadorInfo.fonte}\n\n`;
+        cabecalho += notaProjecao;
 
         const dados = sidraRecords(data);
         const resultado = estatisticasSidra(dados, {
@@ -298,7 +331,7 @@ export async function ibgeDatasaude(input: DatasaudeInput): Promise<StructuredTo
           filtered,
           indicadorInfo,
           input,
-          notaUnidadesRemovidas(unidades, registrosFiltrados.colunas)
+          notaProjecao + notaUnidadesRemovidas(unidades, registrosFiltrados.colunas)
         ),
         structured: { ...meta, ...registrosFiltrados, unidades },
         provenance: proveniencia({ dataVintage }),
@@ -320,14 +353,74 @@ function buildSidraPath(
   tabela: string,
   nivel: string,
   localidade: string,
-  periodo: string
+  periodo: string,
+  variaveis = "allxp",
+  classificacao?: string
 ): string {
   let path = `/t/${tabela}`;
   path += `/n${nivel}/${localidade}`;
-  path += `/v/allxp`;
+  path += `/v/${variaveis}`;
   path += `/p/${periodo}`;
+  if (classificacao) path += `/c${classificacao}`;
 
   return path;
+}
+
+/** First and last projected year of a projection table (fixed by the 2018 edition; checked against the metadata at run time). */
+type AnosProjetados =
+  { ok: true; categorias: string; rotulo: string } | { ok: false; erro: string };
+
+/**
+ * Projected years → category ids of the classification, read from the table's metadata (24 h;
+ * ids are not sequential: 2000 = 116338, 2001 = 116336…). Resolving a name to a code is not a
+ * provenance part. 'last' = the current calendar year, clamped to the projected range.
+ */
+async function anosProjetados(
+  tabela: string,
+  classificacao: string,
+  periodo: string
+): Promise<AnosProjetados> {
+  const url = `${IBGE_API.AGREGADOS}/${tabela}/metadados`;
+  const meta = await cachedFetch<{
+    classificacoes?: Array<{
+      id: number | string;
+      categorias?: Array<{ id: number; nome: string }>;
+    }>;
+  }>(url, cacheKey(url), CACHE_TTL.STATIC);
+  const cats = meta?.classificacoes?.find((c) => String(c.id) === classificacao)?.categorias ?? [];
+  const porAno = new Map(cats.map((c) => [c.nome.trim(), String(c.id)]));
+  const anos = [...porAno.keys()].filter((a) => /^\d{4}$/.test(a)).sort();
+  if (anos.length === 0) {
+    return { ok: false, erro: `A tabela ${tabela} não publicou a lista de anos projetados.` };
+  }
+  const primeiro = anos[0] ?? "";
+  const ultimo = anos[anos.length - 1] ?? "";
+  const pedido = periodo.trim().toLowerCase();
+  if (pedido === "all") return { ok: true, categorias: "all", rotulo: `${primeiro} a ${ultimo}` };
+  let pedidos: string[];
+  if (pedido === "last") {
+    const corrente = new Date().getUTCFullYear();
+    pedidos = [String(Math.min(Math.max(corrente, Number(primeiro)), Number(ultimo)))];
+  } else {
+    pedidos = pedido
+      .split(",")
+      .map((p) => p.trim())
+      .filter(Boolean);
+  }
+  const fora = pedidos.filter((a) => !porAno.has(a));
+  if (fora.length > 0) {
+    return {
+      ok: false,
+      erro:
+        `Ano projetado inválido: ${fora.join(", ")}. A tabela ${tabela} projeta de ${primeiro} a ` +
+        `${ultimo} — use um ano nesse intervalo, uma lista ("2020,2030"), "last" (o ano corrente) ou "all".`,
+    };
+  }
+  return {
+    ok: true,
+    categorias: pedidos.map((a) => porAno.get(a) ?? "").join(","),
+    rotulo: pedidos.join(", "),
+  };
 }
 
 function listHealthIndicators(): string {

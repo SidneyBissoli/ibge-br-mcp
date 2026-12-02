@@ -505,8 +505,8 @@ const CASOS: Caso[] = [
     args: { municipio: "3550308" },
   },
 
-  { nome: "ibge_datasaude", cobre: "indicador de saúde", mock: um(sidraPop), args: { indicador: "esperanca_vida" } },
-  { nome: "ibge_datasaude", cobre: "com unidade e variável", mock: um(sidraComUnidade), args: { indicador: "esperanca_vida", campos: "Valor" } },
+  { nome: "ibge_datasaude", cobre: "indicador de saúde", mock: um(sidraPop), args: { indicador: "fecundidade" } },
+  { nome: "ibge_datasaude", cobre: "com unidade e variável", mock: um(sidraComUnidade), args: { indicador: "fecundidade", campos: "Valor" } },
 
   { nome: "ibge_paises", cobre: "país completo", mock: um([paisBrasil]), args: {} },
   { nome: "ibge_paises", cobre: "país sem localizacao", mock: um([paisMagro]), args: {} },
