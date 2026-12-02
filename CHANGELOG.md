@@ -7,31 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Fixed
+## [5.12.0] - 2026-12-02
 
-- **`ibge_datasaude` em `formato: "json"` omitia o aviso de projeção** (e a nota de unidades removidas por
-  `campos`): o ramo JSON retornava antes das notas. Achado pelo gravador da camada 3, que recusou gravar o caso.
-
-### Internal
-
-- **Quatro camadas de teste por ferramenta** (`@sbissoli/mcp-tool-tests` 0.2.0): uma tabela de casos com conteúdo
-  conferido (`tests/support/tool-cases.ts`, 23 tools), reprodução das respostas gravadas da fonte no `npm test`
-  com portão de tamanho, a mesma tabela ao vivo no cron semanal, guarda de cobertura derivada do `tools/list` e
-  avaliação de respostas pelo `@sbissoli/mcp-evals/answers` 0.3.0 (`npm run eval:answers`, 23/23 em produção).
-  `search`/`fetch` ganharam consulta de seleção (4a). A sonda que escolheu os argumentos achou os cinco defeitos
-  consertados na 5.11.1 e na 5.11.2.
-
-### Fixed
-
-- **`ibge_datasaude` nunca devolveu valor para `esperanca_vida` nem `mortalidade_infantil`.** A tabela 7362 é
-  a edição 2018 das Projeções da População: o período dela é a EDIÇÃO e o ano projetado (2000 a 2060) é a
-  classificação 1933. Sem a classificação, a fonte responde ".." em toda célula — e as duas tools ainda
-  traziam as duas variáveis juntas. Agora cada uma pede a sua variável (2503, 1940) e lê `periodo` como o ano
-  projetado ("last" = o ano corrente; lista "2020,2030"; "all"), com aviso de que é projeção, não dado
-  observado; ano fora do intervalo é erro que diz o intervalo. Medido ao vivo: Brasil 2026 = 77,98 anos;
-  DF 2010 = 11,99‰ e 2030 = 8,11‰. Os outros sete indicadores de saúde foram conferidos e devolvem valor.
-- **Coluna do SIDRA com rótulo repetido apagava a anterior no resultado estruturado** (`sidraRecords`): na
-  7362, o "Ano" da classificação sobrescrevia o "Ano" do período. O rótulo repetido ganha contador: "Ano (2)".
+Primeira publicação desde a 5.11.0. Reúne a 5.11.1 e a 5.11.2, numeradas e postas no Worker mas nunca publicadas no npm, renumeradas para 5.12.0: as descrições de `periodo` (`ibge_datasaude`), `raio` e `vizinhos` (`ibge_vizinhos`) mudaram, e pela convenção do repositório superfície publicada nova é versão minor.
 
 ### Fixed
 
@@ -47,6 +25,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   período não existe: o SIDRA responde só o cabeçalho, e a guarda antiga (`data.length === 0`) não pegava. Agora
   dizem que a tabela não publica o período e quais ela tem, como o `ibge_sidra` já fazia (ex.: `esperanca_vida`
   só tem 2018). Achados pela sonda das 23 tools do plano de quatro camadas de teste (02/12/2026).
+- **`ibge_datasaude` nunca devolveu valor para `esperanca_vida` nem `mortalidade_infantil`.** A tabela 7362 é
+  a edição 2018 das Projeções da População: o período dela é a EDIÇÃO e o ano projetado (2000 a 2060) é a
+  classificação 1933. Sem a classificação, a fonte responde ".." em toda célula — e as duas tools ainda
+  traziam as duas variáveis juntas. Agora cada uma pede a sua variável (2503, 1940) e lê `periodo` como o ano
+  projetado ("last" = o ano corrente; lista "2020,2030"; "all"), com aviso de que é projeção, não dado
+  observado; ano fora do intervalo é erro que diz o intervalo. Medido ao vivo: Brasil 2026 = 77,98 anos;
+  DF 2010 = 11,99‰ e 2030 = 8,11‰. Os outros sete indicadores de saúde foram conferidos e devolvem valor.
+- **Coluna do SIDRA com rótulo repetido apagava a anterior no resultado estruturado** (`sidraRecords`): na
+  7362, o "Ano" da classificação sobrescrevia o "Ano" do período. O rótulo repetido ganha contador: "Ano (2)".
+- **`ibge_datasaude` em `formato: "json"` omitia o aviso de projeção** (e a nota de unidades removidas por
+  `campos`): o ramo JSON retornava antes das notas. Achado pelo gravador da camada 3, que recusou gravar o caso.
+- A remoção de tags HTML do texto das notícias (`decodeHtmlEntities`) repete até estabilizar: uma passada só deixava uma tag inteira para trás quando ela vinha partida por outra (`<scr<b>ipt>`). Achado pelo code scanning (`js/incomplete-multi-character-sanitization`).
 
 ### Changed
 
@@ -58,13 +48,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   classe daqui ligada ao pacote, mesmos nomes); os testes do envelope passam sem alteração. Só o
   Worker muda.
 
-### Fixed
-
-- A remoção de tags HTML do texto das notícias (`decodeHtmlEntities`) repete até estabilizar: uma passada só deixava uma tag inteira para trás quando ela vinha partida por outra (`<scr<b>ipt>`). Achado pelo code scanning (`js/incomplete-multi-character-sanitization`).
-
 ### Security
 
 - Os workflows `ci`, `integration`, `mcpscore` e `publish` declaram `permissions: contents: read` no topo (code scanning, `actions/missing-workflow-permissions`).
+
+### Internal
+
+- **Quatro camadas de teste por ferramenta** (`@sbissoli/mcp-tool-tests` 0.2.0): uma tabela de casos com conteúdo
+  conferido (`tests/support/tool-cases.ts`, 23 tools), reprodução das respostas gravadas da fonte no `npm test`
+  com portão de tamanho, a mesma tabela ao vivo no cron semanal, guarda de cobertura derivada do `tools/list` e
+  avaliação de respostas pelo `@sbissoli/mcp-evals/answers` 0.3.0 (`npm run eval:answers`, 23/23 em produção).
+  `search`/`fetch` ganharam consulta de seleção (4a). A sonda que escolheu os argumentos achou os cinco defeitos
+  consertados na 5.11.1 e na 5.11.2.
 
 ## [5.11.0] - 2026-10-27
 
@@ -158,7 +153,7 @@ no Brasil com a 5.9.0).
 
 - **`ibge_paises tipo='detalhes'`: valor e ano dos indicadores.** A API de Países devolve a
   série como LISTA de objetos de uma chave (`[{"-": null}, {"1990": "3117.74"},
-  {"1990-1995": null}, …, {"2023": "10294.87"}]`) e o código a lia como objeto: o "último
+{"1990-1995": null}, …, {"2023": "10294.87"}]`) e o código a lia como objeto: o "último
   ano" era o índice "9" e o valor, o objeto inteiro. Agora vale o último ponto publicado, na
   ordem da fonte, ignorando nulos e a abertura `"-"`; um período em faixa ("2021-2023") vale
   como período, e o valor fica como texto da fonte (há `"<2.5"`). Indicador sem valor algum
@@ -408,6 +403,7 @@ Só dependências: SDK do MCP 2.1.0 → 2.3.0 na raiz e `agents` 0.24.0 →
 superfície passou sem regravar).
 
 ### Security
+
 - **GHSA-6qxp-vccf-f47h (high) em `@modelcontextprotocol/client`
   2.0.0–2.1.0** ("OAuth client could send credentials to an authorization
   server chosen by the MCP server"): o `client` sobe a 2.3.0. Aqui ele é
@@ -418,6 +414,7 @@ superfície passou sem regravar).
   desenvolvimento.
 
 ### Changed
+
 - **`@modelcontextprotocol/server` 2.1.0 → 2.3.0** e, no Worker,
   **`agents` 0.24.0 → 0.26.0**, `wrangler` 4.147.0. O `agents` ainda declara
   o SDK 2.0.0 como peer exato; com `legacy-peer-deps` o Worker resolve a
@@ -425,13 +422,13 @@ superfície passou sem regravar).
   antes do merge. Junto: `@sbissoli/mcp-evals` 0.2.1, eslint 10.12,
   vitest 5.0.3 (desenvolvimento).
 
-
 Proveniência 0.3.0 (contrato v1.2) no tempo 1: o `outputSchema` declara a
 chave opcional `field_sources`; nenhuma resposta muda; ligar a 1.2 é o
 tempo 2. Inclui também o que estava em [Unreleased] desde a 5.5.1 (server
 card e contrato de saída com forma de cliente, abaixo).
 
 ### Changed
+
 - **`@sbissoli/mcp-provenance` 0.2.0 → 0.3.0 e `@sbissoli/mcp-upstream`
   0.3.0 → 0.4.0.** A 0.3.0 continua EMITINDO a versão 1.1 do contrato por
   padrão, byte a byte o que a 0.2.0 emitia: o servidor não passa
@@ -490,6 +487,7 @@ Só documentação e empacotamento: nenhuma tool, recurso, prompt ou esquema
 mudou; a superfície é a da 5.5.0.
 
 ### Fixed
+
 - **A página do pacote no npm mostrava o README em português.** O npm empacota
   SEMPRE todo `README*` da raiz, ignorando o campo `files` (aqui só `dist`) —
   até a negação `!README.pt-BR.md` é ignorada —, e entre os dois o registro
@@ -509,6 +507,7 @@ telemetria do canal hospedado e uma trava de CI que agora afirma, por teste
 (`surface.lock.json`), o que mudou.
 
 ### Changed
+
 - **`search` e `fetch` recusam parâmetro que não existe, nomeando a chave.**
   Eram as duas únicas tools fora da regra de 11/09/2026 (toda tool publica
   `additionalProperties: false`): o contrato Deep Research é da OpenAI e quem
@@ -521,20 +520,22 @@ telemetria do canal hospedado e uma trava de CI que agora afirma, por teste
   chave. Ninguém que mande só `query`/`id` percebe diferença.
 
 ### Added
+
 - **Impressão digital da superfície: mudou sem subir a versão = build vermelho
   e deploy recusado** (`@sbissoli/mcp-surface`). `surface.lock.json` trava o
   sha256 de `initialize` (instructions, capabilities, identidade sem a versão)
-  + tools/resources/templates/prompts do `createServer` e, numa segunda seção,
-  QUAIS MÉTODOS RESPONDEM SEM TOKEN em `/mcp` e na rota privada, com e sem
-  `API_KEY`. `worker/tests/surface-lock.test.ts` prova ainda que o servidor
-  que o Worker monta À PARTE serve a mesma superfície do stdio. O
-  `deploy-worker.yml` passou a rodar as suítes da raiz e do worker ANTES do
-  wrangler (até aqui só checava tipos) e termina conferindo o endpoint no ar
-  contra a trava (`mcp-surface verificar`). Replay das versões publicadas em
-  `baselines/replay-2026-10-02.md`. Proposta de um leitor (dev.to, 3g5m4 e
-  3g607); molde no bcb-br-mcp.
+  - tools/resources/templates/prompts do `createServer` e, numa segunda seção,
+    QUAIS MÉTODOS RESPONDEM SEM TOKEN em `/mcp` e na rota privada, com e sem
+    `API_KEY`. `worker/tests/surface-lock.test.ts` prova ainda que o servidor
+    que o Worker monta À PARTE serve a mesma superfície do stdio. O
+    `deploy-worker.yml` passou a rodar as suítes da raiz e do worker ANTES do
+    wrangler (até aqui só checava tipos) e termina conferindo o endpoint no ar
+    contra a trava (`mcp-surface verificar`). Replay das versões publicadas em
+    `baselines/replay-2026-10-02.md`. Proposta de um leitor (dev.to, 3g5m4 e
+    3g607); molde no bcb-br-mcp.
 
 ### Fixed
+
 - **Falha da origem gravada com a classe errada na telemetria.** Medido em
   30/09/2026 rodando o classificador sobre o texto que `parseHttpError` monta:
   rede ("fetch failed"), abort, 403 e corpo HTML em 200 caíam em `outro`, e o
@@ -569,6 +570,7 @@ telemetria do canal hospedado e uma trava de CI que agora afirma, por teste
   v1.1 acrescentou).
 
 ### Security
+
 - `brace-expansion` 5.0.9 → 5.0.12 (GHSA-q2hr-2g5m-vwhr, GHSA-qhr7-859c-m2p7,
   GHSA-6j4f-fj2g-mc7p). Transitiva só de desenvolvimento (eslint); não chega
   ao pacote publicado.
@@ -576,10 +578,11 @@ telemetria do canal hospedado e uma trava de CI que agora afirma, por teste
 ## [5.4.0] - 2026-09-27
 
 ### Added
+
 - **Diagnóstico de origem na proveniência (contrato v1.1): o bloco ganha
   `retrieval`.** Até aqui a proveniência dizia de onde e quando cada número
-  veio (`retrieved_at` real, `served_from_cache`) e calava sobre *com que
-  dificuldade*: um sucesso obtido depois de duas respostas anômalas da fonte
+  veio (`retrieved_at` real, `served_from_cache`) e calava sobre _com que
+  dificuldade_: um sucesso obtido depois de duas respostas anômalas da fonte
   era indistinguível de um sucesso na primeira tentativa. Agora toda resposta
   traz `retrieval: { requests, attempts, anomalies[], unstable }` —
   quantas idas à API do IBGE a chamada fez, quantas tentativas somou e que
@@ -593,6 +596,7 @@ telemetria do canal hospedado e uma trava de CI que agora afirma, por teste
   item de sessão longa do roadmap.
 
 ### Changed
+
 - **A ida à origem é do `@sbissoli/mcp-upstream` (0.3.0), o fetch comum do
   portfólio.** `src/retry.ts` deixa de ter o próprio laço de retry: o pacote
   classifica (status, timeout, rede, corpo), e o servidor decide — os números
@@ -621,6 +625,7 @@ telemetria do canal hospedado e uma trava de CI que agora afirma, por teste
   `retrieval`. Ficha do LobeHub regenerada.
 
 ### Removed
+
 - `RETRY_PRESETS.AGGRESSIVE` (6 retries até 30 s): nada usava, e não cabia no
   orçamento total de uma ida. `isRetryableStatus` e `calculateDelay` saem com
   o laço que os usava (o backoff é do pacote).
@@ -631,6 +636,7 @@ Numerada em 22/09 e publicada em 25/09: a tag leva o branch inteiro, então
 esta seção cobre tudo desde a 5.2.0.
 
 ### Fixed
+
 - **A recusa de esquema não era contada — nem como chamada nem como erro
   (só o Worker; o canal stdio não muda).** A reconciliação entre o hook de
   tools e a camada HTTP era por status e supunha que 200 implica hook gravado;
@@ -644,13 +650,13 @@ esta seção cobre tudo desde a 5.2.0.
   padrão COMECE uma palavra. Remedido nas 1.332 subclasses da CNAE em
   22/09/2026, e cada linha que encolheu só perdeu falso positivo:
 
-  | busca | antes | agora | o que saiu |
-  |---|---|---|---|
-  | `moveis` | 30 | **17** | `FABRICAÇÃO DE AUTOMÓVEIS` — quem pedia móveis recebia carro |
-  | `reparacao` | 58 | **49** | `PREPARAÇÃO DE TERRENO`, `PREPARAÇÃO DO LEITE` |
-  | `producao` | 49 | **44** | `REPRODUÇÃO DE SOM`, `REPRODUÇÃO DE VÍDEO` |
-  | `locacao` | 10 | **9** | `COLOCAÇÃO DE PIERCING` |
-  | `uber` | 1 | **0** | `…RAÍZES, TUBÉRCULOS…` — era o único, e era errado |
+  | busca       | antes | agora  | o que saiu                                                   |
+  | ----------- | ----- | ------ | ------------------------------------------------------------ |
+  | `moveis`    | 30    | **17** | `FABRICAÇÃO DE AUTOMÓVEIS` — quem pedia móveis recebia carro |
+  | `reparacao` | 58    | **49** | `PREPARAÇÃO DE TERRENO`, `PREPARAÇÃO DO LEITE`               |
+  | `producao`  | 49    | **44** | `REPRODUÇÃO DE SOM`, `REPRODUÇÃO DE VÍDEO`                   |
+  | `locacao`   | 10    | **9**  | `COLOCAÇÃO DE PIERCING`                                      |
+  | `uber`      | 1     | **0**  | `…RAÍZES, TUBÉRCULOS…` — era o único, e era errado           |
 
   Nos 9.336 agregados do SIDRA a mesma regra tira `idade` de dentro de
   `atividade`. O casamento por PREFIXO de palavra continua — é o que faz o
@@ -661,6 +667,7 @@ esta seção cobre tudo desde a 5.2.0.
   biblioteca, valia para os cinco servidores que a usam, e foi consertada lá.
 
 ### Changed
+
 - Superfície **inalterada** contra `baselines/surface-stdio-5.2.0.json` — a
   mudança é de comportamento da busca, não de contrato.
 - **A ficha do LobeHub passa a ser derivada da superfície e presa por
@@ -675,6 +682,7 @@ esta seção cobre tudo desde a 5.2.0.
 ## [5.2.0] - 2026-09-22
 
 ### Fixed
+
 - **`ibge_cnae(busca=...)` respondia com a palavra que a CNAE usa, e ninguém
   escreve assim.** `busca="software"` devolvia UM resultado, e era o errado:
   `1830003 REPRODUÇÃO DE SOFTWARE EM QUALQUER SUPORTE` — prensar mídia. As três
@@ -706,6 +714,7 @@ esta seção cobre tudo desde a 5.2.0.
   grupos, classes e subclasses, então par nenhum REMOVE resultado — só acrescenta.
 
 ### Added
+
 - `ibge_cnae` ganha, no modo de busca, `busca.encontrados` (quantas atividades
   casam o termo no catálogo inteiro) e `busca.notas_vocabulario` (opcional,
   presente quando o termo foi traduzido). `busca.total` continua sendo o que
@@ -722,6 +731,7 @@ esta seção cobre tudo desde a 5.2.0.
   próxima vez que alguém a ampliar.
 
 ### Changed
+
 - **Superfície** (diff contra `baselines/surface-stdio-5.1.0.json`): três
   diferenças, todas em `ibge_cnae`, todas deliberadas — a descrição de `busca`
   no `inputSchema`, e os campos `encontrados` (obrigatório) e
@@ -734,6 +744,7 @@ esta seção cobre tudo desde a 5.2.0.
   e reparação de veículos automotores") e comércio eletrônico (4790-3).
 
 ### Notes
+
 - **`oficina` ficou de fora da tabela, medindo.** OR de "manutenção e reparação"
   com "veículos automotores" casa 63 subclasses, entre elas 12 de FABRICAÇÃO de
   peças e o comércio varejista de combustíveis; "veículos automotores" sozinho
@@ -762,11 +773,12 @@ esta seção cobre tudo desde a 5.2.0.
 ## [5.1.2] - 2026-09-22
 
 ### Fixed
+
 - **`ibge_cnae` estourava `TypeError` no próprio código que devolve.** Medido e
   reproduzido em produção em 22/09/2026: `ibge_cnae(codigo="47211")` respondia
   `Cannot read properties of undefined (reading 'divisao')`. O valor "47211" é
   o que a hierarquia da própria ferramenta emite (`{"nivel":"Classe",
-  "id":"47211"}`), então realimentar a saída da tool quebrava a tool. A cadeia:
+"id":"47211"}`), então realimentar a saída da tool quebrava a tool. A cadeia:
   o ramo de classe fazia `normalized.slice(0, 4)` e pedia `/cnae/classes/4721`,
   mas **o id de classe da CNAE tem cinco dígitos** (os quatro da classe mais o
   verificador); a API respondia `[]` com HTTP 200; o array atravessava a camada
@@ -802,6 +814,7 @@ esta seção cobre tudo desde a 5.2.0.
   `classifyError` fica intacta para o erro que nós escrevemos.
 
 ### Changed
+
 - Fixtures de `tests/cnae.test.ts` passam a usar os ids REAIS da CNAE 2.0
   (classe `62015`, subclasse `6201501`), conferidos contra a API. As antigas
   (`"6201"`, `"6201-5/01"`) eram formas que a fonte não emite, e eram elas que
@@ -813,6 +826,7 @@ esta seção cobre tudo desde a 5.2.0.
 ## [5.1.1] - 2026-09-16
 
 ### Changed
+
 - **A mecânica do vocabulário da pergunta sobe para `@sbissoli/mcp-search` 0.5.0.**
   `src/vocabulario.ts` fica só com a tabela medida e os nomes de sempre (em
   português); normalização, AND por palavra, stopwords, singular, nota e ponta
@@ -824,6 +838,7 @@ esta seção cobre tudo desde a 5.2.0.
 ## [5.1.0] - 2026-09-16
 
 ### Fixed
+
 - **`ibge_sidra_tabelas` devolvia ZERO quando a palavra do usuário não era a
   do IBGE — e também quando era, sem acento.** A busca casava o que o usuário
   escreveu contra o nome do agregado por substring contígua, sem normalizar:
@@ -863,6 +878,7 @@ esta seção cobre tudo desde a 5.2.0.
   `notas_vocabulario` (opcional).
 
 ### Changed
+
 - **Telemetria: sessão e cliente (blobs 9 e 10).** O servidor passa a emitir
   `Mcp-Session-Id` (UUID v4 aleatório) na resposta ao `initialize` e a gravar,
   em cada linha da telemetria, o id que o cliente devolve — o elo que faltava
@@ -884,11 +900,12 @@ esta seção cobre tudo desde a 5.2.0.
 ## [5.0.1] - 2026-09-16
 
 ### Fixed
+
 - **O SIDRA emudeceu: `apisidra.ibge.gov.br` passou a responder 403 a todo
   cliente que não é navegador.** Medido em 16/09/2026: entre o último smoke
   verde (14/09, 22:11 UTC) e o primeiro vermelho (16/09, 01:12 UTC) o IBGE pôs
   o host atrás de um desafio gerenciado do Cloudflare (`cf-mitigated:
-  challenge`, a página "Just a moment..."); 60 de 60 requisições feitas com o
+challenge`, a página "Just a moment..."); 60 de 60 requisições feitas com o
   `fetch` do Node voltaram 403, com qualquer User-Agent, da produção, do CI e
   do laptop. Seis ferramentas liam o SIDRA por lá (`ibge_sidra`, `ibge_censo`,
   `ibge_comparar`, `ibge_datasaude`, `ibge_indicadores` e a população de
@@ -913,6 +930,7 @@ esta seção cobre tudo desde a 5.2.0.
 ## [5.0.0] - 2026-09-11
 
 ### Fixed
+
 - **`agruparPor` exigia adivinhar o rótulo exato da coluna, e recusava quem
   errasse o nome.** Medido em 11/09/2026: `ibge_sidra` era a ferramenta com
   mais erro do servidor (42% em 60 chamadas na janela de quatro semanas do
@@ -963,9 +981,9 @@ esta seção cobre tudo desde a 5.2.0.
   esquema é respondido pelo SDK antes do callback e não aparece na telemetria —
   troca-se visibilidade por prevenção.
 - **`ibge_sidra` voltava vazio sem dizer por quê.** `tabela=6579,
-  nivel_territorial=3, periodos=2023` — população por UF em 2023, a pergunta
+nivel_territorial=3, periodos=2023` — população por UF em 2023, a pergunta
   mais natural que existe — respondia `totalRegistros: 0` e nada mais, e no
-  modo estatísticas morria acusando *marcador de ausência do SIDRA* que não
+  modo estatísticas morria acusando _marcador de ausência do SIDRA_ que não
   existia. A causa estava a uma chamada de distância: a tabela 6579 não publica
   2023, porque a série de estimativas pula os anos de Censo e de Contagem
   (2007, 2010, 2022, 2023). Agora a resposta nomeia o período ausente e lista,
@@ -984,7 +1002,7 @@ esta seção cobre tudo desde a 5.2.0.
 - **`ibge_malhas` falhava 100% das vezes, desde sempre.** A ferramenta falava o
   vocabulário da API de malhas **v2** (`resolucao=0..5`, `qualidade=1..4`)
   apontando para a **v3**, que responde `400 O parâmetro qualidade aceita
-  apenas UM dos seguintes valores: minima, intermediaria ou maxima`. Como
+apenas UM dos seguintes valores: minima, intermediaria ou maxima`. Como
   `qualidade` ia em toda chamada com o default `"4"`, nenhuma chamada de
   GeoJSON/TopoJSON podia dar certo — e o caminho SVG, que não chama a API,
   devolvia ao usuário uma URL que também dava 400. Agora `qualidade` aceita as
@@ -999,6 +1017,7 @@ esta seção cobre tudo desde a 5.2.0.
 - **`tipo="distritos"` saiu do esquema**: esse nível não existe na v3 (404).
 
 ### Changed
+
 - **`ibge_malhas_tema` foi repontado para o WFS do IBGE Geosserviços, a única
   fonte que publica esses recortes.** A ferramenta anunciava sete temas
   (biomas, Amazônia Legal, semiárido, zona costeira, faixa de fronteira,
@@ -1028,6 +1047,7 @@ esta seção cobre tudo desde a 5.2.0.
   da fonte: a descrição antiga afirmava `2 = Cerrado` e na camada 2 é Caatinga.
 
 ### Added
+
 - `tests/malhas-tema-contract.integration.test.ts` — contrato dos sete recortes
   contra o WFS real, no mesmo cron semanal: cada camada ainda existe e responde,
   cada campo declarado é campo de verdade (é ele que vai no `propertyName`, e um
@@ -1067,6 +1087,7 @@ Entrega as duas ferramentas que o Deep Research do ChatGPT exige — `search` e
 um defeito de formatação que o documento de município expôs em quatro tools.
 
 ### Added
+
 - **`search` e `fetch` (contrato Deep Research do ChatGPT).** ChatGPT deep
   research, company knowledge e os workflows de pesquisa da API Responses só
   usam um servidor MCP que exponha exatamente essas duas tools, com esse
@@ -1084,19 +1105,20 @@ um defeito de formatação que o documento de município expôs em quatro tools.
   panorama no Cidades@) e os indicadores conhecidos de `ibge_indicadores`
   (`ind:<chave>`). `fetch` renderiza com as tools reais — metadados da tabela
   (`ibge_sidra_metadados`), hierarquia + população estimada (`ibge_localidade`
-  + `ibge_sidra` 6579) e série do indicador (`ibge_indicadores`) — e reutiliza
-  o bloco de proveniência delas nos canais `structuredContent` e `_meta`.
-  Título pt-BR, description em inglês dizendo que existem para o contrato e
-  apontando para as `ibge_*`, mesmas annotations somente-leitura e mesma
-  telemetria. Superfície: 23 tools (deriva contra o baseline 4.2.0 = só as
-  duas). Medido em 02/09: índice de 14.886 documentos construído em ~770 ms na
-  primeira chamada, buscas seguintes em <10 ms; `fetch` de tabela ~150 ms, de
-  município ~340 ms, de indicador ~150 ms.
+  - `ibge_sidra` 6579) e série do indicador (`ibge_indicadores`) — e reutiliza
+    o bloco de proveniência delas nos canais `structuredContent` e `_meta`.
+    Título pt-BR, description em inglês dizendo que existem para o contrato e
+    apontando para as `ibge_*`, mesmas annotations somente-leitura e mesma
+    telemetria. Superfície: 23 tools (deriva contra o baseline 4.2.0 = só as
+    duas). Medido em 02/09: índice de 14.886 documentos construído em ~770 ms na
+    primeira chamada, buscas seguintes em <10 ms; `fetch` de tabela ~150 ms, de
+    município ~340 ms, de indicador ~150 ms.
 - Casos de contrato (`tests/output-contract.test.ts`, 7 pares/casos com mock
   despachado por URL — o índice faz dois GETs em paralelo) e de proveniência
   (`tests/provenance-wiring.test.ts`) para as duas.
 
 ### Changed
+
 - O documento de município do `fetch` NÃO é o panorama do Cidades@
   (`ibge_cidades`): medido em 02/09, a API do Cidades@ levou de 24 s a mais de
   60 s por chamada, e o Deep Research busca documentos em série. O documento
@@ -1111,11 +1133,12 @@ um defeito de formatação que o documento de município expôs em quatro tools.
   dizia "22 tools" (errado desde sempre) e perdeu a contagem.
 
 ### Fixed
+
 - **Códigos e anos formatados como número nas tabelas Markdown de quatro
   tools** (`ibge_sidra`, `ibge_censo`, `ibge_datasaude`, `ibge_indicadores`):
   a mesma heurística copiada — "célula numérica com mais de 3 caracteres ganha
   separador de milhar" — transformava `Ano 2026` em `2.026` e `Município
-  (Código) 3106200` em `3.106.200`. Achado ao ler o documento de município do
+(Código) 3106200` em `3.106.200`. Achado ao ler o documento de município do
   Deep Research. Regra única em `structured.ts` (`formatarCelulaSidra`): as
   colunas gêmeas "(Código)" e a família de período (Ano, Mês, Trimestre,
   Semestre, Período — a mesma que `extrairPeriodoSidra` lê) ficam como estão;
@@ -1175,7 +1198,6 @@ produto em português.
   `SoftwareApplication`, perguntas reais, destaques, links para repositório,
   pacote e artigo, e o segundo idioma como seção própria. Antes eram oito
   linhas de corpo, sem nada disso.
-
 
 ## [4.1.0] - 2026-08-30
 
@@ -1263,6 +1285,7 @@ os 2 pontos restantes são limite do SDK, não deste repositório.
 (`indicador='populacao'`).
 
 ### Removed
+
 - **`ibge_populacao` retired.** The IBGE real-time population-projection API it
   depended on was taken down: `/api/v1/projecoes/populacao/BR` answers 404, the
   `/api/v1/projecoes` root answers 404 too, and `/api/docs/projecoes` now
@@ -1277,6 +1300,7 @@ os 2 pontos restantes são limite do SDK, não deste repositório.
   from live data.
 
 ### Fixed
+
 - **`ibge_comparar` returned unusable data for every indicator pinned to
   `variaveis: "allxp"`.** On `pib` (table 5938, 46 variables) the query pulled
   the sectoral value-added series alongside the GDP total — 200 records instead
@@ -1290,7 +1314,7 @@ os 2 pontos restantes são limite do SDK, não deste repositório.
 - **`ibge_comparar` tagged every locality with the wrong code.** The row's
   locality code was read by taking the first column whose label contained
   "código", which in a SIDRA response is `Unidade de Medida (Código)` — so the
-  payload came back with the *unit* code (28 = inhab./km², 40 = Mil Reais)
+  payload came back with the _unit_ code (28 = inhab./km², 40 = Mil Reais)
   where the IBGE locality code belonged. Anything joining `structuredContent`
   to another dataset joined on the wrong key.
 - **`ibge_comparar` turned SIDRA absence markers into zero.** `"..."`, `"-"`,
@@ -1310,6 +1334,7 @@ os 2 pontos restantes são limite do SDK, não deste repositório.
   the real API, with the two indicators still failing upstream.
 
 ### Added
+
 - **`docs/demo.md` / `docs/demo.pt-BR.md`** — one real question worked end to
   end (which state grew most between the 2010 and 2022 Censuses, and what drove
   it), every figure captured live, including the cross-check that the 15
@@ -1327,6 +1352,7 @@ carries the portfolio's provenance block (contract v1.0, via
 No new tools; no tool renamed; the response surface changes ONLY by the block.
 
 ### Added
+
 - **Provenance block on every successful tool response**, emitted on three
   channels: `structuredContent.provenance` (concise projection — `source`,
   `source_url`, `data_vintage`, `retrieved_at`, `citation`, `license`) plus
@@ -1361,15 +1387,16 @@ instructions on the handshake, and a smoke script for both transports. No new
 tools; no tool was renamed.
 
 ### Added
+
 - **Statistics mode (`estatisticas=true`) on `ibge_sidra`, `ibge_censo`,
   `ibge_indicadores`, and `ibge_datasaude`**, served by
   [`@sbissoli/mcp-stats`](https://www.npmjs.com/package/@sbissoli/mcp-stats):
   the server computes min/max/mean/median/std-dev/labeled percentiles over
   **all** rows of the query — before pagination/truncation — and returns
   `top`/`bottom` rankings (`topN`, default 10, cap 100). `agruparPor="<column
-  label>"` (accent/case-insensitive) ranks groups by descending sum, each with
+label>"` (accent/case-insensitive) ranks groups by descending sum, each with
   its own mini-distribution. SIDRA absence markers (`-`, `..`, `...`, `X`) are
-  excluded from *n* and reported via `registrosSemValor`; queries mixing
+  excluded from _n_ and reported via `registrosSemValor`; queries mixing
   several variables auto-group by "Variável" with an explanatory `aviso`.
   Extremes are identified by the columns that vary across the result (constant
   columns are context, not identity). In this mode `pagina`/`campos`/`formato`
@@ -1396,6 +1423,7 @@ annotations; the advertised JSON Schema dialect changes from draft-07 to
 2020-12 because SDK v2 emits schemas natively from zod 4).
 
 ### Changed
+
 - **Migrated to MCP SDK v2** (`@modelcontextprotocol/server` ^2.0.0, replacing
   `@modelcontextprotocol/sdk` 1.x). Tools, resources, and prompts now register
   with whole zod schemas (Standard Schema); STDIO is served via `serveStdio`,
@@ -1406,6 +1434,7 @@ annotations; the advertised JSON Schema dialect changes from draft-07 to
   only affects local STDIO installs on Node 18, which is end-of-life.
 
 ### Added
+
 - **Worker rebuilt on the Fase 0 hosting template** (`createMcpHandler` +
   Durable Object): the hosted endpoint `https://ibge.sidneybissoli.com/mcp`
   gains a landing page, `/status` (version + deploy metadata), `/metrics`
@@ -1420,11 +1449,13 @@ annotations; the advertised JSON Schema dialect changes from draft-07 to
 Supply-chain hardening release (no functional changes).
 
 ### Changed
+
 - **Pinned `@modelcontextprotocol/sdk` to `^1.29.0`** (was `^1.0.0`). The
   previous wildcard range let any 1.x resolve into the tree; narrowing it gives
   reproducible installs and a tighter supply-chain surface.
 
 ### Security
+
 - **Published with npm provenance attestation** via the GitHub Actions release
   workflow (OIDC / SLSA). Earlier 3.0.x releases were published manually and
   carried no attestation; cutting this release through CI restores provenance,
@@ -1436,6 +1467,7 @@ Naming consistency, structured output everywhere, and a hosted HTTP transport
 (roadmap Phase 2 discoverability).
 
 ### Changed (BREAKING)
+
 - **Renamed the `datasaude` tool to `ibge_datasaude`.** All 22 tools now share
   the `ibge_` prefix (the lone exception is gone), which improves naming
   consistency in directories/registries and for tool selection. Update any
@@ -1443,6 +1475,7 @@ Naming consistency, structured output everywhere, and a hosted HTTP transport
   schema, and behavior are unchanged — only the registered tool name.
 
 ### Added
+
 - **Structured output for every tool.** The 15 catalog/locality/listing tools
   now declare an `outputSchema` and return a typed `structuredContent` payload
   alongside the Markdown (previously only the 7 tabular tools did). All 22 tools
@@ -1459,6 +1492,7 @@ Naming consistency, structured output everywhere, and a hosted HTTP transport
   read-only/idempotent, the IBGE API it calls, and its output shape.
 
 ### Fixed
+
 - **`ibge_paises` was broken against the live IBGE API.** The code assumed the
   wrong response shapes: `nome` is an object (`{ abreviado }`), country `id` is
   keyed `ISO-3166-1-ALPHA-2/3`, currency `id` is an object, and
@@ -1477,6 +1511,7 @@ Refocus on the project's stated principle — **IBGE specialist, no scope creep
 to other sources** — plus the first discoverability work (roadmap Phase 2).
 
 ### Removed (BREAKING)
+
 - **The `bcb` tool** (Banco Central do Brasil data) has been removed. It was the
   only non-IBGE data source and contradicted the roadmap's "IBGE specialist"
   scope; dedicated Banco Central MCP servers cover this better. Also removed the
@@ -1486,6 +1521,7 @@ to other sources** — plus the first discoverability work (roadmap Phase 2).
   `ibge_indicadores` (IBGE is their primary source).
 
 ### Added
+
 - **README differentiator** (roadmap 2.1): both READMEs now lead with the
   "live, exact, sourced data vs. just asking an LLM" pitch, with a concrete
   example.
@@ -1494,6 +1530,7 @@ to other sources** — plus the first discoverability work (roadmap Phase 2).
   malformed indentation fixed.
 
 ### Fixed
+
 - **Accuracy:** removed the claim that the server queries a **DataSUS** API. It
   does not — health indicators are read from IBGE's SIDRA (the `datasaude`
   tool). DataSUS is credited only as the original producer of some stats
@@ -1507,6 +1544,7 @@ output, parameter consistency, reliability, errors that teach, and the MCP
 protocol capabilities (resources, prompts, read-only annotations).
 
 ### Added
+
 - **MCP resources** (roadmap item 1.6): five reference catalogs exposed as
   readable `ibge://catalogos/*` resources — `ufs`, `regioes`,
   `niveis-territoriais`, `tabelas-sidra`, `biomas` — returning JSON derived from
@@ -1550,6 +1588,7 @@ protocol capabilities (resources, prompts, read-only annotations).
     JSON (was the raw SIDRA array).
 
 ### Changed
+
 - **Errors that teach the right alternative** (roadmap item 1.4): every tool's
   error path now points at the related tool(s) to try next (e.g. `bcb` →
   `ibge_indicadores`, `ibge_municipios` → `ibge_geocodigo`/`ibge_localidade`,
@@ -1586,6 +1625,7 @@ protocol capabilities (resources, prompts, read-only annotations).
   Roadmap item 1.3 (parameter consistency) is now complete.
 
 ### Tests
+
 - Raised coverage of the priority data tools well past the ≥50% target
   (`sidra` 0→86%, `malhas` 0→95%, `indicadores` 53→87%, `censo` 51→81%, plus
   `datasaude` 16→88%): URL building, table/JSON formatting, number formatting,
@@ -1604,6 +1644,7 @@ protocol capabilities (resources, prompts, read-only annotations).
   (`integration.test.ts`). Suite: 436 → 460 tests.
 
 ### Fixed
+
 - `ibge_censo`, `ibge_datasaude` and `ibge_indicadores` now **validate**
   `nivel_territorial` against their supported levels and return a clear
   "Nível territorial inválido" message, instead of forwarding an unsupported
@@ -1617,6 +1658,7 @@ protocol capabilities (resources, prompts, read-only annotations).
 ## [1.9.0] - 2024
 
 ### Added
+
 - **Países tool** (`ibge_paises`): Query international country data from IBGE
   - List all countries (UN M49 methodology)
   - Search countries by name
@@ -1630,10 +1672,12 @@ protocol capabilities (resources, prompts, read-only annotations).
 - **Package metadata**: Added homepage and bugs.url fields
 
 ### Changed
+
 - All 23 tool descriptions standardized to English for MCP catalog compatibility
 - README completely rewritten in English with comprehensive documentation
 
 ### Fixed
+
 - Phase 4 tools (ibge_paises, ibge_cidades) now properly registered in main server
 - SERVER_VERSION updated to 1.9.0
 - Fixed 14 ESLint non-null assertion warnings using nullish coalescing
@@ -1641,15 +1685,18 @@ protocol capabilities (resources, prompts, read-only annotations).
 ## [1.8.0] - 2024
 
 ### Added
+
 - **LICENSE**: MIT license file
 - **.npmignore**: Proper npm package exclusions
 
 ### Fixed
+
 - All linter warnings resolved (0 warnings)
 
 ## [1.7.0] - 2024
 
 ### Added
+
 - **Testing framework**: Vitest with comprehensive test suite
   - 173 unit tests covering validation, cache, errors, retry, and formatters
   - Test coverage configuration (v8 provider)
@@ -1658,6 +1705,7 @@ protocol capabilities (resources, prompts, read-only annotations).
 ## [1.6.0] - 2024
 
 ### Added
+
 - **Retry mechanism**: Exponential backoff for network failures
   - Configurable retry count and delay
   - Custom retry conditions
@@ -1666,6 +1714,7 @@ protocol capabilities (resources, prompts, read-only annotations).
 ## [1.5.0] - 2024
 
 ### Added
+
 - **Centralized validation**: Input validation with descriptive error messages
   - IBGE code validation (regions, states, municipalities, districts)
   - UF normalization (abbreviation to code conversion)
@@ -1675,22 +1724,26 @@ protocol capabilities (resources, prompts, read-only annotations).
   - CNAE code validation
 
 ### Changed
+
 - All tools now use centralized validation
 
 ## [1.4.0] - 2024
 
 ### Added
+
 - **Centralized error handling**: Consistent error messages across all tools
   - HTTP error parsing with helpful suggestions
   - Validation error formatting
   - Tool-specific error context
 
 ### Changed
+
 - All tools now use centralized error handling
 
 ## [1.3.0] - 2024
 
 ### Added
+
 - **ESLint + Prettier**: Code quality and formatting
   - TypeScript-aware linting rules
   - Consistent code formatting
@@ -1699,6 +1752,7 @@ protocol capabilities (resources, prompts, read-only annotations).
 ## [1.2.0] - 2024
 
 ### Added
+
 - **Performance metrics**: Request tracking and performance monitoring
   - Request duration tracking
   - API endpoint categorization
@@ -1706,11 +1760,13 @@ protocol capabilities (resources, prompts, read-only annotations).
   - Average response times
 
 ### Changed
+
 - All tools now report metrics via `withMetrics` wrapper
 
 ## [1.1.0] - 2024
 
 ### Added
+
 - **Centralized utilities**: Common formatting functions
   - `formatNumber`: Locale-aware number formatting
   - `truncate`: String truncation with ellipsis
@@ -1718,23 +1774,27 @@ protocol capabilities (resources, prompts, read-only annotations).
   - `buildQueryString`: URL query string construction
 
 ### Changed
+
 - All tools migrated to use centralized utilities
 - Consistent number and date formatting across all tools
 
 ## [1.0.0] - 2024
 
 ### Added
+
 - **Cache system**: In-memory caching with TTL
   - Configurable TTL levels (STATIC, MEDIUM, SHORT, REALTIME)
   - Cache key generation with parameter normalization
   - Automatic cache expiration
 
 ### Changed
+
 - All tools now use caching for improved performance
 
 ## [0.9.0] - 2024
 
 ### Added
+
 - **Phase 3 tools**:
   - `ibge_malhas_tematicas`: Thematic meshes (health regions, metropolitan areas)
   - `bcb_inflacao`: Central Bank inflation data (IPCA, IGP-M, INPC)
@@ -1744,6 +1804,7 @@ protocol capabilities (resources, prompts, read-only annotations).
 ## [0.8.0] - 2024
 
 ### Added
+
 - **Phase 2 tools**:
   - `ibge_noticias`: IBGE news and releases
   - `ibge_calendario`: IBGE release calendar
@@ -1756,6 +1817,7 @@ protocol capabilities (resources, prompts, read-only annotations).
 ## [0.7.0] - 2024
 
 ### Added
+
 - **Phase 1 tools**:
   - `ibge_estados`: Brazilian states
   - `ibge_municipios`: Municipalities by state
@@ -1770,6 +1832,7 @@ protocol capabilities (resources, prompts, read-only annotations).
 ## [0.1.0] - 2024
 
 ### Added
+
 - Initial MCP server setup
 - Basic project structure
 - TypeScript configuration
