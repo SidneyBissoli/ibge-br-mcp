@@ -1,7 +1,7 @@
 {
   "identifier": "sidneybissoli-ibge-br-mcp",
   "name": "IBGE Brasil MCP",
-  "version": "5.11.1",
+  "version": "5.11.2",
   "description": "MCP server giving AI assistants live, sourced access to Brazilian public data — geography, census, economy and health — from the official IBGE APIs. Exact figures with provenance, not approximations.",
   "author": "Sidney da Silva Pereira Bissoli",
   "authorUrl": "https://github.com/SidneyBissoli",
@@ -2504,7 +2504,7 @@
           },
           "periodo": {
             "default": "last",
-            "description": "Período: 'last', 'all', ou ano específico",
+            "description": "Período: 'last', 'all', ou ano específico. Em mortalidade_infantil e esperanca_vida é o ano PROJETADO (2000 a 2060, projeções de 2018; 'last' = o ano corrente; aceita lista '2020,2030')",
             "type": "string"
           },
           "topN": {

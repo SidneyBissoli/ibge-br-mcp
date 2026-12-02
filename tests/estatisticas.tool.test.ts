@@ -128,7 +128,7 @@ describe("ibge_datasaude — estatisticas=true", () => {
     mockFetch.mockResolvedValueOnce(mockResponse(popByUf));
 
     const result = await ibgeDatasaude({
-      indicador: "esperanca_vida",
+      indicador: "fecundidade",
       nivel_territorial: "3",
       estatisticas: true,
     });

@@ -375,7 +375,7 @@ const casos: Caso[] = [
   {
     nome: "ibge_datasaude",
     mock: () => mockFetch.mockResolvedValue(mockResponse(sidraPop)),
-    executar: () => ibgeDatasaude(datasaudeSchema.parse({ indicador: "esperanca_vida" })),
+    executar: () => ibgeDatasaude(datasaudeSchema.parse({ indicador: "fecundidade" })),
   },
   {
     nome: "ibge_paises",

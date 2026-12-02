@@ -1,8 +1,8 @@
 {
   "$comentario": "Impressão digital da superfície (@sbissoli/mcp-surface). Não editar à mão: `npm run surface:lock` regrava, e só aceita superfície nova sob versão nova.",
   "declarada": {
-    "versao": "5.11.1",
-    "sha256": "59e1e8b497b1e8cef273bb8da59ca684d998e37347b0638d749d2e9a487a75a2",
+    "versao": "5.11.2",
+    "sha256": "8ec9d6b437ce1bda8223bccb1fc01596d43b3741bc0a9200cfb1914b354f2a65",
     "conteudo": {
       "initialize": {
         "capabilities": {
@@ -2585,7 +2585,7 @@
               },
               "periodo": {
                 "default": "last",
-                "description": "Período: 'last', 'all', ou ano específico",
+                "description": "Período: 'last', 'all', ou ano específico. Em mortalidade_infantil e esperanca_vida é o ano PROJETADO (2000 a 2060, projeções de 2018; 'last' = o ano corrente; aceita lista '2020,2030')",
                 "type": "string"
               },
               "topN": {

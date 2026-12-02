@@ -104,7 +104,17 @@ export function sidraRecords(data: Record<string, string>[]): SidraRecords {
   const headerRow = data[0];
   const dataRows = data.slice(1);
   const columns = Object.keys(headerRow);
-  const colunas = columns.map((col) => headerRow[col] || col);
+  // Labels become object keys, so a repeated label erased the earlier column. Table 7362
+  // (population projections) has the period "Ano" (the 2018 edition) AND a classification
+  // also called "Ano" (the projected year): the record kept one of them (2026-12-02). A repeat
+  // gets a counter — "Ano (2)" — and the first keeps its name.
+  const vistos = new Map<string, number>();
+  const colunas = columns.map((col) => {
+    const rotulo = headerRow[col] || col;
+    const n = (vistos.get(rotulo) ?? 0) + 1;
+    vistos.set(rotulo, n);
+    return n === 1 ? rotulo : `${rotulo} (${n})`;
+  });
 
   const registros = dataRows.map((row) => {
     const obj: Record<string, string> = {};
