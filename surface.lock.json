@@ -1,7 +1,7 @@
 {
   "$comentario": "Impressão digital da superfície (@sbissoli/mcp-surface). Não editar à mão: `npm run surface:lock` regrava, e só aceita superfície nova sob versão nova.",
   "declarada": {
-    "versao": "5.11.2",
+    "versao": "5.12.0",
     "sha256": "8ec9d6b437ce1bda8223bccb1fc01596d43b3741bc0a9200cfb1914b354f2a65",
     "conteudo": {
       "initialize": {
@@ -9498,7 +9498,7 @@
     }
   },
   "semToken": {
-    "versao": "5.4.0",
+    "versao": "5.12.0",
     "sha256": "f0ee9dab5fff45fe036e137d6c7807125fb1f8d7bc7422b9fd5353d9c2e6ece1",
     "conteudo": {
       "apiKeyAusente": {
