@@ -245,7 +245,10 @@ export async function ibgeDatasaude(input: DatasaudeInput): Promise<StructuredTo
           markdown: motivo?.texto ?? `Nenhum dado encontrado para ${indicadorInfo.nome}.`,
           structured: { ...meta, ...sidraRecords(data ?? []), unidades: sidraUnidades(data ?? []) },
           provenance: motivo
-            ? provenienciaDoVazio({ url, chaveCache: key, pesquisa, dataset: indicadorInfo.tabela }, motivo)
+            ? provenienciaDoVazio(
+                { url, chaveCache: key, pesquisa, dataset: indicadorInfo.tabela },
+                motivo
+              )
             : proveniencia(),
         };
       }

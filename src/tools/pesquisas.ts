@@ -271,13 +271,23 @@ function categorizarPesquisas(pesquisas: PesquisaCompleta[]): Record<string, Pes
   return categorias;
 }
 
-const semAcento = (t: string): string =>
-  t
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase();
+const semAcento = (t: string): string => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-const PALAVRAS_DE_LIGACAO = new Set(["de", "da", "do", "das", "dos", "por", "e", "a", "o", "em", "para", "na", "no"]);
+const PALAVRAS_DE_LIGACAO = new Set([
+  "de",
+  "da",
+  "do",
+  "das",
+  "dos",
+  "por",
+  "e",
+  "a",
+  "o",
+  "em",
+  "para",
+  "na",
+  "no",
+]);
 
 /** "Pesquisa Nacional por Amostra de Domicílios Contínua" → "pnadc". */
 export function siglaDaPesquisa(nome: string): string {
