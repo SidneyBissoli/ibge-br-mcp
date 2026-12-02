@@ -111,3 +111,11 @@ jobs:
         env:
           INTEGRATION_TESTS: '1'
         run: npx vitest run tests/sidra-vazio.integration.test.ts
+
+      # Camada 2 das quatro (desde 02/12/2026): TODA tool, pelo servidor de verdade, contra as
+      # APIs reais, com o check de CONTEÚDO do seu caso (tests/support/tool-cases.ts). Vermelho
+      # aqui e verde na reprodução (npm test) = a FONTE mudou; regravar depois de entender.
+      - name: Every tool, live, content-checked (layer 2)
+        env:
+          INTEGRATION_TESTS: '1'
+        run: npx vitest run tests/live/tools-live.live.test.ts

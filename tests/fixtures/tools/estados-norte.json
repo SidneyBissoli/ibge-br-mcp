@@ -1,0 +1,88 @@
+{
+  "caso": "estados-norte",
+  "tool": "ibge_estados",
+  "args": {
+    "regiao": "N"
+  },
+  "gravadoEm": "2026-12-02T03:12:21.186Z",
+  "interacoes": [
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/localidades/regioes/1/estados?orderBy=nome",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "id": 12,
+          "sigla": "AC",
+          "nome": "Acre",
+          "regiao": {
+            "id": 1,
+            "sigla": "N",
+            "nome": "Norte"
+          }
+        },
+        {
+          "id": 16,
+          "sigla": "AP",
+          "nome": "Amapá",
+          "regiao": {
+            "id": 1,
+            "sigla": "N",
+            "nome": "Norte"
+          }
+        },
+        {
+          "id": 13,
+          "sigla": "AM",
+          "nome": "Amazonas",
+          "regiao": {
+            "id": 1,
+            "sigla": "N",
+            "nome": "Norte"
+          }
+        },
+        {
+          "id": 15,
+          "sigla": "PA",
+          "nome": "Pará",
+          "regiao": {
+            "id": 1,
+            "sigla": "N",
+            "nome": "Norte"
+          }
+        },
+        {
+          "id": 11,
+          "sigla": "RO",
+          "nome": "Rondônia",
+          "regiao": {
+            "id": 1,
+            "sigla": "N",
+            "nome": "Norte"
+          }
+        },
+        {
+          "id": 14,
+          "sigla": "RR",
+          "nome": "Roraima",
+          "regiao": {
+            "id": 1,
+            "sigla": "N",
+            "nome": "Norte"
+          }
+        },
+        {
+          "id": 17,
+          "sigla": "TO",
+          "nome": "Tocantins",
+          "regiao": {
+            "id": 1,
+            "sigla": "N",
+            "nome": "Norte"
+          }
+        }
+      ]
+    }
+  ]
+}

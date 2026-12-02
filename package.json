@@ -27,7 +27,9 @@
     "surface:lock": "npm run build && mcp-surface travar --cmd \"vitest run tests/surface-lock.test.ts\" --cmd \"cd worker && npx vitest run tests/surface-lock.test.ts\" && mcp-surface registro --tool ibge_indicadores --args \"{\\\"indicador\\\":\\\"listar\\\"}\"",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "manifest:lhm": "node scripts/gen-lhm-manifest.mjs"
+    "manifest:lhm": "node scripts/gen-lhm-manifest.mjs",
+    "fixtures:record": "npx tsx scripts/record-tool-fixtures.ts",
+    "eval:answers": "npx tsx evals/run-answers.ts"
   },
   "keywords": [
     "mcp",
@@ -70,9 +72,10 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@modelcontextprotocol/client": "^2.0.0",
-    "@sbissoli/mcp-evals": "^0.2.1",
+    "@sbissoli/mcp-evals": "^0.3.0",
     "@sbissoli/mcp-live-source": "^0.5.0",
     "@sbissoli/mcp-surface": "^0.6.0",
+    "@sbissoli/mcp-tool-tests": "^0.2.0",
     "@types/node": "^26.5.1",
     "@vitest/coverage-v8": "^5.0.0",
     "eslint": "^10.9.1",

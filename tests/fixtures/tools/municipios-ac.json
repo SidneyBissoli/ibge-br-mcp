@@ -1,0 +1,898 @@
+{
+  "caso": "municipios-ac",
+  "tool": "ibge_municipios",
+  "args": {
+    "uf": "AC"
+  },
+  "gravadoEm": "2026-12-02T03:12:21.597Z",
+  "interacoes": [
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/localidades/estados/12/municipios?orderBy=nome",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "id": 1200013,
+          "nome": "Acrelândia",
+          "microrregiao": {
+            "id": 12004,
+            "nome": "Rio Branco",
+            "mesorregiao": {
+              "id": 1202,
+              "nome": "Vale do Acre",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120001,
+            "nome": "Rio Branco",
+            "regiao-intermediaria": {
+              "id": 1201,
+              "nome": "Rio Branco",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200054,
+          "nome": "Assis Brasil",
+          "microrregiao": {
+            "id": 12005,
+            "nome": "Brasiléia",
+            "mesorregiao": {
+              "id": 1202,
+              "nome": "Vale do Acre",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120002,
+            "nome": "Brasiléia",
+            "regiao-intermediaria": {
+              "id": 1201,
+              "nome": "Rio Branco",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200104,
+          "nome": "Brasiléia",
+          "microrregiao": {
+            "id": 12005,
+            "nome": "Brasiléia",
+            "mesorregiao": {
+              "id": 1202,
+              "nome": "Vale do Acre",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120002,
+            "nome": "Brasiléia",
+            "regiao-intermediaria": {
+              "id": 1201,
+              "nome": "Rio Branco",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200138,
+          "nome": "Bujari",
+          "microrregiao": {
+            "id": 12004,
+            "nome": "Rio Branco",
+            "mesorregiao": {
+              "id": 1202,
+              "nome": "Vale do Acre",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120001,
+            "nome": "Rio Branco",
+            "regiao-intermediaria": {
+              "id": 1201,
+              "nome": "Rio Branco",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200179,
+          "nome": "Capixaba",
+          "microrregiao": {
+            "id": 12004,
+            "nome": "Rio Branco",
+            "mesorregiao": {
+              "id": 1202,
+              "nome": "Vale do Acre",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120001,
+            "nome": "Rio Branco",
+            "regiao-intermediaria": {
+              "id": 1201,
+              "nome": "Rio Branco",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200203,
+          "nome": "Cruzeiro do Sul",
+          "microrregiao": {
+            "id": 12001,
+            "nome": "Cruzeiro do Sul",
+            "mesorregiao": {
+              "id": 1201,
+              "nome": "Vale do Juruá",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120004,
+            "nome": "Cruzeiro do Sul",
+            "regiao-intermediaria": {
+              "id": 1202,
+              "nome": "Cruzeiro do Sul",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200252,
+          "nome": "Epitaciolândia",
+          "microrregiao": {
+            "id": 12005,
+            "nome": "Brasiléia",
+            "mesorregiao": {
+              "id": 1202,
+              "nome": "Vale do Acre",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120002,
+            "nome": "Brasiléia",
+            "regiao-intermediaria": {
+              "id": 1201,
+              "nome": "Rio Branco",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200302,
+          "nome": "Feijó",
+          "microrregiao": {
+            "id": 12002,
+            "nome": "Tarauacá",
+            "mesorregiao": {
+              "id": 1201,
+              "nome": "Vale do Juruá",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120005,
+            "nome": "Tarauacá",
+            "regiao-intermediaria": {
+              "id": 1202,
+              "nome": "Cruzeiro do Sul",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200328,
+          "nome": "Jordão",
+          "microrregiao": {
+            "id": 12002,
+            "nome": "Tarauacá",
+            "mesorregiao": {
+              "id": 1201,
+              "nome": "Vale do Juruá",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120005,
+            "nome": "Tarauacá",
+            "regiao-intermediaria": {
+              "id": 1202,
+              "nome": "Cruzeiro do Sul",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200336,
+          "nome": "Mâncio Lima",
+          "microrregiao": {
+            "id": 12001,
+            "nome": "Cruzeiro do Sul",
+            "mesorregiao": {
+              "id": 1201,
+              "nome": "Vale do Juruá",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120004,
+            "nome": "Cruzeiro do Sul",
+            "regiao-intermediaria": {
+              "id": 1202,
+              "nome": "Cruzeiro do Sul",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200344,
+          "nome": "Manoel Urbano",
+          "microrregiao": {
+            "id": 12003,
+            "nome": "Sena Madureira",
+            "mesorregiao": {
+              "id": 1202,
+              "nome": "Vale do Acre",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120003,
+            "nome": "Sena Madureira",
+            "regiao-intermediaria": {
+              "id": 1201,
+              "nome": "Rio Branco",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200351,
+          "nome": "Marechal Thaumaturgo",
+          "microrregiao": {
+            "id": 12001,
+            "nome": "Cruzeiro do Sul",
+            "mesorregiao": {
+              "id": 1201,
+              "nome": "Vale do Juruá",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120004,
+            "nome": "Cruzeiro do Sul",
+            "regiao-intermediaria": {
+              "id": 1202,
+              "nome": "Cruzeiro do Sul",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200385,
+          "nome": "Plácido de Castro",
+          "microrregiao": {
+            "id": 12004,
+            "nome": "Rio Branco",
+            "mesorregiao": {
+              "id": 1202,
+              "nome": "Vale do Acre",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120001,
+            "nome": "Rio Branco",
+            "regiao-intermediaria": {
+              "id": 1201,
+              "nome": "Rio Branco",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200807,
+          "nome": "Porto Acre",
+          "microrregiao": {
+            "id": 12004,
+            "nome": "Rio Branco",
+            "mesorregiao": {
+              "id": 1202,
+              "nome": "Vale do Acre",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120001,
+            "nome": "Rio Branco",
+            "regiao-intermediaria": {
+              "id": 1201,
+              "nome": "Rio Branco",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200393,
+          "nome": "Porto Walter",
+          "microrregiao": {
+            "id": 12001,
+            "nome": "Cruzeiro do Sul",
+            "mesorregiao": {
+              "id": 1201,
+              "nome": "Vale do Juruá",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120004,
+            "nome": "Cruzeiro do Sul",
+            "regiao-intermediaria": {
+              "id": 1202,
+              "nome": "Cruzeiro do Sul",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200401,
+          "nome": "Rio Branco",
+          "microrregiao": {
+            "id": 12004,
+            "nome": "Rio Branco",
+            "mesorregiao": {
+              "id": 1202,
+              "nome": "Vale do Acre",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120001,
+            "nome": "Rio Branco",
+            "regiao-intermediaria": {
+              "id": 1201,
+              "nome": "Rio Branco",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200427,
+          "nome": "Rodrigues Alves",
+          "microrregiao": {
+            "id": 12001,
+            "nome": "Cruzeiro do Sul",
+            "mesorregiao": {
+              "id": 1201,
+              "nome": "Vale do Juruá",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120004,
+            "nome": "Cruzeiro do Sul",
+            "regiao-intermediaria": {
+              "id": 1202,
+              "nome": "Cruzeiro do Sul",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200435,
+          "nome": "Santa Rosa do Purus",
+          "microrregiao": {
+            "id": 12003,
+            "nome": "Sena Madureira",
+            "mesorregiao": {
+              "id": 1202,
+              "nome": "Vale do Acre",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120003,
+            "nome": "Sena Madureira",
+            "regiao-intermediaria": {
+              "id": 1201,
+              "nome": "Rio Branco",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200500,
+          "nome": "Sena Madureira",
+          "microrregiao": {
+            "id": 12003,
+            "nome": "Sena Madureira",
+            "mesorregiao": {
+              "id": 1202,
+              "nome": "Vale do Acre",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120003,
+            "nome": "Sena Madureira",
+            "regiao-intermediaria": {
+              "id": 1201,
+              "nome": "Rio Branco",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200450,
+          "nome": "Senador Guiomard",
+          "microrregiao": {
+            "id": 12004,
+            "nome": "Rio Branco",
+            "mesorregiao": {
+              "id": 1202,
+              "nome": "Vale do Acre",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120001,
+            "nome": "Rio Branco",
+            "regiao-intermediaria": {
+              "id": 1201,
+              "nome": "Rio Branco",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200609,
+          "nome": "Tarauacá",
+          "microrregiao": {
+            "id": 12002,
+            "nome": "Tarauacá",
+            "mesorregiao": {
+              "id": 1201,
+              "nome": "Vale do Juruá",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120005,
+            "nome": "Tarauacá",
+            "regiao-intermediaria": {
+              "id": 1202,
+              "nome": "Cruzeiro do Sul",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 1200708,
+          "nome": "Xapuri",
+          "microrregiao": {
+            "id": 12005,
+            "nome": "Brasiléia",
+            "mesorregiao": {
+              "id": 1202,
+              "nome": "Vale do Acre",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          },
+          "regiao-imediata": {
+            "id": 120002,
+            "nome": "Brasiléia",
+            "regiao-intermediaria": {
+              "id": 1201,
+              "nome": "Rio Branco",
+              "UF": {
+                "id": 12,
+                "sigla": "AC",
+                "nome": "Acre",
+                "regiao": {
+                  "id": 1,
+                  "sigla": "N",
+                  "nome": "Norte"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "caso": "geocodigo-sao-paulo",
+  "tool": "ibge_geocodigo",
+  "args": {
+    "codigo": "3550308"
+  },
+  "gravadoEm": "2026-12-02T03:12:21.800Z",
+  "interacoes": [
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/3550308",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": {
+        "id": 3550308,
+        "nome": "São Paulo",
+        "microrregiao": {
+          "id": 35061,
+          "nome": "São Paulo",
+          "mesorregiao": {
+            "id": 3515,
+            "nome": "Metropolitana de São Paulo",
+            "UF": {
+              "id": 35,
+              "sigla": "SP",
+              "nome": "São Paulo",
+              "regiao": {
+                "id": 3,
+                "sigla": "SE",
+                "nome": "Sudeste"
+              }
+            }
+          }
+        },
+        "regiao-imediata": {
+          "id": 350001,
+          "nome": "São Paulo",
+          "regiao-intermediaria": {
+            "id": 3501,
+            "nome": "São Paulo",
+            "UF": {
+              "id": 35,
+              "sigla": "SP",
+              "nome": "São Paulo",
+              "regiao": {
+                "id": 3,
+                "sigla": "SE",
+                "nome": "Sudeste"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

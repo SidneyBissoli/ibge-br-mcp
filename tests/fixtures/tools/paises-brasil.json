@@ -1,0 +1,1036 @@
+{
+  "caso": "paises-brasil",
+  "tool": "ibge_paises",
+  "args": {
+    "tipo": "detalhes",
+    "pais": "BR"
+  },
+  "gravadoEm": "2026-12-02T03:12:25.195Z",
+  "interacoes": [
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/paises/BR",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "id": {
+            "M49": 76,
+            "ISO-3166-1-ALPHA-2": "BR",
+            "ISO-3166-1-ALPHA-3": "BRA"
+          },
+          "nome": {
+            "abreviado": "Brasil",
+            "abreviado-EN": "Brazil",
+            "abreviado-ES": "Brasil"
+          },
+          "area": {
+            "total": "8509360,850",
+            "unidade": {
+              "nome": "quilômetros quadrados",
+              "símbolo": "km2",
+              "multiplicador": 1
+            }
+          },
+          "localizacao": {
+            "regiao": {
+              "id": {
+                "M49": 19
+              },
+              "nome": "América"
+            },
+            "sub-regiao": {
+              "id": {
+                "M49": 419
+              },
+              "nome": "América Latina e Caribe"
+            },
+            "regiao-intermediaria": {
+              "id": {
+                "M49": 5
+              },
+              "nome": "América do sul"
+            }
+          },
+          "linguas": [
+            {
+              "id": {
+                "ISO-639-1": "pt",
+                "ISO-639-2": "por"
+              },
+              "nome": "português"
+            }
+          ],
+          "governo": {
+            "capital": {
+              "nome": "Brasília"
+            }
+          },
+          "unidades-monetarias": [
+            {
+              "id": {
+                "ISO-4217-ALPHA": "BRL",
+                "ISO-4217-NUMERICO": "986"
+              },
+              "nome": "Real brasileiro"
+            }
+          ],
+          "historico": "Maior país da América do Sul, com vasta área de litoral banhada pelo oceano Atlântico. Tem fronteiras com Venezuela, Guiana, Suriname, Guiana Francesa, Colômbia, Peru, Bolívia, Paraguai, Argentina e Uruguai. O topônimo “Brasil” tem sua origem muito discutida, embora boa parte das explicações se refiram ao pau-brasil daqui extraído. Para alguns filólogos, vem do tupi ibira-ciri, “pau eriçado”. Os europeus, ao ouvirem este nome dado pelos indígenas à madeira de coloração avermelhada, chamaram-na de “brasil”. As extensas porções de terras que hoje constituem o país foram habitadas por tribos que pertenciam ao tronco tupi-guarani, caribe e arawak. Para todos os efeitos, a frota chefiada pelo fidalgo português Pedro Álvares de Gouveia (ele só adquiriria o sobrenome Cabral com o falecimento de seu irmão primogênito, João Fernandes, em 1515) foi oficialmente a primeira a chegar às terras que hoje fazem parte do Brasil. Sabe-se, no entanto, que outros europeus aqui aportaram antes de Pedro Álvares, mas não puderam tomar posse, nem sequer anunciar que haviam encontrado o local, por conta do Tratado de Tordesilhas. A colonização do país se inicia com Martim Afonso de Souza em 1532. Antes disso, as novas terras só serviam à Coroa portuguesa como entreposto na linha comercial Lisboa-Índia e para extração de pau-brasil. Em 1540, Portugal resolve terceirizar a colonização do Brasil, repartindo as terras em capitanias hereditárias a serem entregues a fidalgos que deveriam explorá-las e fazê-las se desenvolver. O modelo não alcança os resultados necessários, mesmo com a presença de representantes da Coroa, os governadores-gerais. Das capitanias, somente São Vicente e Pernambuco conseguem bons resultados econômicos, especialmente a segunda, que desenvolve latifúndios de cana-de-açúcar produtivos.A França e, posteriormente, a Holanda resolvem tirar um quinhão das novas terras descobertas ao sul do Equador. Franceses tentam estabelecer colonização no Rio de Janeiro e no Maranhão. Holandeses tentam incursões na Bahia e em Pernambuco, onde conseguem se assentar por algum tempo. Os portugueses conseguem expulsar os estrangeiros invasores, retomando as possessões que estavam sob o seu domínio. Ao longo dos séculos XVII e XVIII, expedições chamadas Entradas e Bandeiras vão expandindo as terras da Colônia para oeste, conquistando espaços que estavam na parte espanhola do Tratado de Tordesilhas.Foi estabelecido um fluxo de mão de obra escrava inicialmente indígena e, posteriormente, negra africana para as plantações brasileiras e para a procura e extração de metais preciosos. No século XVIII, já havia um razoável núcleo urbano em várias regiões do Brasil, a ponto de fazer germinar ideias separatistas, como ocorreu em Vila Rica, com a Conjuração Mineira, prontamente rechaçada pelo governo português. No início do século XIX, um fato seria determinante para o futuro da colônia. Napoleão invade Portugal, no seu esforço de estrangular comercialmente a Inglaterra e isso acarreta na fuga da família real portuguesa, incluindo a rainha Maria I, e seu filho, o príncipe regente D. João, que governava Portugal desde 1792, por conta dos problemas psíquicos de sua mãe. Eles chegam a Salvador, em 1807, e de lá seguem para a capital da colônia, o Rio de Janeiro, onde se estabelecem a partir de 1808. Aqui, D. João abre os portos brasileiros às nações amigas, eleva o Brasil à condição de Reino Unido e cria uma infraestrutura básica na colônia. Com isso, o porto do Rio de Janeiro, que era o mais importante do país, se expande, dinamizando a economia, atraindo mais pessoas para a Corte. No Brasil, D. Maria I, dita a Louca, morre em 1816, e D. João é aclamado como novo rei de Portugal e do Brasil, embora tendo que retornar a Lisboa em 1821. As cortes portuguesas querem fazer o Brasil voltar à condição de colônia, com monopólio comercial, o que não interessava mais aos brasileiros. Em 1822, Portugal pressiona o príncipe regente D. Pedro e ele, insuflado por José Bonifácio, pela princesa Leopoldina e por outras pessoas de influência na Corte, resolve declarar o Brasil independente de Portugal. Isso se deu em 7 de setembro de 1822, na província de São Paulo, às margens do riacho Ipiranga. O Brasil independente se transforma em um império, com D. Pedro I assumindo a chefia do governo. A primeira constituição foi outorgada em 1824, e a fase do Primeiro Reinado transcorre em meio a muitas crises políticas. Em 1831, o imperador Pedro I abdica em prol de seu filho e segue para Portugal. A década de 1830 foi das mais agitadas na vida política brasileira. O país passa a ser governado por regentes provisórios, até que o infante D. Pedro adquira idade para assumir o trono. Em 1840, antecipam a maioridade do príncipe e ele assume como imperador. Por quase cinquenta anos ele governaria o país, consolidaria a unidade nacional brasileira e, mesmo enfrentando crises políticas e revoltas civis nas províncias, manteria o país coeso e com um produto agrícola de forte penetração internacional: o café. A lavoura cafeeira, ao tempo do Império, era totalmente assentada na mão de obra escrava negra. Enormes latifúndios cafeeiros davam sustentação econômica ao país. Em 1865, o Brasil, unido à Argentina e ao Uruguai, declara guerra ao Paraguai e é vencedor do conflito em 1870. A partir dessa década, começam a surgir as primeiras leis que levariam à abolição da escravatura: em 1871, com a Lei do Ventre Livre, que libertava todos os filhos de escravos; em 1885, com a Lei Saraiva-Cotegipe, ou dos Sexagenários, que libertava escravos com mais de 60 anos; e finalmente, com a definitiva Lei Áurea, de 13 de maio de 1888, que extinguia a escravidão no país. No ano seguinte, a monarquia chegava ao fim, com o golpe militar que proclamou a República. Começou o ciclo de presidentes, a partir do proclamador Deodoro da Fonseca. Esse período, que passaria à História como a Velha República, se caracterizou por várias crises políticas. Somente um presidente, Campos Sales, não decretou estado de sítio em seu governo. Em 1930, uma revolta chefiada por Getúlio Vargas toma o poder e mantém o seu líder por 15 anos na chefia do governo. Após a Segunda Guerra, ventos liberalizantes chegam ao Brasil e destituem Vargas. Dutra é eleito, mas Getúlio retorna pelas urnas à presidência e de lá só sai morto, após suicidar-se em meio a uma grave crise política, em agosto de 1954. Dez anos depois, ocorre uma nova crise, culminando com o golpe militar em 1º de abril de 1964, que mergulhou o Brasil em um período de ditadura até 1985. Com a redemocratização, uma nova Constituição foi votada pelo Congresso em 1988.Em 2016, a então presidenta eleita do Brasil, Dilma Vana Rousseff, sofreu um processo de impedimento e o país passou a ser governado  pelo então vice-presidente, Michel Temer. Nas eleições presidenciais de outubro de 2018, Jair Bolsonaro foi eleito presidente da República."
+        }
+      ]
+    },
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/paises/BR/indicadores/77849|77827|77823|77831|77830",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "id": 77823,
+          "indicador": "Economia - PIB per capita",
+          "unidade": {
+            "id": "US$",
+            "classe": "N",
+            "multiplicador": 1
+          },
+          "series": [
+            {
+              "pais": {
+                "id": "BR",
+                "nome": "Brasil"
+              },
+              "serie": [
+                {
+                  "-": null
+                },
+                {
+                  "1990": "3117.74"
+                },
+                {
+                  "1990-1995": null
+                },
+                {
+                  "1995": "4756.75"
+                },
+                {
+                  "1995-2000": null
+                },
+                {
+                  "1999-2001": null
+                },
+                {
+                  "2000": "3766.55"
+                },
+                {
+                  "2000-2002": null
+                },
+                {
+                  "2000-2005": null
+                },
+                {
+                  "2001": "3176.29"
+                },
+                {
+                  "2001-2003": null
+                },
+                {
+                  "2002": "2855.94"
+                },
+                {
+                  "2002-2004": null
+                },
+                {
+                  "2003": "3090.61"
+                },
+                {
+                  "2003-2005": null
+                },
+                {
+                  "2004": "3663.82"
+                },
+                {
+                  "2004-2006": null
+                },
+                {
+                  "2005": "4827.78"
+                },
+                {
+                  "2005-2007": null
+                },
+                {
+                  "2005-2010": null
+                },
+                {
+                  "2006": "5934.14"
+                },
+                {
+                  "2006-2008": null
+                },
+                {
+                  "2007": "7409.69"
+                },
+                {
+                  "2007-2009": null
+                },
+                {
+                  "2008": "8908.33"
+                },
+                {
+                  "2008-2010": null
+                },
+                {
+                  "2009": "8678.66"
+                },
+                {
+                  "2009-2011": null
+                },
+                {
+                  "2010": "11403.28"
+                },
+                {
+                  "2010-2012": null
+                },
+                {
+                  "2010-2015": null
+                },
+                {
+                  "2011": "13396.62"
+                },
+                {
+                  "2011-2013": null
+                },
+                {
+                  "2012": "12521.72"
+                },
+                {
+                  "2012-2014": null
+                },
+                {
+                  "2013": "12458.89"
+                },
+                {
+                  "2013-2015": null
+                },
+                {
+                  "2014": "12274.99"
+                },
+                {
+                  "2014-2016": null
+                },
+                {
+                  "2015": "8936.20"
+                },
+                {
+                  "2015-2017": null
+                },
+                {
+                  "2015-2020": null
+                },
+                {
+                  "2016": "8836.29"
+                },
+                {
+                  "2016-2018": null
+                },
+                {
+                  "2017": "10080.51"
+                },
+                {
+                  "2017-2019": null
+                },
+                {
+                  "2018": "9300.66"
+                },
+                {
+                  "2018-2020": null
+                },
+                {
+                  "2019": "9029.83"
+                },
+                {
+                  "2019-2021": null
+                },
+                {
+                  "2020": "7074.19"
+                },
+                {
+                  "2020-2022": null
+                },
+                {
+                  "2021": "7972.54"
+                },
+                {
+                  "2021-2023": null
+                },
+                {
+                  "2022": "9281.33"
+                },
+                {
+                  "2022-2024": null
+                },
+                {
+                  "2023": "10294.87"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 77827,
+          "indicador": "Economia - Total do PIB",
+          "unidade": {
+            "id": "US$",
+            "classe": "N",
+            "multiplicador": 1
+          },
+          "series": [
+            {
+              "pais": {
+                "id": "BR",
+                "nome": "Brasil"
+              },
+              "serie": [
+                {
+                  "-": null
+                },
+                {
+                  "1990": "464989098144.85"
+                },
+                {
+                  "1990-1995": null
+                },
+                {
+                  "1995": "769333050986.91"
+                },
+                {
+                  "1995-2000": null
+                },
+                {
+                  "1999-2001": null
+                },
+                {
+                  "2000": "655448231983.53"
+                },
+                {
+                  "2000-2002": null
+                },
+                {
+                  "2000-2005": null
+                },
+                {
+                  "2001": "559983634798.98"
+                },
+                {
+                  "2001-2003": null
+                },
+                {
+                  "2002": "509795273806.72"
+                },
+                {
+                  "2002-2004": null
+                },
+                {
+                  "2003": "558233745651.87"
+                },
+                {
+                  "2003-2005": null
+                },
+                {
+                  "2004": "669289424806.31"
+                },
+                {
+                  "2004-2006": null
+                },
+                {
+                  "2005": "891633839853.11"
+                },
+                {
+                  "2005-2007": null
+                },
+                {
+                  "2005-2010": null
+                },
+                {
+                  "2006": "1107626541710.74"
+                },
+                {
+                  "2006-2008": null
+                },
+                {
+                  "2007": "1397114486471.38"
+                },
+                {
+                  "2007-2009": null
+                },
+                {
+                  "2008": "1695855083552.05"
+                },
+                {
+                  "2008-2010": null
+                },
+                {
+                  "2009": "1666996438681.46"
+                },
+                {
+                  "2009-2011": null
+                },
+                {
+                  "2010": "2208837745214.23"
+                },
+                {
+                  "2010-2012": null
+                },
+                {
+                  "2010-2015": null
+                },
+                {
+                  "2011": "2616156223977.47"
+                },
+                {
+                  "2011-2013": null
+                },
+                {
+                  "2012": "2465227803011.57"
+                },
+                {
+                  "2012-2014": null
+                },
+                {
+                  "2013": "2472819535742.73"
+                },
+                {
+                  "2013-2015": null
+                },
+                {
+                  "2014": "2456043727198.85"
+                },
+                {
+                  "2014-2016": null
+                },
+                {
+                  "2015": "1802212206904.68"
+                },
+                {
+                  "2015-2017": null
+                },
+                {
+                  "2015-2020": null
+                },
+                {
+                  "2016": "1795693482652.52"
+                },
+                {
+                  "2016-2018": null
+                },
+                {
+                  "2017": "2063514977334.32"
+                },
+                {
+                  "2017-2019": null
+                },
+                {
+                  "2018": "1916933898038.36"
+                },
+                {
+                  "2018-2020": null
+                },
+                {
+                  "2019": "1873288205186.45"
+                },
+                {
+                  "2019-2021": null
+                },
+                {
+                  "2020": "1476107231194.11"
+                },
+                {
+                  "2020-2022": null
+                },
+                {
+                  "2021": "1670647399034.67"
+                },
+                {
+                  "2021-2023": null
+                },
+                {
+                  "2022": "1951923942083.32"
+                },
+                {
+                  "2022-2024": null
+                },
+                {
+                  "2023": "2173665655937.27"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 77830,
+          "indicador": "Indicadores sociais - Esperança de vida ao nascer",
+          "unidade": {
+            "id": "anos",
+            "classe": "N",
+            "multiplicador": 1
+          },
+          "series": [
+            {
+              "pais": {
+                "id": "BR",
+                "nome": "Brasil"
+              },
+              "serie": [
+                {
+                  "-": null
+                },
+                {
+                  "1990": null
+                },
+                {
+                  "1990-1995": null
+                },
+                {
+                  "1995": null
+                },
+                {
+                  "1995-2000": null
+                },
+                {
+                  "1999-2001": null
+                },
+                {
+                  "2000": "69.737"
+                },
+                {
+                  "2000-2002": null
+                },
+                {
+                  "2000-2005": null
+                },
+                {
+                  "2001": "70.195"
+                },
+                {
+                  "2001-2003": null
+                },
+                {
+                  "2002": "70.41"
+                },
+                {
+                  "2002-2004": null
+                },
+                {
+                  "2003": "70.72"
+                },
+                {
+                  "2003-2005": null
+                },
+                {
+                  "2004": "71.131"
+                },
+                {
+                  "2004-2006": null
+                },
+                {
+                  "2005": "71.753"
+                },
+                {
+                  "2005-2007": null
+                },
+                {
+                  "2005-2010": null
+                },
+                {
+                  "2006": "72.037"
+                },
+                {
+                  "2006-2008": null
+                },
+                {
+                  "2007": "72.365"
+                },
+                {
+                  "2007-2009": null
+                },
+                {
+                  "2008": "72.715"
+                },
+                {
+                  "2008-2010": null
+                },
+                {
+                  "2009": "72.948"
+                },
+                {
+                  "2009-2011": null
+                },
+                {
+                  "2010": "73.182"
+                },
+                {
+                  "2010-2012": null
+                },
+                {
+                  "2010-2015": null
+                },
+                {
+                  "2011": "73.343"
+                },
+                {
+                  "2011-2013": null
+                },
+                {
+                  "2012": "73.552"
+                },
+                {
+                  "2012-2014": null
+                },
+                {
+                  "2013": "73.918"
+                },
+                {
+                  "2013-2015": null
+                },
+                {
+                  "2014": "74.306"
+                },
+                {
+                  "2014-2016": null
+                },
+                {
+                  "2015": "74.332"
+                },
+                {
+                  "2015-2017": null
+                },
+                {
+                  "2015-2020": null
+                },
+                {
+                  "2016": "74.442"
+                },
+                {
+                  "2016-2018": null
+                },
+                {
+                  "2017": "74.827"
+                },
+                {
+                  "2017-2019": null
+                },
+                {
+                  "2018": "75.109"
+                },
+                {
+                  "2018-2020": null
+                },
+                {
+                  "2019": "75.338"
+                },
+                {
+                  "2019-2021": null
+                },
+                {
+                  "2020": "74.009"
+                },
+                {
+                  "2020-2022": null
+                },
+                {
+                  "2021": "72.75"
+                },
+                {
+                  "2021-2023": null
+                },
+                {
+                  "2022": "73.425"
+                },
+                {
+                  "2022-2024": null
+                },
+                {
+                  "2023": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 77831,
+          "indicador": "Indicadores sociais - Índice de desenvolvimento humano",
+          "series": [
+            {
+              "pais": {
+                "id": "BR",
+                "nome": "Brasil"
+              },
+              "serie": [
+                {
+                  "-": null
+                },
+                {
+                  "1990": null
+                },
+                {
+                  "1990-1995": null
+                },
+                {
+                  "1995": null
+                },
+                {
+                  "1995-2000": null
+                },
+                {
+                  "1999-2001": null
+                },
+                {
+                  "2000": "0.668"
+                },
+                {
+                  "2000-2002": null
+                },
+                {
+                  "2000-2005": null
+                },
+                {
+                  "2001": "0.673"
+                },
+                {
+                  "2001-2003": null
+                },
+                {
+                  "2002": "0.678"
+                },
+                {
+                  "2002-2004": null
+                },
+                {
+                  "2003": "0.682"
+                },
+                {
+                  "2003-2005": null
+                },
+                {
+                  "2004": "0.689"
+                },
+                {
+                  "2004-2006": null
+                },
+                {
+                  "2005": "0.696"
+                },
+                {
+                  "2005-2007": null
+                },
+                {
+                  "2005-2010": null
+                },
+                {
+                  "2006": "0.701"
+                },
+                {
+                  "2006-2008": null
+                },
+                {
+                  "2007": "0.708"
+                },
+                {
+                  "2007-2009": null
+                },
+                {
+                  "2008": "0.714"
+                },
+                {
+                  "2008-2010": null
+                },
+                {
+                  "2009": "0.717"
+                },
+                {
+                  "2009-2011": null
+                },
+                {
+                  "2010": "0.722"
+                },
+                {
+                  "2010-2012": null
+                },
+                {
+                  "2010-2015": null
+                },
+                {
+                  "2011": "0.727"
+                },
+                {
+                  "2011-2013": null
+                },
+                {
+                  "2012": "0.732"
+                },
+                {
+                  "2012-2014": null
+                },
+                {
+                  "2013": "0.75"
+                },
+                {
+                  "2013-2015": null
+                },
+                {
+                  "2014": "0.753"
+                },
+                {
+                  "2014-2016": null
+                },
+                {
+                  "2015": "0.752"
+                },
+                {
+                  "2015-2017": null
+                },
+                {
+                  "2015-2020": null
+                },
+                {
+                  "2016": "0.753"
+                },
+                {
+                  "2016-2018": null
+                },
+                {
+                  "2017": "0.758"
+                },
+                {
+                  "2017-2019": null
+                },
+                {
+                  "2018": "0.762"
+                },
+                {
+                  "2018-2020": null
+                },
+                {
+                  "2019": "0.764"
+                },
+                {
+                  "2019-2021": null
+                },
+                {
+                  "2020": "0.758"
+                },
+                {
+                  "2020-2022": null
+                },
+                {
+                  "2021": "0.756"
+                },
+                {
+                  "2021-2023": null
+                },
+                {
+                  "2022": "0.76"
+                },
+                {
+                  "2022-2024": null
+                },
+                {
+                  "2023": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 77849,
+          "indicador": "População - População total",
+          "unidade": {
+            "id": "habitantes",
+            "classe": "N",
+            "multiplicador": 1
+          },
+          "series": [
+            {
+              "pais": {
+                "id": "BR",
+                "nome": "Brasil"
+              },
+              "serie": [
+                {
+                  "-": null
+                },
+                {
+                  "1990": "149143223"
+                },
+                {
+                  "1990-1995": null
+                },
+                {
+                  "1995": "161735073"
+                },
+                {
+                  "1995-2000": null
+                },
+                {
+                  "1999-2001": null
+                },
+                {
+                  "2000": "174018282"
+                },
+                {
+                  "2000-2002": null
+                },
+                {
+                  "2000-2005": null
+                },
+                {
+                  "2001": "176301203"
+                },
+                {
+                  "2001-2003": null
+                },
+                {
+                  "2002": "178503484"
+                },
+                {
+                  "2002-2004": null
+                },
+                {
+                  "2003": "180622688"
+                },
+                {
+                  "2003-2005": null
+                },
+                {
+                  "2004": "182675143"
+                },
+                {
+                  "2004-2006": null
+                },
+                {
+                  "2005": "184688101"
+                },
+                {
+                  "2005-2007": null
+                },
+                {
+                  "2005-2010": null
+                },
+                {
+                  "2006": "186653106"
+                },
+                {
+                  "2006-2008": null
+                },
+                {
+                  "2007": "188552320"
+                },
+                {
+                  "2007-2009": null
+                },
+                {
+                  "2008": "190367302"
+                },
+                {
+                  "2008-2010": null
+                },
+                {
+                  "2009": "192079951"
+                },
+                {
+                  "2009-2011": null
+                },
+                {
+                  "2010": "193701929"
+                },
+                {
+                  "2010-2012": null
+                },
+                {
+                  "2010-2015": null
+                },
+                {
+                  "2011": "195284734"
+                },
+                {
+                  "2011-2013": null
+                },
+                {
+                  "2012": "196876111"
+                },
+                {
+                  "2012-2014": null
+                },
+                {
+                  "2013": "198478299"
+                },
+                {
+                  "2013-2015": null
+                },
+                {
+                  "2014": "200085127"
+                },
+                {
+                  "2014-2016": null
+                },
+                {
+                  "2015": "201675532"
+                },
+                {
+                  "2015-2017": null
+                },
+                {
+                  "2015-2020": null
+                },
+                {
+                  "2016": "203218114"
+                },
+                {
+                  "2016-2018": null
+                },
+                {
+                  "2017": "204703445"
+                },
+                {
+                  "2017-2019": null
+                },
+                {
+                  "2018": "206107261"
+                },
+                {
+                  "2018-2020": null
+                },
+                {
+                  "2019": "207455459"
+                },
+                {
+                  "2019-2021": null
+                },
+                {
+                  "2020": "208660842"
+                },
+                {
+                  "2020-2022": null
+                },
+                {
+                  "2021": "209550294"
+                },
+                {
+                  "2021-2023": null
+                },
+                {
+                  "2022": "210306415"
+                },
+                {
+                  "2022-2024": null
+                },
+                {
+                  "2023": "211140729"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
