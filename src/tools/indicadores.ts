@@ -2,6 +2,7 @@ import { z } from "zod";
 import { IBGE_API } from "../types.js";
 import { CACHE_TTL } from "../cache.js";
 import { fetchSidra } from "../sidra-agregados.js";
+import { porQueVazio, provenienciaDoVazio } from "./sidra.js";
 import { withMetrics } from "../metrics.js";
 import { createMarkdownTable } from "../utils/index.js";
 import {
@@ -398,17 +399,26 @@ export async function ibgeIndicadores(input: IndicadoresInput): Promise<Structur
           ...opts,
         });
 
-      if (!data || data.length === 0) {
-        // No data is a valid (empty) result, not a failure.
+      // No data is a valid (empty) result, not a failure. Header-only answer = no data (see
+      // ibge_sidra); explain a missing period when it is one.
+      if (!data || sidraRecords(data).registros.length === 0) {
+        const motivo = await porQueVazio(indicador.tabela, input.periodos ?? "last");
         return {
-          markdown: formatErrorMessage(
-            "Nenhum dado encontrado",
-            indicador,
-            indicadorKey,
-            "Tente ajustar os períodos ou localidades."
-          ),
-          structured: { ...meta, ...sidraRecords(data), unidades: sidraUnidades(data) },
-          provenance: proveniencia(),
+          markdown:
+            motivo?.texto ??
+            formatErrorMessage(
+              "Nenhum dado encontrado",
+              indicador,
+              indicadorKey,
+              "Tente ajustar os períodos ou localidades."
+            ),
+          structured: { ...meta, ...sidraRecords(data ?? []), unidades: sidraUnidades(data ?? []) },
+          provenance: motivo
+            ? provenienciaDoVazio(
+                { url, chaveCache: key, pesquisa, dataset: indicador.tabela },
+                motivo
+              )
+            : proveniencia(),
         };
       }
 

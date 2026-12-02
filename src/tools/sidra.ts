@@ -327,7 +327,7 @@ interface SidraRecord {
  * se cala em vez de chutar. Palavras do SIDRA (`last`, `all`, `last 4`) também
  * não são julgadas aqui.
  */
-async function porQueVazio(
+export async function porQueVazio(
   tabela: string,
   periodosPedidos: string
 ): Promise<{ texto: string; url: string } | undefined> {
@@ -541,4 +541,25 @@ export async function listSidraTables(pesquisaId?: string): Promise<string> {
     }
     return ValidationErrors.emptyResult("ibge_sidra");
   }
+}
+
+/**
+ * Provenance of an empty SIDRA answer explained by `porQueVazio`: the explanation quotes the
+ * table's period list — a second read (24 h) next to the data's — so both are parts.
+ */
+export function provenienciaDoVazio(
+  o: { url: string; chaveCache: string; pesquisa: string; dataset: string },
+  motivo: { url: string }
+): Provenance {
+  return provenienciaIbge({
+    fonte: "SIDRA",
+    url: o.url,
+    chaveCache: o.chaveCache,
+    pesquisa: o.pesquisa,
+    dataset: o.dataset,
+    partes: [
+      { fields: ["colunas", "registros", "totalRegistros"], url: o.url, dataset: o.dataset },
+      { fields: ["periodos_disponiveis"], url: motivo.url, dataset: o.dataset },
+    ],
+  });
 }

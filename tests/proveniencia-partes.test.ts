@@ -62,9 +62,9 @@ function corpo(url: string): unknown {
   }
   if (/\/localidades\/estados\/\d+\/municipios$/.test(url)) {
     return [
-      { id: 3550308, nome: "São Paulo", microrregiao: { mesorregiao: { UF: { sigla: "SP" } } } },
-      { id: 3550407, nome: "Vizinho Um", microrregiao: { mesorregiao: { UF: { sigla: "SP" } } } },
-      { id: 3550506, nome: "Vizinho Dois", microrregiao: { mesorregiao: { UF: { sigla: "SP" } } } },
+      { id: 3550308, nome: "São Paulo", microrregiao: { mesorregiao: { id: 3515, UF: { sigla: "SP" } } } },
+      { id: 3550407, nome: "Vizinho Um", microrregiao: { mesorregiao: { id: 3515, UF: { sigla: "SP" } } } },
+      { id: 3550506, nome: "Vizinho Dois", microrregiao: { mesorregiao: { id: 3515, UF: { sigla: "SP" } } } },
     ];
   }
   if (url.includes("/localidades/municipios?")) {
@@ -96,6 +96,14 @@ function corpo(url: string): unknown {
   if (/\/agregados$/.test(url)) {
     return [
       { id: "1", nome: "Pesquisa", agregados: [{ id: "6579", nome: "Estimativas de população" }] },
+    ];
+  }
+  if (url.includes("/agregados/4709/") && url.includes("view=flat")) {
+    // ibge_vizinhos: ONE query for every neighbour, rows keyed by D1C.
+    return [
+      CABECALHO_FLAT,
+      { ...CABECALHO_FLAT, D1C: "3550407", D1N: "Vizinho Um - SP", D2C: "2022", D2N: "2022", V: "1000" },
+      { ...CABECALHO_FLAT, D1C: "3550506", D1N: "Vizinho Dois - SP", D2C: "2022", D2N: "2022", V: "2000" },
     ];
   }
   if (url.includes("/agregados/") && url.includes("view=flat")) {
@@ -347,7 +355,7 @@ describe("ibge_vizinhos — state list + the municipality's own record + populat
     expect(ms(p.retrieved_at)).toBe(T0);
     expect(parte(p, "municipio.nome").served_from_cache).toBe(true);
     expect(parte(p, "vizinhos[].nome").served_from_cache).toBe(false);
-    expect(parte(p, "vizinhos[3550407].populacao").dataset_id).toBe("4709");
+    expect(parte(p, "vizinhos[].populacao").dataset_id).toBe("4709");
     // The mesh request only checks existence: it is not a part.
     expect((p.field_sources ?? []).some((f) => f.source_url.includes("/malhas/"))).toBe(false);
   });

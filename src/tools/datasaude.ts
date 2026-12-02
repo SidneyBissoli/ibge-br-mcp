@@ -2,6 +2,7 @@ import { z } from "zod";
 import { IBGE_API } from "../types.js";
 import { CACHE_TTL } from "../cache.js";
 import { fetchSidra } from "../sidra-agregados.js";
+import { porQueVazio, provenienciaDoVazio } from "./sidra.js";
 import { withMetrics } from "../metrics.js";
 import { createMarkdownTable } from "../utils/index.js";
 import { ValidationErrors, erroDoCatch, erroContrato, erroComClasse } from "../errors.js";
@@ -235,11 +236,20 @@ export async function ibgeDatasaude(input: DatasaudeInput): Promise<StructuredTo
           ...opts,
         });
 
-      if (!data || data.length === 0) {
+      // The SIDRA answers "no data" with the header row and nothing else: `data.length === 1`
+      // passed the old guard and went out as an empty table with no explanation (2026-12-02:
+      // esperanca_vida, periodo 2020 — table 7362 only publishes 2018).
+      if (!data || sidraRecords(data).registros.length === 0) {
+        const motivo = await porQueVazio(indicadorInfo.tabela, input.periodo ?? "last");
         return {
-          markdown: `Nenhum dado encontrado para ${indicadorInfo.nome}.`,
-          structured: { ...meta, ...sidraRecords(data), unidades: sidraUnidades(data) },
-          provenance: proveniencia(),
+          markdown: motivo?.texto ?? `Nenhum dado encontrado para ${indicadorInfo.nome}.`,
+          structured: { ...meta, ...sidraRecords(data ?? []), unidades: sidraUnidades(data ?? []) },
+          provenance: motivo
+            ? provenienciaDoVazio(
+                { url, chaveCache: key, pesquisa, dataset: indicadorInfo.tabela },
+                motivo
+              )
+            : proveniencia(),
         };
       }
 

@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`ibge_vizinhos` listava os 10 primeiros municípios do ESTADO, não os da mesorregião.** A "mesma mesorregião"
+  era decidida pelos 4 primeiros dígitos do código, que não codificam mesorregião (UF + sequência): os
+  "vizinhos" de Rio Branco incluíam Cruzeiro do Sul e Mâncio Lima, no Vale do Juruá. Agora o critério é o
+  `mesorregiao.id` do registro da fonte, a lista vem inteira (o corte em 10 era calado) e, com `incluir_dados`,
+  a população de todos sai de UMA consulta ao SIDRA (era uma por vizinho). O `raio` nunca foi aplicado (a API
+  de Localidades não publica centróides): a descrição diz isso e a resposta avisa quando ele é informado.
+- **`ibge_pesquisas` não achava "PNAD"**: a fonte só lista o nome por extenso. A busca passa a ignorar acento
+  e a casar a sigla das iniciais do nome (PNAD, PNADC, POF).
+- **`ibge_datasaude`, `ibge_censo` e `ibge_indicadores` devolviam tabela vazia sem explicação** quando o
+  período não existe: o SIDRA responde só o cabeçalho, e a guarda antiga (`data.length === 0`) não pegava. Agora
+  dizem que a tabela não publica o período e quais ela tem, como o `ibge_sidra` já fazia (ex.: `esperanca_vida`
+  só tem 2018). Achados pela sonda das 23 tools do plano de quatro camadas de teste (02/12/2026).
+
 ### Changed
 
 - **A leitura do envelope para a telemetria passa a vir do `@sbissoli/mcp-telemetry` 0.1.0**
