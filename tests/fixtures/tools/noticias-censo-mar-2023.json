@@ -1,0 +1,72 @@
+{
+  "caso": "noticias-censo-mar-2023",
+  "tool": "ibge_noticias",
+  "args": {
+    "busca": "censo",
+    "de": "01-03-2023",
+    "ate": "31-03-2023",
+    "quantidade": 3
+  },
+  "gravadoEm": "2026-12-02T03:12:23.833Z",
+  "interacoes": [
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v3/noticias?qtd=3&page=1&busca=censo&de=03-01-2023&ate=03-31-2023",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": {
+        "count": 7,
+        "page": 1,
+        "totalPages": 3,
+        "nextPage": 2,
+        "previousPage": 0,
+        "showingFrom": 1,
+        "showingTo": 3,
+        "items": [
+          {
+            "id": 36522,
+            "tipo": "Notícia",
+            "titulo": "Ministra prestigia ação nacional pelo Censo reunindo IBGE, Cufa e Data Favela",
+            "introducao": "Ministra Simone Tebet esteve na maior favela de SP para incentivar moradores a responderem ao Censo - Foto: Acervo IBGE Em mais uma demonstração de apoio ao Censo e apreço pelo IBGE, a ministra do Planejamento e Orçamento, Simone Tebet, prestigiou...",
+            "data_publicacao": "28/03/2023 11:00:00",
+            "produto_id": 22827,
+            "produtos": "22827|Censo 2022#3|censo-demografico-2022|2098",
+            "editorias": "ibge;censo2020",
+            "imagens": "{\"image_intro\":\"images\\/agenciadenoticias\\/ibge\\/2023_03\\/Helipolis--SP-Tebet_THUMB.jpg\",\"float_intro\":\"\",\"image_intro_alt\":\"\",\"image_intro_caption\":\"\",\"image_fulltext\":\"images\\/agenciadenoticias\\/ibge\\/2023_03\\/Helipolis--SP-Tebet_HOME.jpg\",\"float_fulltext\":\"\",\"image_fulltext_alt\":\"\",\"image_fulltext_caption\":\"\"}",
+            "produtos_relacionados": "22827",
+            "destaque": true,
+            "link": "http://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/36522-ministra-prestigia-acao-nacional-pelo-censo-reunindo-ibge-cufa-e-data-favela.html"
+          },
+          {
+            "id": 36521,
+            "tipo": "Notícia",
+            "titulo": "Ação de mobilização busca ampliar cobertura do Censo nas favelas do país",
+            "introducao": "O evento Favela no Mapa, realizado no Complexo da Penha, teve início na Praça São Lucas - Foto: Acervo IBGE O IBGE realizou no sábado (25) em 20 estados, Ação Nacional de Mobilização com o objetivo de reduzir o percentual de domicílios onde não...",
+            "data_publicacao": "28/03/2023 11:00:00",
+            "produto_id": 22827,
+            "produtos": "22827|Censo 2022#3|censo-demografico-2022|2098",
+            "editorias": "ibge;censo2020",
+            "imagens": "{\"image_intro\":\"images\\/agenciadenoticias\\/ibge\\/2023_03\\/censo-favelas_thumb.jpg\",\"float_intro\":\"\",\"image_intro_alt\":\"\",\"image_intro_caption\":\"\",\"image_fulltext\":\"images\\/agenciadenoticias\\/ibge\\/2023_03\\/censo-favelas_home.jpg\",\"float_fulltext\":\"\",\"image_fulltext_alt\":\"\",\"image_fulltext_caption\":\"\"}",
+            "produtos_relacionados": "22827",
+            "destaque": true,
+            "link": "http://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/36521-acao-de-mobilizacao-busca-ampliar-cobertura-do-censo-nas-favelas-do-pais.html"
+          },
+          {
+            "id": 36472,
+            "tipo": "Notícia",
+            "titulo": "IBGE e Instituto Pereira Passos se unem para melhorar a cobertura do Censo nas favelas cariocas",
+            "introducao": "Cerca de 9% dos domicílios em favelas cariocas ainda não responderam ao Censo - Foto: Acervo IBGE O IBGE fechou parceria com o Instituto Pereira Passos (IPP), órgão de pesquisa da Prefeitura do Rio de Janeiro, visando reduzir o percentual de domicílios...",
+            "data_publicacao": "16/03/2023 10:00:00",
+            "produto_id": 22827,
+            "produtos": "22827|Censo 2022#3|censo-demografico-2022|2098",
+            "editorias": "ibge;censo2020",
+            "imagens": "{\"image_intro\":\"images\\/agenciadenoticias\\/ibge\\/2023_03\\/Treinamento_thumb.jpg\",\"float_intro\":\"\",\"image_intro_alt\":\"\",\"image_intro_caption\":\"\",\"image_fulltext\":\"images\\/agenciadenoticias\\/ibge\\/2023_03\\/Treinamento_home.jpg\",\"float_fulltext\":\"\",\"image_fulltext_alt\":\"\",\"image_fulltext_caption\":\"\"}",
+            "produtos_relacionados": "22827",
+            "destaque": true,
+            "link": "http://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/36472-ibge-e-instituto-pereira-passos-se-unem-para-melhorar-a-cobertura-do-censo-nas-favelas-cariocas.html"
+          }
+        ]
+      }
+    }
+  ]
+}

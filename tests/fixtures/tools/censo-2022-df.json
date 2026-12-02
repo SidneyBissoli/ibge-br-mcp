@@ -1,0 +1,60 @@
+{
+  "caso": "censo-2022-df",
+  "tool": "ibge_censo",
+  "args": {
+    "ano": "2022",
+    "tema": "populacao",
+    "nivel_territorial": "3",
+    "localidades": "53",
+    "formato": "json"
+  },
+  "gravadoEm": "2026-12-02T03:12:23.007Z",
+  "interacoes": [
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/9514/periodos/2022/variaveis/allxp?localidades=N3[53]&view=flat",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "NC": "Nível Territorial (Código)",
+          "NN": "Nível Territorial",
+          "MC": "Unidade de Medida (Código)",
+          "MN": "Unidade de Medida",
+          "V": "Valor",
+          "D1C": "Unidade da Federação (Código)",
+          "D1N": "Unidade da Federação",
+          "D2C": "Ano (Código)",
+          "D2N": "Ano",
+          "D3C": "Variável (Código)",
+          "D3N": "Variável",
+          "D4C": "Sexo (Código)",
+          "D4N": "Sexo",
+          "D5C": "Forma de declaração da idade (Código)",
+          "D5N": "Forma de declaração da idade",
+          "D6C": "Idade (Código)",
+          "D6N": "Idade"
+        },
+        {
+          "NC": "3",
+          "NN": "Unidade da Federação",
+          "MC": "45",
+          "MN": "Pessoas",
+          "V": "2817381",
+          "D1C": "53",
+          "D1N": "Distrito Federal",
+          "D2C": "2022",
+          "D2N": "2022",
+          "D3C": "93",
+          "D3N": "População residente",
+          "D4C": "6794",
+          "D4N": "Total",
+          "D5C": "113635",
+          "D5N": "Total",
+          "D6C": "100362",
+          "D6N": "Total"
+        }
+      ]
+    }
+  ]
+}

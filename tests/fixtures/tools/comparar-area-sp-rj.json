@@ -1,0 +1,151 @@
+{
+  "caso": "comparar-area-sp-rj",
+  "tool": "ibge_comparar",
+  "args": {
+    "localidades": "3550308,3304557",
+    "indicador": "area",
+    "formato": "json"
+  },
+  "gravadoEm": "2026-12-02T03:12:23.424Z",
+  "interacoes": [
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/4714/periodos/-1/variaveis/6318?localidades=N6[3550308,3304557]&view=flat",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "NC": "Nível Territorial (Código)",
+          "NN": "Nível Territorial",
+          "MC": "Unidade de Medida (Código)",
+          "MN": "Unidade de Medida",
+          "V": "Valor",
+          "D1C": "Município (Código)",
+          "D1N": "Município",
+          "D2C": "Ano (Código)",
+          "D2N": "Ano",
+          "D3C": "Variável (Código)",
+          "D3N": "Variável"
+        },
+        {
+          "NC": "6",
+          "NN": "Município",
+          "MC": "26",
+          "MN": "Quilômetros quadrados",
+          "V": "1521.202",
+          "D1C": "3550308",
+          "D1N": "São Paulo (SP)",
+          "D2C": "2022",
+          "D2N": "2022",
+          "D3C": "6318",
+          "D3N": "Área da unidade territorial"
+        },
+        {
+          "NC": "6",
+          "NN": "Município",
+          "MC": "26",
+          "MN": "Quilômetros quadrados",
+          "V": "1200.329",
+          "D1C": "3304557",
+          "D1N": "Rio de Janeiro (RJ)",
+          "D2C": "2022",
+          "D2N": "2022",
+          "D3C": "6318",
+          "D3N": "Área da unidade territorial"
+        }
+      ]
+    },
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/3550308",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": {
+        "id": 3550308,
+        "nome": "São Paulo",
+        "microrregiao": {
+          "id": 35061,
+          "nome": "São Paulo",
+          "mesorregiao": {
+            "id": 3515,
+            "nome": "Metropolitana de São Paulo",
+            "UF": {
+              "id": 35,
+              "sigla": "SP",
+              "nome": "São Paulo",
+              "regiao": {
+                "id": 3,
+                "sigla": "SE",
+                "nome": "Sudeste"
+              }
+            }
+          }
+        },
+        "regiao-imediata": {
+          "id": 350001,
+          "nome": "São Paulo",
+          "regiao-intermediaria": {
+            "id": 3501,
+            "nome": "São Paulo",
+            "UF": {
+              "id": 35,
+              "sigla": "SP",
+              "nome": "São Paulo",
+              "regiao": {
+                "id": 3,
+                "sigla": "SE",
+                "nome": "Sudeste"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/3304557",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": {
+        "id": 3304557,
+        "nome": "Rio de Janeiro",
+        "microrregiao": {
+          "id": 33018,
+          "nome": "Rio de Janeiro",
+          "mesorregiao": {
+            "id": 3306,
+            "nome": "Metropolitana do Rio de Janeiro",
+            "UF": {
+              "id": 33,
+              "sigla": "RJ",
+              "nome": "Rio de Janeiro",
+              "regiao": {
+                "id": 3,
+                "sigla": "SE",
+                "nome": "Sudeste"
+              }
+            }
+          }
+        },
+        "regiao-imediata": {
+          "id": 330001,
+          "nome": "Rio de Janeiro",
+          "regiao-intermediaria": {
+            "id": 3301,
+            "nome": "Rio de Janeiro",
+            "UF": {
+              "id": 33,
+              "sigla": "RJ",
+              "nome": "Rio de Janeiro",
+              "regiao": {
+                "id": 3,
+                "sigla": "SE",
+                "nome": "Sudeste"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

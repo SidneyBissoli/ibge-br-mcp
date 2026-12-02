@@ -1,0 +1,501 @@
+{
+  "caso": "datasaude-esperanca-2030",
+  "tool": "ibge_datasaude",
+  "args": {
+    "indicador": "esperanca_vida",
+    "periodo": "2030",
+    "formato": "json"
+  },
+  "gravadoEm": "2026-12-02T03:12:39.482Z",
+  "interacoes": [
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/7362/metadados",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": {
+        "id": 7362,
+        "nome": "Esperança de vida ao nascer e Taxa de mortalidade infantil, por sexo",
+        "URL": "https://sidra.ibge.gov.br/tabela/7362",
+        "pesquisa": "Projeção da População",
+        "assunto": "Geral",
+        "periodicidade": {
+          "frequencia": "anual",
+          "inicio": 2018,
+          "fim": 2018
+        },
+        "nivelTerritorial": {
+          "Administrativo": [
+            "N1",
+            "N2",
+            "N3"
+          ],
+          "Especial": [],
+          "IBGE": []
+        },
+        "variaveis": [
+          {
+            "id": 2503,
+            "nome": "Esperança de vida ao nascer",
+            "unidade": "Anos",
+            "sumarizacao": []
+          },
+          {
+            "id": 1940,
+            "nome": "Taxa de mortalidade infantil",
+            "unidade": "‰",
+            "sumarizacao": []
+          }
+        ],
+        "classificacoes": [
+          {
+            "id": 2,
+            "nome": "Sexo",
+            "sumarizacao": {
+              "status": true,
+              "excecao": []
+            },
+            "categorias": [
+              {
+                "id": 6794,
+                "nome": "Total",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 4,
+                "nome": "Homens",
+                "unidade": null,
+                "nivel": 1
+              },
+              {
+                "id": 5,
+                "nome": "Mulheres",
+                "unidade": null,
+                "nivel": 1
+              }
+            ]
+          },
+          {
+            "id": 1933,
+            "nome": "Ano",
+            "sumarizacao": {
+              "status": false,
+              "excecao": []
+            },
+            "categorias": [
+              {
+                "id": 116338,
+                "nome": "2000",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 116336,
+                "nome": "2001",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 116335,
+                "nome": "2002",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 116334,
+                "nome": "2003",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 116332,
+                "nome": "2004",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 116331,
+                "nome": "2005",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 116330,
+                "nome": "2006",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 116329,
+                "nome": "2007",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 116327,
+                "nome": "2008",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 119270,
+                "nome": "2009",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 4336,
+                "nome": "2010",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 12037,
+                "nome": "2011",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 13242,
+                "nome": "2012",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49029,
+                "nome": "2013",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49030,
+                "nome": "2014",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49031,
+                "nome": "2015",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49032,
+                "nome": "2016",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49033,
+                "nome": "2017",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49034,
+                "nome": "2018",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49035,
+                "nome": "2019",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49036,
+                "nome": "2020",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49037,
+                "nome": "2021",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49038,
+                "nome": "2022",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49039,
+                "nome": "2023",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49040,
+                "nome": "2024",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49041,
+                "nome": "2025",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49042,
+                "nome": "2026",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49043,
+                "nome": "2027",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49044,
+                "nome": "2028",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49045,
+                "nome": "2029",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49046,
+                "nome": "2030",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49047,
+                "nome": "2031",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49048,
+                "nome": "2032",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49049,
+                "nome": "2033",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49050,
+                "nome": "2034",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49051,
+                "nome": "2035",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49052,
+                "nome": "2036",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49053,
+                "nome": "2037",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49054,
+                "nome": "2038",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49055,
+                "nome": "2039",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49056,
+                "nome": "2040",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49057,
+                "nome": "2041",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49058,
+                "nome": "2042",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49059,
+                "nome": "2043",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49060,
+                "nome": "2044",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49061,
+                "nome": "2045",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49062,
+                "nome": "2046",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49063,
+                "nome": "2047",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49064,
+                "nome": "2048",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49065,
+                "nome": "2049",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49066,
+                "nome": "2050",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49067,
+                "nome": "2051",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49068,
+                "nome": "2052",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49069,
+                "nome": "2053",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49070,
+                "nome": "2054",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49071,
+                "nome": "2055",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49072,
+                "nome": "2056",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49073,
+                "nome": "2057",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49074,
+                "nome": "2058",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49075,
+                "nome": "2059",
+                "unidade": null,
+                "nivel": 0
+              },
+              {
+                "id": 49076,
+                "nome": "2060",
+                "unidade": null,
+                "nivel": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/7362/periodos/-1/variaveis/2503?localidades=N1[all]&classificacao=1933[49046]&view=flat",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "NC": "Nível Territorial (Código)",
+          "NN": "Nível Territorial",
+          "MC": "Unidade de Medida (Código)",
+          "MN": "Unidade de Medida",
+          "V": "Valor",
+          "D1C": "Brasil (Código)",
+          "D1N": "Brasil",
+          "D2C": "Ano (Código)",
+          "D2N": "Ano",
+          "D3C": "Variável (Código)",
+          "D3N": "Variável",
+          "D4C": "Ano (Código)",
+          "D4N": "Ano",
+          "D5C": "Sexo (Código)",
+          "D5N": "Sexo"
+        },
+        {
+          "NC": "1",
+          "NN": "Brasil",
+          "MC": "1622",
+          "MN": "Anos",
+          "V": "78.64",
+          "D1C": "1",
+          "D1N": "Brasil",
+          "D2C": "2018",
+          "D2N": "2018",
+          "D3C": "2503",
+          "D3N": "Esperança de vida ao nascer",
+          "D4C": "49046",
+          "D4N": "2030",
+          "D5C": "6794",
+          "D5N": "Total"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "caso": "nomes-sidney",
+  "tool": "ibge_nomes",
+  "args": {
+    "tipo": "frequencia",
+    "nomes": "Sidney"
+  },
+  "gravadoEm": "2026-12-02T03:12:23.715Z",
+  "interacoes": [
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v2/censos/nomes/SIDNEY",
+      "status": 200,
+      "contentType": "application/json",
+      "json": [
+        {
+          "nome": "SIDNEY",
+          "sexo": null,
+          "localidade": "BR",
+          "res": [
+            {
+              "periodo": "1930[",
+              "frequencia": 115
+            },
+            {
+              "periodo": "[1930,1940[",
+              "frequencia": 557
+            },
+            {
+              "periodo": "[1940,1950[",
+              "frequencia": 1400
+            },
+            {
+              "periodo": "[1950,1960[",
+              "frequencia": 3794
+            },
+            {
+              "periodo": "[1960,1970[",
+              "frequencia": 7866
+            },
+            {
+              "periodo": "[1970,1980[",
+              "frequencia": 13393
+            },
+            {
+              "periodo": "[1980,1990[",
+              "frequencia": 11125
+            },
+            {
+              "periodo": "[1990,2000[",
+              "frequencia": 5022
+            },
+            {
+              "periodo": "[2000,2010[",
+              "frequencia": 2617
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

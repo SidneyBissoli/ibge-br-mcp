@@ -1,0 +1,43 @@
+{
+  "caso": "malhas_tema-amazonia-legal",
+  "tool": "ibge_malhas_tema",
+  "args": {
+    "tema": "amazonia_legal",
+    "limite": 5
+  },
+  "gravadoEm": "2026-12-02T03:12:24.252Z",
+  "interacoes": [
+    {
+      "metodo": "GET",
+      "url": "https://geoservicos.ibge.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=CGMAT%3Apbqg22_15_LimAmazoniaLegal&outputFormat=application%2Fjson&propertyName=id%2Cnome%2Carea_km2&count=5",
+      "status": 200,
+      "contentType": "application/json;charset=UTF-8",
+      "json": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "id": "pbqg22_15_LimAmazoniaLegal.1",
+            "geometry": null,
+            "properties": {
+              "id": 1,
+              "nome": "Amazônia_Legal",
+              "area_km2": 5015067.85948
+            },
+            "bbox": [
+              -18.04159824,
+              -73.99044997,
+              5.27184108,
+              -44
+            ]
+          }
+        ],
+        "totalFeatures": 1,
+        "numberMatched": 1,
+        "numberReturned": 1,
+        "timeStamp": "2026-12-02T03:12:25.229Z",
+        "crs": null
+      }
+    }
+  ]
+}

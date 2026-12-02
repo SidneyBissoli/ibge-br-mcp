@@ -1,0 +1,50 @@
+{
+  "caso": "indicadores-ipca-2023-01",
+  "tool": "ibge_indicadores",
+  "args": {
+    "indicador": "ipca",
+    "periodos": "202301",
+    "formato": "json"
+  },
+  "gravadoEm": "2026-12-02T03:12:23.103Z",
+  "interacoes": [
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/7060/periodos/202301/variaveis/63?localidades=N1[all]&view=flat",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "NC": "Nível Territorial (Código)",
+          "NN": "Nível Territorial",
+          "MC": "Unidade de Medida (Código)",
+          "MN": "Unidade de Medida",
+          "V": "Valor",
+          "D1C": "Brasil (Código)",
+          "D1N": "Brasil",
+          "D2C": "Mês (Código)",
+          "D2N": "Mês",
+          "D3C": "Variável (Código)",
+          "D3N": "Variável",
+          "D4C": "Geral, grupo, subgrupo, item e subitem (Código)",
+          "D4N": "Geral, grupo, subgrupo, item e subitem"
+        },
+        {
+          "NC": "1",
+          "NN": "Brasil",
+          "MC": "2",
+          "MN": "%",
+          "V": "0.53",
+          "D1C": "1",
+          "D1N": "Brasil",
+          "D2C": "202301",
+          "D2N": "janeiro 2023",
+          "D3C": "63",
+          "D3N": "IPCA - Variação mensal",
+          "D4C": "7169",
+          "D4N": "Índice geral"
+        }
+      ]
+    }
+  ]
+}

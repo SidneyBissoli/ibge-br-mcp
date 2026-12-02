@@ -545,7 +545,11 @@ function formatResponse(
   const dataRows = data.slice(1);
 
   if (input.formato === "json") {
-    output += "### Dados\n\n```json\n";
+    // The notes (projection, units removed by `campos`) go in both formats: the JSON branch
+    // returned before them, so a projected value went out without saying it was a projection.
+    output += "### Dados\n\n";
+    output += notaUnidades;
+    output += "```json\n";
     output += JSON.stringify(dataRows, null, 2);
     output += "\n```\n";
     return output;

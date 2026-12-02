@@ -1,0 +1,63 @@
+{
+  "caso": "calendario-mar-2023",
+  "tool": "ibge_calendario",
+  "args": {
+    "de": "01-03-2023",
+    "ate": "05-03-2023",
+    "quantidade": 5
+  },
+  "gravadoEm": "2026-12-02T03:12:23.926Z",
+  "interacoes": [
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v3/calendario?de=03-01-2023&ate=03-05-2023&tipo=1&page=1&qtd=5",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": {
+        "count": 2,
+        "page": 1,
+        "totalPages": 1,
+        "nextPage": 0,
+        "previousPage": 0,
+        "showingFrom": 1,
+        "showingTo": 2,
+        "items": [
+          {
+            "id": 2701,
+            "titulo": "Índice de Preços ao Produtor - Indústrias Extrativas e de Transformação",
+            "descricao": "",
+            "data_divulgacao": "03/03/2023 12:00:00",
+            "tipo_id": 1,
+            "tipo": "Divulgação de Indicadores",
+            "produto_id": 9282,
+            "nome_produto": "Índice de Preços ao Produtor - Indústrias Extrativas e de Transformação",
+            "alias_produto": "indice-de-precos-ao-produtor-industrias-extrativas-e-de-transformacao",
+            "descricao_produto": "<p align=\"justify\">O Índice de Preços ao Produtor - IPP, cujo âmbito são as indústrias extrativas e de transformação, tem como principal objetivo mensurar a mudança média dos preços de venda recebidos pelos produtores domésticos de bens e serviços, bem como sua evolução ao longo do tempo, sinalizando as tendências inflacionárias de curto prazo no País. Constitui, assim, um indicador essencial para o acompanhamento macroeconômico e, por conseguinte, um valioso instrumento analítico para tomadores de decisão, públicos ou privados.</p>\r\n<p align=\"justify\">O IPP investiga, em pouco mais de 1 400 empresas, os preços recebidos pelo produtor, isentos de impostos, tarifas e fretes e definidos segundo as práticas comerciais mais usuais. Os produtos coletados são especificados em detalhe (aspectos físicos e de transação), garantindo, assim, que sejam comparados produtos homogêneos ao longo do tempo. Com isso, coletam-se cerca de 5 000 preços mensalmente.</p>\r\n<p align=\"justify\">A divulgação das séries do IPP é condensada em três comparações básicas, além do número-índice (com base em dezembro de 2013), quais sejam: M/M-1 (mês contra mês anterior); acumulado no ano (mês contra dezembro do ano anterior); e M/M-12 (mês contra mesmo mês do ano anterior). Adotando a Classificação Nacional de Atividades Econômicas - CNAE 2.0, o IPP gera indicadores para 24 atividades das indústrias extrativas e de transformação, além de reorganizar os mesmos dados em grandes categorias econômicas, abertas em bens de capital, cens intermediários e bens de consumo (duráveis e semi e não-duráveis).</p>",
+            "ano_referencia_inicio": 2023,
+            "mes_referencia_inicio": 1,
+            "ano_referencia_fim": 0,
+            "mes_referencia_fim": 0,
+            "link": ""
+          },
+          {
+            "id": 2308,
+            "titulo": "Sistema de Contas Nacionais Trimestrais",
+            "descricao": "",
+            "data_divulgacao": "02/03/2023 12:00:00",
+            "tipo_id": 1,
+            "tipo": "Divulgação de Indicadores",
+            "produto_id": 9300,
+            "nome_produto": "Sistema de Contas Nacionais Trimestrais",
+            "alias_produto": "contas-nacionais-trimestrais",
+            "descricao_produto": "<p align=\"justify\">Apresenta os valores correntes e os índices de volume (1995=100) trimestralmente para o Produto Interno Bruto a preços de mercado, impostos sobre produtos, valor adicionado a preços básicos, consumo pessoal, consumo do governo, formação bruta de capital fixo, variação de estoques, exportações e importações de bens e serviços. São calculadas duas séries de números-índices: a com base no ano anterior e a encadeada com referência em 2010 (1995 = 100). A série encadeada é ajustada sazonalmente pelo X13-ARIMA possibilitando o cálculo das taxas de variação em relação ao trimestre imediatamente anterior.</p>\r\n<p align=\"justify\">No IBGE, a pesquisa foi iniciada em 1988 e reestruturada a partir de 1998, quando os seus resultados foram integrados ao Sistema de Contas Nacionais, de periodicidade anual.</p>\r\n<p align=\"justify\">Em 2015, continuando a compatibilidade com o Sistema Anual, as Contas Nacionais Trimestrais também foram reformuladas, adotando o Manual Internacional SNA 2008, passando para a referência 2010.</p>\r\n<p>As ponderações anuais são obtidas a partir deste novo sistema de contas.</p>\r\n<p><strong>Periodicidade:</strong> Trimestral</p>\r\n<p><strong>Abrangência geográfica:</strong> Brasil</p>",
+            "ano_referencia_inicio": 2022,
+            "mes_referencia_inicio": 10,
+            "ano_referencia_fim": 2022,
+            "mes_referencia_fim": 12,
+            "link": ""
+          }
+        ]
+      }
+    }
+  ]
+}

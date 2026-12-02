@@ -1,0 +1,48 @@
+{
+  "caso": "sidra-6579-df-2021",
+  "tool": "ibge_sidra",
+  "args": {
+    "tabela": "6579",
+    "nivel_territorial": "3",
+    "localidades": "53",
+    "periodos": "2021",
+    "formato": "json"
+  },
+  "gravadoEm": "2026-12-02T03:12:22.133Z",
+  "interacoes": [
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/6579/periodos/2021/variaveis/allxp?localidades=N3[53]&view=flat",
+      "status": 200,
+      "contentType": "application/json",
+      "json": [
+        {
+          "NC": "Nível Territorial (Código)",
+          "NN": "Nível Territorial",
+          "MC": "Unidade de Medida (Código)",
+          "MN": "Unidade de Medida",
+          "V": "Valor",
+          "D1C": "Unidade da Federação (Código)",
+          "D1N": "Unidade da Federação",
+          "D2C": "Ano (Código)",
+          "D2N": "Ano",
+          "D3C": "Variável (Código)",
+          "D3N": "Variável"
+        },
+        {
+          "NC": "3",
+          "NN": "Unidade da Federação",
+          "MC": "45",
+          "MN": "Pessoas",
+          "V": "3094325",
+          "D1C": "53",
+          "D1N": "Distrito Federal",
+          "D2C": "2021",
+          "D2N": "2021",
+          "D3C": "9324",
+          "D3N": "População residente estimada"
+        }
+      ]
+    }
+  ]
+}

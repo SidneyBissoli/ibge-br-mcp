@@ -1,0 +1,62 @@
+{
+  "caso": "cnae-6201501",
+  "tool": "ibge_cnae",
+  "args": {
+    "codigo": "6201-5/01"
+  },
+  "gravadoEm": "2026-12-02T03:12:24.027Z",
+  "interacoes": [
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v2/cnae/subclasses/6201501",
+      "status": 200,
+      "contentType": "application/json",
+      "json": {
+        "id": "6201501",
+        "descricao": "DESENVOLVIMENTO DE PROGRAMAS DE COMPUTADOR SOB ENCOMENDA",
+        "classe": {
+          "id": "62015",
+          "descricao": "DESENVOLVIMENTO DE PROGRAMAS DE COMPUTADOR SOB ENCOMENDA",
+          "grupo": {
+            "id": "620",
+            "descricao": "ATIVIDADES DOS SERVIÇOS DE TECNOLOGIA DA INFORMAÇÃO",
+            "divisao": {
+              "id": "62",
+              "descricao": "ATIVIDADES DOS SERVIÇOS DE TECNOLOGIA DA INFORMAÇÃO",
+              "secao": {
+                "id": "J",
+                "descricao": "INFORMAÇÃO E COMUNICAÇÃO"
+              }
+            }
+          },
+          "observacoes": [
+            "Esta classe compreende - o desenvolvimento de sistemas para atender às necessidades do cliente, ou seja, as atividades voltadas para a definição dos módulos, especificações funcionais internas, tipos de relatórios e testes de avaliação do desempenho\r\n- a programação com o uso de ferramentas e de linguagens de programação\r\n- o fornecimento de documentação de programas de informática desenvolvidos sob encomenda\r\n- o desenho de páginas para a internet (web design)\r\n- o desenvolvimento de projetos e modelagem de banco de dados sob encomenda",
+            "Esta classe NÃO compreende - o desenvolvimento e licenciamento de programas de computador customizáveis (62.02-3)\r\n- o desenvolvimento e licenciamento de programas de computador não-customizáveis (62.03-1)\r\n- os serviços de customização dos programas de computador (62.04-0)"
+          ]
+        },
+        "atividades": [
+          "BANCO DE DADOS SOB ENCOMENDA; DESENVOLVIMENTO DE",
+          "CRIAÇÃO, CONFIGURAÇÃO DE SOFTWARE DE BANCO DE DADOS SOB ENCOMENDA",
+          "DESENVOLVIMENTO DE APLICATIVO INFORMÁTICO SOB ENCOMENDA",
+          "DESENVOLVIMENTO DE PROJETOS E MODELAGEM DE BANCO DE DADOS SOB ENCOMENDA",
+          "DOCUMENTAÇÃO DE PROGRAMAS DE COMPUTADOR DESENVOLVIDOS SOB ENCOMENDA; FORNECIMENTO DE",
+          "EDIÇÃO DE SOFTWARE SOB ENCOMENDA; SERVIÇOS DE",
+          "EDIÇÃO ON LINE DE BANCO DE DADOS; SERVIÇOS DE",
+          "PROGRAMAS DE BANCO DE DADOS SOB ENCOMENDA; ELABORAÇÃO DE ",
+          "PROGRAMAS DE COMPUTADOR SOB ENCOMENDA; ELABORAÇÃO DE ",
+          "PROGRAMAS DE INFORMÁTICA SOB ENCOMENDA; DESENVOLVIMENTO, PRODUÇÃO, DOCUMENTAÇÃO DE",
+          "PROGRAMAS DE INFORMÁTICA SOB ENCOMENDA; ELABORAÇÃO DE ",
+          "PROGRAMAÇÃO COM O USO DE LINGUAGENS DE PROGRAMAÇÃO; ATIVIDADES DE",
+          "PROGRAMAÇÃO DE SISTEMAS INFORMÁTICOS SOB ENCOMENDA; SERVIÇOS DE",
+          "SOFTWARE DE BANCO DE DADOS SOB ENCOMENDA; PRODUÇÃO, CRIAÇÃO, DESENVOLVIMENTO DE",
+          "SOFTWARE SOB ENCOMENDA; DESENVOLVIMENTO, PRODUÇÃO DE",
+          "TRADUÇÃO DE SOFTWARE; SERVIÇOS DE"
+        ],
+        "observacoes": [
+          "Esta subclasse compreende - o desenvolvimento de sistemas para atender às necessidades do cliente, ou seja, as atividades voltadas para a definição dos módulos, especificações funcionais internas, tipos de relatórios e testes de avaliação do desempenho\r\n- a programação com o uso de ferramentas e de linguagens de programação\r\n- o fornecimento de documentação de programas de computador desenvolvidos sob encomenda\r\n- o desenvolvimento de projetos e modelagem de banco de dados sob encomenda",
+          "Esta subclasse NÃO compreende - o desenho de páginas para a internet (web design) (6201-5/02)\r\n- o desenvolvimento e licenciamento de programas de computador customizáveis (6202-3/00)\r\n- o desenvolvimento e licenciamento de programas de computador não-customizáveis (6203-1/00)\r\n- os serviços de customização dos programas de computador (6204-0/00)"
+        ]
+      }
+    }
+  ]
+}

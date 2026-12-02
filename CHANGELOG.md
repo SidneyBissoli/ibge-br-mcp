@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`ibge_datasaude` em `formato: "json"` omitia o aviso de projeção** (e a nota de unidades removidas por
+  `campos`): o ramo JSON retornava antes das notas. Achado pelo gravador da camada 3, que recusou gravar o caso.
+
+### Internal
+
+- **Quatro camadas de teste por ferramenta** (`@sbissoli/mcp-tool-tests` 0.2.0): uma tabela de casos com conteúdo
+  conferido (`tests/support/tool-cases.ts`, 23 tools), reprodução das respostas gravadas da fonte no `npm test`
+  com portão de tamanho, a mesma tabela ao vivo no cron semanal, guarda de cobertura derivada do `tools/list` e
+  avaliação de respostas pelo `@sbissoli/mcp-evals/answers` 0.3.0 (`npm run eval:answers`, 23/23 em produção).
+  `search`/`fetch` ganharam consulta de seleção (4a). A sonda que escolheu os argumentos achou os cinco defeitos
+  consertados na 5.11.1 e na 5.11.2.
+
+### Fixed
+
 - **`ibge_datasaude` nunca devolveu valor para `esperanca_vida` nem `mortalidade_infantil`.** A tabela 7362 é
   a edição 2018 das Projeções da População: o período dela é a EDIÇÃO e o ano projetado (2000 a 2060) é a
   classificação 1933. Sem a classificação, a fonte responde ".." em toda célula — e as duas tools ainda

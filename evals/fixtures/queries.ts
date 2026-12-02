@@ -284,4 +284,17 @@ export const FIXTURES: EvalFixture[] = [
     expectedTools: ["ibge_cnae"],
     note: "Hierarquia da classificação CNAE é ibge_cnae (código='J').",
   },
+  // ── deep-research — o contrato `search`/`fetch` do ChatGPT ────────────────
+  {
+    id: "ctrl-13",
+    query: "Procure no catálogo do IBGE documentos sobre o IPCA para eu abrir um deles inteiro depois.",
+    expectedTools: ["search"],
+    note: "Descoberta de documentos no catálogo (a forma do Deep Research) é `search`; as tools ibge_* respondem perguntas de dado. Acrescentada em 02/12/2026: a guarda de cobertura exige toda tool em alguma consulta.",
+  },
+  {
+    id: "ctrl-14",
+    query: 'A busca me deu o id "sidra:6579". Abra esse documento inteiro.',
+    expectedTools: ["fetch"],
+    note: "Um id devolvido pelo `search` se abre com `fetch` (a segunda metade do contrato Deep Research).",
+  },
 ];
