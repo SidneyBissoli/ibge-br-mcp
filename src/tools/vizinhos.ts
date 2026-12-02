@@ -30,7 +30,9 @@ export const vizinhosSchema = z.object({
   raio: z
     .number()
     .optional()
-    .describe("Raio em km para buscar municípios próximos (usa centróides)"),
+    .describe(
+      "NÃO aplicado: a API de Localidades não publica centróides. Se informado, a resposta avisa que a lista é a da mesorregião, sem filtro por distância"
+    ),
   incluir_dados: z
     .boolean()
     .optional()
@@ -60,7 +62,7 @@ export const vizinhosOutputSchema = z.object({
           .describe("População do município vizinho (apenas quando incluir_dados=true)"),
       })
     )
-    .describe("Lista de municípios próximos (mesma mesorregião)"),
+    .describe("Municípios da mesma mesorregião do consultado (todos, sem corte)"),
   total: z.number().describe("Quantidade de municípios próximos encontrados"),
 });
 
@@ -157,12 +159,6 @@ export async function ibgeVizinhos(input: VizinhosInput): Promise<StructuredTool
         return erroNaoEncontrado(formatNoNeighborsFound(municipioNome, municipioId));
       }
 
-      // If radius specified, filter by distance
-      if (input.raio) {
-        // This would require centroid data which we don't have directly
-        // For now, we'll note this limitation
-      }
-
       // Get additional data if requested
       let vizinhosData: VizinhoInfo[] = vizinhos.map((v) => ({
         codigo: v.codigo,
@@ -170,8 +166,9 @@ export async function ibgeVizinhos(input: VizinhosInput): Promise<StructuredTool
         uf: v.uf,
       }));
 
+      let urlPopulacao: string | undefined;
       if (input.incluir_dados) {
-        vizinhosData = await enrichVizinhosData(vizinhosData);
+        ({ vizinhos: vizinhosData, url: urlPopulacao } = await enrichVizinhosData(vizinhosData));
       }
 
       // Principal data fetch: the state municipality list from which the
@@ -198,17 +195,9 @@ export async function ibgeVizinhos(input: VizinhosInput): Promise<StructuredTool
             url: municipiosUrl,
           },
           ...(urlDoNome !== municipiosUrl ? [{ fields: ["municipio.nome"], url: urlDoNome }] : []),
-          ...vizinhosData.flatMap((v) =>
-            v.populacao !== undefined && v.urlPopulacao
-              ? [
-                  {
-                    fields: [`vizinhos[${v.codigo}].populacao`],
-                    url: v.urlPopulacao,
-                    dataset: "4709",
-                  },
-                ]
-              : []
-          ),
+          ...(urlPopulacao
+            ? [{ fields: ["vizinhos[].populacao"], url: urlPopulacao, dataset: "4709" }]
+            : []),
         ],
       });
 
@@ -246,8 +235,6 @@ interface VizinhoInfo {
   nome: string;
   uf?: string;
   populacao?: number;
-  /** The SIDRA URL the population came from (provenance part; never in the payload). */
-  urlPopulacao?: string;
   area?: number;
 }
 
@@ -328,54 +315,54 @@ async function getVizinhosFromMalha(municipioId: string): Promise<VizinhoBasico[
     throw error;
   }
 
-  // For now, use a heuristic approach based on municipality codes
-  // Municipalities with similar codes are often geographically close
+  // Same mesoregion = same `microrregiao.mesorregiao.id` in the source's record. Until
+  // 2026-12-02 this compared the first 4 digits of the CODE, which do not encode the
+  // mesoregion (UF + sequence): every municipality got the first 10 of its state — Rio
+  // Branco's "neighbours" included Cruzeiro do Sul, in Vale do Juruá.
   const ufCode = municipioId.substring(0, 2);
-  const mesoCode = municipioId.substring(0, 4);
-
-  // Get all municipalities from the state
   const stateMunicipios = await getMunicipiosByUf(ufCode);
+  const alvo = stateMunicipios.find((m) => String(m.id) === municipioId);
+  const mesoId = alvo?.microrregiao?.mesorregiao?.id;
+  if (mesoId === undefined) return [];
 
-  // Find municipalities in the same mesoregion (more likely to be neighbors)
-  const sameRegion = stateMunicipios.filter((m) => {
-    const mCode = String(m.id);
-    return mCode !== municipioId && mCode.startsWith(mesoCode);
-  });
-
-  // Return up to 10 municipalities from same mesoregion
-  return sameRegion.slice(0, 10).map((m) => ({
-    codigo: String(m.id),
-    nome: m.nome,
-    uf: m.microrregiao?.mesorregiao?.UF?.sigla,
-  }));
+  // All of them: the old silent cut at 10 said "Quantidade encontrada: 10" for any size.
+  return stateMunicipios
+    .filter((m) => String(m.id) !== municipioId && m.microrregiao?.mesorregiao?.id === mesoId)
+    .map((m) => ({
+      codigo: String(m.id),
+      nome: m.nome,
+      uf: m.microrregiao?.mesorregiao?.UF?.sigla,
+    }));
 }
 
-async function enrichVizinhosData(vizinhos: VizinhoInfo[]): Promise<VizinhoInfo[]> {
-  // Get population data for neighbors
-  const enriched: VizinhoInfo[] = [];
-
-  for (const v of vizinhos) {
-    try {
-      // Try to get population from SIDRA
-      // Pela API de Agregados v3 (ver src/sidra-agregados.ts); o `/f/n` do
-      // apisidra é ignorado na tradução — a v3 já devolve o valor em `V`.
-      const { url, data } = await fetchSidra(
-        `/t/4709/n6/${v.codigo}/v/93/p/last/f/n`,
-        CACHE_TTL.SHORT,
-        RETRY_PRESETS.QUICK
-      );
-      if (data && data.length > 1 && data[1].V) {
-        v.populacao = parseInt(data[1].V);
-        v.urlPopulacao = url;
-      }
-    } catch {
-      // Ignore errors, just don't add population
+async function enrichVizinhosData(
+  vizinhos: VizinhoInfo[]
+): Promise<{ vizinhos: VizinhoInfo[]; url?: string }> {
+  // ONE query for every neighbour (the Agregados API takes a list of N6 codes): one per
+  // neighbour was fine for 10 and is not for a whole mesoregion. Censo 2022 population
+  // (table 4709). A failure leaves the population out — it is an extra, not the answer.
+  try {
+    const codigos = vizinhos.map((v) => v.codigo).join(",");
+    const { url, data } = await fetchSidra(
+      `/t/4709/n6/${codigos}/v/93/p/last/f/n`,
+      CACHE_TTL.SHORT,
+      RETRY_PRESETS.QUICK
+    );
+    const porCodigo = new Map<string, number>();
+    for (const linha of (data ?? []).slice(1)) {
+      const valor = Number(linha.V);
+      if (linha.D1C && Number.isFinite(valor)) porCodigo.set(String(linha.D1C), valor);
     }
-
-    enriched.push(v);
+    if (porCodigo.size === 0) return { vizinhos };
+    return {
+      vizinhos: vizinhos.map((v) =>
+        porCodigo.has(v.codigo) ? { ...v, populacao: porCodigo.get(v.codigo) } : v
+      ),
+      url,
+    };
+  } catch {
+    return { vizinhos };
   }
-
-  return enriched;
 }
 
 function formatResponse(
@@ -387,7 +374,12 @@ function formatResponse(
   let output = `## Municípios Próximos: ${municipioNome}\n\n`;
 
   output += `**Código IBGE:** ${municipioId}\n`;
-  output += `**Quantidade encontrada:** ${vizinhos.length}\n\n`;
+  output += `**Municípios da mesma mesorregião:** ${vizinhos.length}\n\n`;
+  if (input.raio !== undefined) {
+    output +=
+      `> **O raio de ${input.raio} km NÃO foi aplicado:** a API de Localidades do IBGE não publica ` +
+      "centróides. A lista abaixo é a mesorregião inteira, sem filtro por distância.\n\n";
+  }
 
   if (vizinhos.length === 0) {
     output += "Nenhum município vizinho encontrado.\n";
@@ -400,7 +392,7 @@ function formatResponse(
     output += "|:------:|:----------|:--:|----------:|\n";
 
     for (const v of vizinhos) {
-      const pop = v.populacao ? formatNumber(v.populacao) : "-";
+      const pop = v.populacao !== undefined ? formatNumber(v.populacao) : "-";
       output += `| ${v.codigo} | ${v.nome} | ${v.uf || "-"} | ${pop} |\n`;
     }
   } else {

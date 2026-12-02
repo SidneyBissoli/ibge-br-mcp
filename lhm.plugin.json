@@ -1,7 +1,7 @@
 {
   "identifier": "sidneybissoli-ibge-br-mcp",
   "name": "IBGE Brasil MCP",
-  "version": "5.11.0",
+  "version": "5.11.1",
   "description": "MCP server giving AI assistants live, sourced access to Brazilian public data — geography, census, economy and health — from the official IBGE APIs. Exact figures with provenance, not approximations.",
   "author": "Sidney da Silva Pereira Bissoli",
   "authorUrl": "https://github.com/SidneyBissoli",
@@ -8819,7 +8819,7 @@
             "type": "string"
           },
           "raio": {
-            "description": "Raio em km para buscar municípios próximos (usa centróides)",
+            "description": "NÃO aplicado: a API de Localidades não publica centróides. Se informado, a resposta avisa que a lista é a da mesorregião, sem filtro por distância",
             "type": "number"
           },
           "uf": {
@@ -9084,7 +9084,7 @@
             "type": "number"
           },
           "vizinhos": {
-            "description": "Lista de municípios próximos (mesma mesorregião)",
+            "description": "Municípios da mesma mesorregião do consultado (todos, sem corte)",
             "items": {
               "additionalProperties": false,
               "properties": {

@@ -2,6 +2,7 @@ import { z } from "zod";
 import { IBGE_API } from "../types.js";
 import { CACHE_TTL } from "../cache.js";
 import { fetchSidra } from "../sidra-agregados.js";
+import { porQueVazio, provenienciaDoVazio } from "./sidra.js";
 import { withMetrics } from "../metrics.js";
 import { createMarkdownTable } from "../utils/index.js";
 import { ValidationErrors, erroDoCatch, erroContrato, erroComClasse } from "../errors.js";
@@ -459,11 +460,15 @@ export async function ibgeCenso(input: CensoInput): Promise<StructuredToolResult
       }): Provenance =>
         provenienciaIbge({ fonte: "SIDRA", url, chaveCache: key, pesquisa, dataset, ...opts });
 
-      if (!data || data.length === 0) {
+      // Header-only answer = no data (see ibge_sidra); explain a missing period when it is one.
+      if (!data || sidraRecords(data).registros.length === 0) {
+        const motivo = await porQueVazio(tabelaInfo.tabela, periodos);
         return {
-          markdown: "Nenhum dado encontrado para os parâmetros informados.",
-          structured: { ...meta, ...sidraRecords(data), unidades: sidraUnidades(data) },
-          provenance: proveniencia(),
+          markdown: motivo?.texto ?? "Nenhum dado encontrado para os parâmetros informados.",
+          structured: { ...meta, ...sidraRecords(data ?? []), unidades: sidraUnidades(data ?? []) },
+          provenance: motivo
+            ? provenienciaDoVazio({ url, chaveCache: key, pesquisa, dataset }, motivo)
+            : proveniencia(),
         };
       }
 

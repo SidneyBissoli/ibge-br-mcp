@@ -294,7 +294,8 @@ const calendarioMagro = {
 };
 
 function munVizinho(id: number, nome: string, sigla = "SP") {
-  return { id, nome, microrregiao: { mesorregiao: { UF: { sigla } } } };
+  // Same mesoregion (3515) — the tool compares the mesoregion id, never the code prefix.
+  return { id, nome, microrregiao: { mesorregiao: { id: 3515, UF: { sigla } } } };
 }
 const municipiosDoEstado = [
   munVizinho(3550308, "São Paulo"),
@@ -494,7 +495,7 @@ const CASOS: Caso[] = [
 
   {
     nome: "ibge_vizinhos",
-    cobre: "vizinhos por prefixo",
+    cobre: "vizinhos da mesma mesorregião",
     mock: () => {
       mockFetch
         .mockResolvedValueOnce(mockResponse(munVizinho(3550308, "São Paulo")))

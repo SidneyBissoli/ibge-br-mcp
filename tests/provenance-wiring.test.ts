@@ -225,9 +225,10 @@ const calendarioPayload = {
   ],
 };
 
-// Municípios do estado para ibge_vizinhos (mesmo prefixo 3550 = vizinhos)
+// Municípios do estado para ibge_vizinhos (mesma mesorregião 3515 = vizinhos)
 function munVizinho(id: number, nome: string, sigla = "SP") {
-  return { id, nome, microrregiao: { mesorregiao: { UF: { sigla } } } };
+  // Same mesoregion (3515) — the tool compares the mesoregion id, never the code prefix.
+  return { id, nome, microrregiao: { mesorregiao: { id: 3515, UF: { sigla } } } };
 }
 const municipiosDoEstado = [
   munVizinho(3550308, "São Paulo"),

@@ -112,11 +112,8 @@ export async function ibgePesquisas(input: PesquisasInput): Promise<StructuredTo
       // Filter by busca if specified
       let filtered = data;
       if (input.busca) {
-        const searchTerm = input.busca.toLowerCase();
-        filtered = data.filter(
-          (p) =>
-            p.id.toLowerCase().includes(searchTerm) || p.nome.toLowerCase().includes(searchTerm)
-        );
+        const busca = input.busca;
+        filtered = data.filter((p) => casaPesquisa(p, busca));
       }
 
       if (filtered.length === 0) {
@@ -272,4 +269,33 @@ function categorizarPesquisas(pesquisas: PesquisaCompleta[]): Record<string, Pes
   }
 
   return categorias;
+}
+
+const semAcento = (t: string): string =>
+  t
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase();
+
+const PALAVRAS_DE_LIGACAO = new Set(["de", "da", "do", "das", "dos", "por", "e", "a", "o", "em", "para", "na", "no"]);
+
+/** "Pesquisa Nacional por Amostra de Domicílios Contínua" → "pnadc". */
+export function siglaDaPesquisa(nome: string): string {
+  return semAcento(nome)
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w && !PALAVRAS_DE_LIGACAO.has(w))
+    .map((w) => w[0])
+    .join("");
+}
+
+/**
+ * The source lists surveys by full name only, and people search by the acronym: "PNAD" found
+ * nothing (2026-12-02). Accent-insensitive on id and name, plus the acronym of the name's initials
+ * for a one-word term of 3+ letters (PNAD, PNADC, POF, PIA).
+ */
+export function casaPesquisa(p: { id: string; nome: string }, busca: string): boolean {
+  const termo = semAcento(busca.trim());
+  if (!termo) return true;
+  if (semAcento(p.id).includes(termo) || semAcento(p.nome).includes(termo)) return true;
+  return /^[a-z0-9]{3,}$/.test(termo) && siglaDaPesquisa(p.nome).startsWith(termo);
 }
