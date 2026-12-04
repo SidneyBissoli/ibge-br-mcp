@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.13.0] - 2026-12-04
+
+### Changed
+
+- **A descrição do `ibge_sidra` deixa de contar história.** Dizia "since 2026-09-16 SIDRA tables are read
+  through the Aggregates API, whose ceiling is lower than SIDRA's old 100,000-value cap"; agora diz só o que
+  vale hoje (as tabelas são lidas pela API de Agregados, que limita o tamanho de cada consulta) e mantém o
+  exemplo medido (todos os municípios × 12 períodos anuais falha, × 8 funciona). Superfície publicada nova,
+  por isso minor; nenhum comportamento mudou.
+
 ### Internal
 
 - **A guarda de cobertura (camada 1) passa a ser a do `@sbissoli/mcp-tool-tests` 0.3.0** (`problemasDeCobertura`,
