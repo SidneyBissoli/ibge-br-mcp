@@ -13,13 +13,16 @@
 [![GitHub Sponsors](https://img.shields.io/github/sponsors/SidneyBissoli?logo=githubsponsors&label=Sponsor&color=db61a2)](https://github.com/sponsors/SidneyBissoli)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+🇺🇸 [Read in English](https://github.com/SidneyBissoli/ibge-br-mcp/blob/main/README.md)
+
 **Dados públicos brasileiros ao vivo e exatos para o seu assistente de IA — com procedência, não chute.**
 
 Pergunte a um LLM _"qual era a população de Belo Horizonte no Censo 2022?"_ e você recebe um número plausível, tirado do treino: talvez certo, talvez desatualizado, sem fonte. O `ibge-br-mcp` faz o seu assistente consultar as APIs oficiais do **IBGE** em tempo real — devolvendo o valor exato junto com a tabela e o período de onde ele veio.
 
-🇺🇸 [Read in English](README.md)
-
 Este servidor implementa o [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) para dar aos assistentes de IA acesso ao vivo e estruturado aos dados públicos geográficos, demográficos, econômicos e de saúde do Brasil — vindos das APIs do IBGE (inclusive os indicadores de saúde, servidos pelo SIDRA do IBGE).
+
+> **Projeto independente.** Cliente comunitário das APIs públicas do IBGE, sem vínculo com o
+> Instituto Brasileiro de Geografia e Estatística nem endosso dele. Os dados são do IBGE.
 
 ## Veja na prática
 
@@ -55,7 +58,7 @@ entre elas ranquear os 5.570 municípios numa chamada só.
 
 ## Procedência dos dados
 
-Desde a v3.3.0 toda resposta bem-sucedida carrega um **bloco de procedência**
+Toda resposta bem-sucedida carrega um **bloco de procedência**
 ([contrato do portfólio v1.0](https://www.npmjs.com/package/@sbissoli/mcp-provenance)),
 de modo que cada número é citavel, auditável e reproduzível. O bloco sai por
 três canais:
@@ -82,8 +85,7 @@ calculados no servidor a partir dos valores brutos do IBGE.
 período nem se é variação no mês, acumulado no ano ou em 12 meses, número-índice
 ou nível — quem diz é a coluna de período do registro e o rótulo `Variável`, e
 cada entrada do `ibge_indicadores` está presa à única variável que o nome dela
-promete (desde a 5.7.0; antes, nove delas misturavam todas as variáveis da
-tabela). O `data_vintage` é ordenado pelo código de período do SIDRA, então um
+promete, nunca uma mistura das variáveis da tabela. O `data_vintage` é ordenado pelo código de período do SIDRA, então um
 pedido de janeiro a dezembro sai "janeiro 2024–dezembro 2024". Todo valor é a
 versão que o SIDRA publica no `retrieved_at`: o IBGE revisa números já divulgados
 (PIB trimestral, reponderação da PNAD, PIM/PMC/PMS) e não guarda a versão anterior.
@@ -196,15 +198,13 @@ Descobrir → inspecionar → consultar: `ibge_pesquisas` / `ibge_sidra_tabelas`
 
 ### Pergunte com as suas palavras, não com as do IBGE
 
-O IBGE nomeia as tabelas no português estatístico oficial, e `ibge_sidra_tabelas` casava o que
-você escreveu contra o nome da tabela por substring pura, acento incluído — então `populacao`
-(sem til, como todo mundo digita) devolvia **zero**, e a palavra de todo dia para um conceito que
-o IBGE chama de outro nome também. Medido nos 9.336 agregados da API de Agregados (16/09/2026)
-e consertado na 5.1.0: os dois lados são normalizados, toda palavra precisa casar (AND) e a
-palavra de todo dia é expandida para a do IBGE — a resposta diz isso em `notas_vocabulario`, e
+O IBGE nomeia as tabelas no português estatístico oficial, então `populacao` (sem til, como todo
+mundo digita) ou a palavra de todo dia para um conceito que o IBGE chama de outro nome não casariam
+literalmente com nome de tabela nenhum. Por isso `ibge_sidra_tabelas` normaliza os dois lados, exige que toda palavra case (AND) e
+expande a palavra de todo dia para a do IBGE — a resposta diz isso em `notas_vocabulario`, e
 zero resultado vem com a saída.
 
-| você pergunta | achava | o IBGE escreve | acha |
+| você pergunta | casamento literal | o IBGE escreve | acha |
 | --- | ---: | --- | ---: |
 | `populacao`, `ocupacao`, `instrucao`, `saude`, `area`, `agua` | 0 | população, ocupação, instrução, saúde, área, água | 520, 364, 698, 518, 956, 256 |
 | `desemprego` | 4 | desocupação | 33 |
@@ -555,7 +555,7 @@ ibge_datasaude(indicador="listar")
 
 - **Localidades**: `servicodados.ibge.gov.br/api/v1/localidades`
 - **Nomes**: `servicodados.ibge.gov.br/api/v2/censos/nomes`
-- **Agregados/SIDRA**: `servicodados.ibge.gov.br/api/v3/agregados` (as tabelas do SIDRA são lidas aqui com `view=flat`; o `apisidra.ibge.gov.br` está atrás de um desafio do Cloudflare só para navegador desde 15/09/2026)
+- **Agregados/SIDRA**: `servicodados.ibge.gov.br/api/v3/agregados` (as tabelas do SIDRA são lidas aqui com `view=flat`; o `apisidra.ibge.gov.br` está atrás de um desafio do Cloudflare só para navegador)
 - **Malhas**: `servicodados.ibge.gov.br/api/v3/malhas`
 - **Notícias**: `servicodados.ibge.gov.br/api/v3/noticias`
 - **População**: `servicodados.ibge.gov.br/api/v1/projecoes/populacao`
@@ -689,6 +689,13 @@ procedimento: [SPEC.md do `@sbissoli/mcp-surface`](https://github.com/SidneyBiss
 curl -sO https://raw.githubusercontent.com/SidneyBissoli/mcp-br-commons/main/packages/mcp-surface/exemplos/verify.mjs
 node verify.mjs io.github.SidneyBissoli/ibge-br-mcp
 ```
+
+## Como contribuir
+
+Achou um número errado ou uma resposta confusa? Abra uma [issue](https://github.com/SidneyBissoli/ibge-br-mcp/issues) com a pergunta feita,
+a ferramenta e os argumentos usados e o que você esperava (em português ou inglês). Para mudanças no
+código, leia o [CONTRIBUTING.md](https://github.com/SidneyBissoli/ibge-br-mcp/blob/main/CONTRIBUTING.md) e abra uma issue antes de um pull
+request grande.
 
 ## Licença
 
