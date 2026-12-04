@@ -13,13 +13,16 @@
 [![GitHub Sponsors](https://img.shields.io/github/sponsors/SidneyBissoli?logo=githubsponsors&label=Sponsor&color=db61a2)](https://github.com/sponsors/SidneyBissoli)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+🇧🇷 [Leia em Português](https://github.com/SidneyBissoli/ibge-br-mcp/blob/main/LEIA-ME.md)
+
 **Live, exact Brazilian public data for your AI assistant — with provenance, not guesswork.**
 
 Ask an LLM _"what was Belo Horizonte's population in the 2022 Census?"_ and you get a plausible number from its training data: maybe right, maybe outdated, with no source. `ibge-br-mcp` instead has your assistant query the official **IBGE** APIs in real time — returning the exact figure together with the table and period it came from.
 
-🇧🇷 [Leia em Português](LEIA-ME.md)
-
 This server implements the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) to give AI assistants live, structured access to Brazil's public geographic, demographic, economic, and health data — sourced from the IBGE APIs (including health indicators served through IBGE's SIDRA system).
+
+> **Independent project.** A community-built client of the IBGE's public APIs, not affiliated with
+> or endorsed by the Instituto Brasileiro de Geografia e Estatística. The data are the IBGE's.
 
 ## See it in action
 
@@ -58,7 +61,7 @@ ranking all 5,570 municipalities in a single call.
 
 ## Data provenance
 
-Since v3.3.0 every successful tool response carries a **provenance block**
+Every successful tool response carries a **provenance block**
 ([portfolio contract v1.0](https://www.npmjs.com/package/@sbissoli/mcp-provenance)),
 so each number is citable, auditable, and reproducible. The block is emitted on
 three channels:
@@ -85,8 +88,7 @@ aggregates are computed server-side from the raw IBGE values.
 its period nor whether it is a monthly change, a year-to-date or 12-month
 accumulation, an index or a level — the record's period column and its
 `Variável` label do, and each `ibge_indicadores` entry is pinned to the one
-variable its name promises (since 5.7.0; before, nine of them mixed every
-variable of the table). `data_vintage` is ordered by the SIDRA period code, so
+variable its name promises, never a mix of the table's variables. `data_vintage` is ordered by the SIDRA period code, so
 a January–December request reads "janeiro 2024–dezembro 2024". Every value is
 the version SIDRA publishes at `retrieved_at`: IBGE revises published figures
 (quarterly GDP, PNAD reweighting, PIM/PMC/PMS) and keeps no earlier version.
@@ -199,15 +201,13 @@ Discover → inspect → query: `ibge_pesquisas` / `ibge_sidra_tabelas` (find a 
 
 ### Ask in your words, not the IBGE's
 
-The IBGE names its tables in official statistical Portuguese, and `ibge_sidra_tabelas` matched
-your words against the table name as a plain substring, accents included — so `populacao`
-(no tilde, as anyone types it) returned *nothing at all*, and so did the everyday word for a
-concept the IBGE names differently. Measured over the 9,336 tables of the Aggregates API
-(2026-09-16), fixed since 5.1.0: both sides are normalised, every word must match (AND), and
-the everyday word is expanded to the IBGE's own — the response says so in `notas_vocabulario`,
+The IBGE names its tables in official statistical Portuguese, so `populacao` (no tilde, as
+anyone types it) or the everyday word for a concept the IBGE names differently would match no
+table name literally. `ibge_sidra_tabelas` therefore normalises both sides, requires every word to match (AND) and
+expands the everyday word to the IBGE's own — the response says so in `notas_vocabulario`,
 and zero results come with a way out.
 
-| you ask | hits before | the IBGE writes | hits |
+| you ask | literal matches | the IBGE writes | hits |
 | --- | ---: | --- | ---: |
 | `populacao`, `ocupacao`, `instrucao`, `saude`, `area`, `agua` | 0 | população, ocupação, instrução, saúde, área, água | 520, 364, 698, 518, 956, 256 |
 | `desemprego` | 4 | desocupação | 33 |
@@ -557,7 +557,7 @@ ibge_datasaude(indicador="listar")
 
 - **Localities**: `servicodados.ibge.gov.br/api/v1/localidades`
 - **Names**: `servicodados.ibge.gov.br/api/v2/censos/nomes`
-- **Aggregates/SIDRA**: `servicodados.ibge.gov.br/api/v3/agregados` (SIDRA tables are read here with `view=flat`; `apisidra.ibge.gov.br` has been behind a browser-only Cloudflare challenge since 2026-09-15)
+- **Aggregates/SIDRA**: `servicodados.ibge.gov.br/api/v3/agregados` (SIDRA tables are read here with `view=flat`; `apisidra.ibge.gov.br` has been behind a browser-only Cloudflare challenge)
 - **Meshes**: `servicodados.ibge.gov.br/api/v3/malhas`
 - **News**: `servicodados.ibge.gov.br/api/v3/noticias`
 - **Population**: `servicodados.ibge.gov.br/api/v1/projecoes/populacao`
@@ -688,6 +688,12 @@ To check it yourself (Node 18+, no dependencies):
 curl -sO https://raw.githubusercontent.com/SidneyBissoli/mcp-br-commons/main/packages/mcp-surface/exemplos/verify.mjs
 node verify.mjs io.github.SidneyBissoli/ibge-br-mcp
 ```
+
+## Contributing
+
+Found a wrong number or a confusing answer? Open an [issue](https://github.com/SidneyBissoli/ibge-br-mcp/issues) with the question asked,
+the tool and arguments used and what you expected (English or Portuguese). For code changes, read
+[CONTRIBUTING.md](https://github.com/SidneyBissoli/ibge-br-mcp/blob/main/CONTRIBUTING.md) and open an issue before a large pull request.
 
 ## License
 
