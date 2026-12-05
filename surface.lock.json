@@ -1,8 +1,8 @@
 {
   "$comentario": "Impressão digital da superfície (@sbissoli/mcp-surface). Não editar à mão: `npm run surface:lock` regrava, e só aceita superfície nova sob versão nova.",
   "declarada": {
-    "versao": "5.13.0",
-    "sha256": "c34333efd942293ad473cc27310db798847d09571460a636570f3948af4baeb8",
+    "versao": "6.0.0",
+    "sha256": "74a6a5fc0a3e4ec7bccd208ba85fddfaade24c80e58bc85939ef01cf10ef398a",
     "conteudo": {
       "initialize": {
         "capabilities": {
@@ -360,7 +360,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -714,7 +713,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -1274,7 +1272,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -1657,7 +1654,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -2113,7 +2109,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -2470,7 +2465,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -3049,7 +3043,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -3419,7 +3412,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -3777,7 +3769,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -4339,7 +4330,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -4765,7 +4755,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -5169,7 +5158,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -5483,7 +5471,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -5823,7 +5810,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -6180,7 +6166,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -6587,7 +6572,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -7105,7 +7089,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -7470,7 +7453,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -8041,7 +8023,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -8464,7 +8445,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -8831,7 +8811,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -9154,7 +9133,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],
@@ -9450,7 +9428,6 @@
                   "source_url",
                   "data_vintage",
                   "retrieved_at",
-                  "retrieval",
                   "citation",
                   "license"
                 ],

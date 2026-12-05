@@ -86,8 +86,8 @@ describe("withAnalytics", () => {
     expect(points).toHaveLength(1);
     expect(points[0]!).toEqual({
       indexes: ["ibge_estados"],
-      blobs: ["ibge_estados", "ok", "", "", "BR", "Claro NXT", "", "", "", ""],
-      doubles: [0],
+      blobs: ["ibge_estados", "ok", "", "", "BR", "Claro NXT", "", "", "", "", ""],
+      doubles: [0, 0, 0, 0, 0],
     });
   });
 
@@ -99,7 +99,7 @@ describe("withAnalytics", () => {
     await microtasks();
     expect(points).toHaveLength(1);
     expect(points[0]!.blobs?.[1]).toBe("error");
-    expect(points[0]!.doubles).toEqual([1]);
+    expect(points[0]!.doubles).toEqual([1, 0, 0, 0, 0]);
   });
 
   it("chamadas sucessivas (ok, error, ok) geram uma linha cada", async () => {
@@ -123,7 +123,7 @@ describe("withAnalytics", () => {
     const record = withAnalytics(() => {}, dataset, { self: true, country: "US", asOrg: "Anthropic", sessao: "" });
     record("tool_call", "ibge_estados");
     await microtasks();
-    expect(points[0]!.blobs).toEqual(["ibge_estados", "ok", "", "self", "US", "Anthropic", "", "", "", ""]);
+    expect(points[0]!.blobs).toEqual(["ibge_estados", "ok", "", "self", "US", "Anthropic", "", "", "", "", ""]);
   });
 
   it("repassa todos os eventos ao registrador original", () => {
