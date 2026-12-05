@@ -885,7 +885,8 @@ Examples:
 - List indicators: indicador="listar"
 
 Use this tool ONLY to rank/compare 2–10 localities on one indicator.
-For a single locality, use ibge_cidades (municipal panel), ibge_censo, or ibge_sidra.
+For a single locality, use ibge_cidades (municipal panel), ibge_censo, or ibge_sidra — area, density or
+population of ONE municipality is ibge_cidades, even though this tool also lists those indicators.
 
 Behavior: read-only and idempotent — a live GET against the public IBGE APIs (SIDRA and Localidades). Returns Markdown plus a typed structuredContent payload.`,
       inputSchema: compararSchema.strict(),
@@ -1067,7 +1068,8 @@ Examples:
 - View surveys: tipo="pesquisas"
 - Available indicators: tipo="indicador"
 
-This tool is the panel for a SINGLE municipality (Cidades@).
+This tool is the panel for a SINGLE municipality (Cidades@): any of its indicators for one municipality —
+e.g. territorial area and population density of one city — is this tool, not ibge_comparar.
 Use a different tool when:
 - Census themes / historical series → ibge_censo
 - Comparing multiple municipalities → ibge_comparar

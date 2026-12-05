@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.2.0] - 2026-12-05
+
+### Changed
+
+- **Área e densidade de UM município apontam para o `ibge_cidades`.** A rodada paga de seleção de tool
+  (Sonnet 5.5, 05/12/2026) mandou "área territorial e densidade demográfica de Palmas" ao `ibge_comparar`,
+  que lista os mesmos indicadores; em 08/08/2026 a mesma pergunta tinha ido ao `ibge_geocodigo`. As
+  descrições do `ibge_cidades` e do `ibge_comparar` passam a dizer que qualquer indicador de um município
+  só é do painel. Superfície publicada nova, por isso minor; nenhum comportamento mudou.
+
+### Fixed
+
+- **Gabarito do eval `eco-06`.** "Variação mais recente da produção industrial" esperava o
+  `ibge_indicadores`, que desde a 5.7.0 devolve só o número-índice (2022 = 100) da tabela 8888; a variação
+  é outra variável e a descrição manda pedi-la ao `ibge_sidra`, que foi o que o modelo escolheu.
+
 ## [6.1.0] - 2026-12-04
 
 Tempo 2 do contrato de proveniência 2.0: **liga o contrato 2.0** — a medição de obtenção (idas à

@@ -105,8 +105,10 @@ export const FIXTURES: EvalFixture[] = [
   {
     id: "eco-06",
     query: "Qual a variação mais recente da produção industrial brasileira?",
-    expectedTools: ["ibge_indicadores"],
-    note: "Indicador conjuntural nomeado (industria) é ibge_indicadores.",
+    expectedTools: ["ibge_sidra"],
+    note:
+      "A VARIAÇÃO publicada é outra variável da tabela 8888: desde a 5.7.0 o indicador `industria` devolve só o " +
+      "número-índice (2022 = 100), e a própria descrição manda pedir a outra variável ao ibge_sidra.",
   },
 
   // ── localidades ──────────────────────────────────────────────────────────
