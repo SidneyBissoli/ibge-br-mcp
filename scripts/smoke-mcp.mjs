@@ -26,7 +26,7 @@
  */
 
 import { spawn } from "node:child_process";
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { criarSmoke } from "@sbissoli/mcp-live-source";
 
 const args = process.argv.slice(2);
@@ -278,33 +278,34 @@ await ouPara(
   ),
 );
 
-// A contagem esperada NÃO é um literal: vem do baseline de superfície mais
-// recente (baselines/surface-stdio-<versão>.json, ver baselines/README.md).
-// Mudou a superfície sem recapturar o baseline → o smoke fica vermelho, que é
-// o combinado; um "21" pinado aqui ficou para trás na 4.3.0 e derrubou o
+// As tools esperadas NÃO são um literal: vêm da trava da superfície
+// (surface.lock.json, `declarada.conteudo.tools`, regravada por `npm run
+// surface:lock`). Um "21" pinado aqui ficou para trás na 4.3.0 e derrubou o
 // deploy com a produção certa.
-const versaoDe = (nome) => nome.match(/(\d+)\.(\d+)\.(\d+)/).slice(1).map(Number);
-const baselineMaisRecente = readdirSync("baselines")
-  .filter((f) => /^surface-stdio-\d+\.\d+\.\d+\.json$/.test(f))
-  .sort((a, b) => {
-    const [va, vb] = [versaoDe(a), versaoDe(b)];
-    return va[0] - vb[0] || va[1] - vb[1] || va[2] - vb[2];
-  })
-  .at(-1);
+const toolsDaTrava = JSON.parse(readFileSync(new URL("../surface.lock.json", import.meta.url), "utf8")).declarada
+  ?.conteudo?.tools;
 
 const { tools } = await ouPara(
   await smoke.verificar(
     "tools/list",
     async () => {
-      exigir(baselineMaisRecente, "nenhum baselines/surface-stdio-*.json para derivar a contagem");
-      const esperado = JSON.parse(readFileSync(`baselines/${baselineMaisRecente}`, "utf8")).toolCount;
+      exigir(Array.isArray(toolsDaTrava) && toolsDaTrava.length > 0, "surface.lock.json sem declarada.conteudo.tools");
       const r = await rpc("tools/list", {});
-      exigir(r.tools.length === esperado, `esperava ${esperado} tools (baseline ${baselineMaisRecente}), veio ${r.tools.length}`);
+      const esperadas = toolsDaTrava.map((t) => t.name).sort();
+      const vieram = r.tools.map((t) => t.name).sort();
+      const faltam = esperadas.filter((n) => !vieram.includes(n));
+      const sobram = vieram.filter((n) => !esperadas.includes(n));
+      exigir(
+        r.tools.length === esperadas.length && faltam.length === 0 && sobram.length === 0,
+        `esperava ${esperadas.length} tools (surface.lock.json), veio ${r.tools.length}` +
+          (faltam.length ? `; faltam: ${faltam.join(", ")}` : "") +
+          (sobram.length ? `; sobram: ${sobram.join(", ")}` : ""),
+      );
       const semTitle = r.tools.filter((t) => !t.title);
       exigir(semTitle.length === 0, `tools sem title: ${semTitle.map((t) => t.name).join(", ")}`);
       return r;
     },
-    { detalhe: (r) => `${r.tools.length} tools (baseline ${baselineMaisRecente}), titles ok` },
+    { detalhe: (r) => `${r.tools.length} tools (= surface.lock.json), titles ok` },
   ),
 );
 
