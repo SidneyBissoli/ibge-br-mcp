@@ -480,7 +480,8 @@ describe("proveniência — fiação em todas as ferramentas (portão de release
       expect(p?.source.agency).toBe("IBGE");
       expect(p?.citation).toMatch(CITACAO_PADRAO);
       expect(p?.license.name).not.toBeNull();
-      // v1.1: the count is REAL. Every tool body runs inside the network
+      // The count is REAL (contract 1.1; under 2.0 it stays in the canonical
+      // block the server builds and goes to telemetry, never to the wire). Every tool body runs inside the network
       // collector (`withMetrics`), and this case went to the (mocked) network
       // with a cold cache — so a null here means a tool builds its block
       // outside the collector, and the diagnostic would lie by omission.
@@ -529,10 +530,10 @@ describe("proveniência — caminho derivado (ibge_sidra com estatísticas D2)",
 });
 
 // ---------------------------------------------------------------------------
-// Contrato 1.3 no fio: o que o concise e o rodapé passam a dizer
+// Contrato 2.0 no fio (o que a 1.3 trouxe, sem `retrieval`): o que o concise e o rodapé dizem
 // ---------------------------------------------------------------------------
 
-describe("contrato 1.3 no fio — revision sempre; derived só quando o servidor calculou", () => {
+describe("contrato 2.0 no fio — revision sempre; derived só quando o servidor calculou; retrieval nunca", () => {
   const LINHA_CALCULO = "Valores calculados pelo servidor a partir dos dados da fonte:";
 
   beforeEach(() => {
@@ -552,8 +553,8 @@ describe("contrato 1.3 no fio — revision sempre; derived só quando o servidor
     return { bloco, rodape };
   }
 
-  it("o servidor emite a 1.3", () => {
-    expect(provenanceContext.contractVersion).toBe("1.3");
+  it("o servidor emite a 2.0", () => {
+    expect(provenanceContext.contractVersion).toBe("2.0");
   });
 
   it("caso comum (ibge_sidra sem estatísticas): só `revision` é nova; nada de notices nem derived", async () => {
@@ -565,6 +566,7 @@ describe("contrato 1.3 no fio — revision sempre; derived só quando o servidor
     expect(bloco).not.toHaveProperty("notices");
     expect(bloco).not.toHaveProperty("derived");
     expect(bloco).not.toHaveProperty("derivation_note");
+    expect(bloco).not.toHaveProperty("retrieval");
     expect(rodape).not.toContain(LINHA_CALCULO);
   });
 

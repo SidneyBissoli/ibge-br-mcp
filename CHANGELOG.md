@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.1.0] - 2026-12-04
+
+Tempo 2 do contrato de proveniência 2.0: **liga o contrato 2.0** — a medição de obtenção (idas à
+origem, tentativas, anomalias superadas) sai da resposta e fica só na telemetria.
+
+### Changed
+
+- **O servidor emite o contrato de proveniência 2.0** (`contractVersion: "2.0"` em `src/provenance.ts`).
+  O bloco `retrieval` deixa de sair nos três canais: `structuredContent.provenance`, o espelho em
+  `_meta` e o rodapé de texto (a linha "Obtenção instável" não aparece mais). O resto da proveniência
+  não muda (`revision`, `derived`/`derivation_note`, `field_sources`). A medição continua sendo feita e
+  segue gravada na telemetria do Worker (`blob11`/`double4`/`double5`), como desde a 6.0.0.
+- Minor, e não major: o `outputSchema` publicado já declarava `retrieval` como opcional desde a 6.0.0,
+  então um cliente que guardou o schema continua validando a resposta sem a chave. No schema, a
+  descrição do bloco e a de `retrieval` deixam de apresentar o diagnóstico de origem como parte da
+  resposta.
+- O smoke pós-deploy (`scripts/smoke-mcp.mjs`) passa a exigir que o bloco NÃO traga `retrieval`.
+
 ## [6.0.1] - 2026-12-04
 
 ### Changed

@@ -1,5 +1,7 @@
 /**
- * Contract 1.3 on the wire since 5.8.2 (15/10/2026; accepted by the schema since
+ * Contract 2.0 on the wire since 6.1.0 (04/12/2026): everything 1.3 brought, and
+ * `retrieval` no longer leaves the server — the measurement goes to telemetry.
+ * Contract 1.3 was on the wire from 5.8.2 (15/10/2026; accepted by the schema since
  * 5.8.0): the concise block carries `revision` always, `derived` +
  * `derivation_note` when the server computed, and still `field_sources` (1.2)
  * when a response merges sub-sources. The schema `tools/list` publishes did not
@@ -25,14 +27,14 @@ import { createServer, SERVER_INSTRUCTIONS } from "../src/server.js";
 const URL_SIDRA = "https://apisidra.ibge.gov.br/values/t/6579/n1/all/v/all/p/last";
 
 describe("contract version", () => {
-  it("the server emits contract 1.3", () => {
-    expect(provenanceContext.contractVersion).toBe("1.3");
+  it("the server emits contract 2.0", () => {
+    expect(provenanceContext.contractVersion).toBe("2.0");
     const p = provenienciaIbge({
       fonte: "LOCALIDADES",
       url: "https://x",
       pesquisa: "API de Localidades",
     });
-    expect(p.contract_version).toBe("1.3");
+    expect(p.contract_version).toBe("2.0");
   });
 });
 
@@ -60,7 +62,7 @@ describe("revision — informed by the builder (owner's decision: `current` for 
     expect(loc.revision).toEqual({ status: "current", note: null });
   });
 
-  it("reaches the wire under 1.3: the common case gains only `revision`", () => {
+  it("reaches the wire under 2.0: the common case carries `revision` and no `retrieval`", () => {
     const concise = renderConcise(
       provenienciaIbge({ fonte: "SIDRA", url: URL_SIDRA, pesquisa: "SIDRA, Tabela 6579" })
     );
@@ -69,7 +71,6 @@ describe("revision — informed by the builder (owner's decision: `current` for 
       "source_url",
       "data_vintage",
       "retrieved_at",
-      "retrieval",
       "citation",
       "license",
       "revision",
