@@ -606,7 +606,7 @@ telemetria do canal hospedado e uma trava de CI que agora afirma, por teste
     `deploy-worker.yml` passou a rodar as suítes da raiz e do worker ANTES do
     wrangler (até aqui só checava tipos) e termina conferindo o endpoint no ar
     contra a trava (`mcp-surface verificar`). Replay das versões publicadas em
-    `baselines/replay-2026-10-02.md`. Proposta de um leitor (dev.to, 3g5m4 e
+    `docs/replay-superficie-2026-10-02.md`. Proposta de um leitor (dev.to, 3g5m4 e
     3g607); molde no bcb-br-mcp.
 
 ### Fixed
