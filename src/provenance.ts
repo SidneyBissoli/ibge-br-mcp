@@ -55,13 +55,15 @@ export const provenanceContext = createProvenanceContext({
   locale: "pt-BR",
   timezone: { offset: "-03:00", label: "horário de Brasília" },
   defaultMode: "concise",
-  // 1.3 since 5.8.2 (the imported schema accepted it since 5.8.0, 08/10/2026):
-  // the concise block carries `revision` always (from `FONTES_IBGE[*].revision`)
-  // and `derived` + `derivation_note` when the server computed (statistics
-  // modes, `ibge_comparar`) — absent, not empty, otherwise. No IBGE source has
-  // notices. From 1.2, `field_sources` still goes out on responses that merge
-  // sub-sources (`partes`, see `provenienciaIbge`).
-  contractVersion: "1.3",
+  // 2.0 since 6.1.0 (owner's decision of 04/12/2026): `retrieval` leaves the
+  // response — concise, detailed and footer. The server still measures it and
+  // passes it to `build`; the measurement goes to telemetry (blob11/double4/
+  // double5, see `handle` in server.ts), never to the reader. Everything 1.3
+  // brought stays: `revision` always (from `FONTES_IBGE[*].revision`),
+  // `derived` + `derivation_note` when the server computed (statistics modes,
+  // `ibge_comparar`), `field_sources` on responses that merge sub-sources
+  // (`partes`, see `provenienciaIbge`). No IBGE source has notices.
+  contractVersion: "2.0",
 });
 
 /** Canonical envelope (post-validation); its `contract_version` is `provenanceContext.contractVersion`. */
@@ -410,8 +412,9 @@ const DESCRICOES_IBGE: Record<keyof typeof ConciseBlockSchema.shape, string> = {
   source_url: "URL canônica que reproduz a consulta",
   data_vintage: "Período de referência do dado segundo a fonte; null se a fonte não expõe",
   retrieved_at: "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
-  retrieval:
-    "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)",
+  // Still declared by the package's schema (optional since 0.5.0) so clients
+  // that cached the 1.x schema keep validating; contract 2.0 never emits it.
+  retrieval: "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor",
   citation: "Citação pronta para uso",
   license: "Regime legal do dado",
   field_sources:
@@ -510,7 +513,7 @@ export const provenanceBlockSchema = descreverPeloJsonSchema(
 export function comProveniencia<T extends z.ZodObject<z.ZodRawShape>>(schema: T) {
   return schema.extend({
     provenance: provenanceBlockSchema.describe(
-      "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença"
+      "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença"
     ),
     attribution: z
       .array(z.string())

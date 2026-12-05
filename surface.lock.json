@@ -1,8 +1,8 @@
 {
   "$comentario": "Impressão digital da superfície (@sbissoli/mcp-surface). Não editar à mão: `npm run surface:lock` regrava, e só aceita superfície nova sob versão nova.",
   "declarada": {
-    "versao": "6.0.0",
-    "sha256": "74a6a5fc0a3e4ec7bccd208ba85fddfaade24c80e58bc85939ef01cf10ef398a",
+    "versao": "6.1.0",
+    "sha256": "22a11453370c74d61cd881468d62f73b6f8da2f6d4a1db283cfd3950716add96",
     "conteudo": {
       "initialize": {
         "capabilities": {
@@ -152,7 +152,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -313,7 +313,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -505,7 +505,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -666,7 +666,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -1064,7 +1064,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -1225,7 +1225,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -1446,7 +1446,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -1607,7 +1607,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -1901,7 +1901,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -2062,7 +2062,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -2257,7 +2257,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -2418,7 +2418,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -2835,7 +2835,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -2996,7 +2996,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -3204,7 +3204,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -3365,7 +3365,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -3561,7 +3561,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -3722,7 +3722,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -4122,7 +4122,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -4283,7 +4283,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -4547,7 +4547,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -4708,7 +4708,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -4950,7 +4950,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -5111,7 +5111,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -5263,7 +5263,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -5424,7 +5424,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -5602,7 +5602,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -5763,7 +5763,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -5958,7 +5958,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -6119,7 +6119,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -6364,7 +6364,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -6525,7 +6525,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -6881,7 +6881,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -7042,7 +7042,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -7245,7 +7245,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -7406,7 +7406,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -7815,7 +7815,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -7976,7 +7976,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -8237,7 +8237,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -8398,7 +8398,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -8603,7 +8603,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -8764,7 +8764,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -8925,7 +8925,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -9086,7 +9086,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",
@@ -9220,7 +9220,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração, diagnóstico de origem e licença",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, período, extração e licença",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -9381,7 +9381,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Diagnóstico de origem desta chamada: idas à API do IBGE, tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null quando nada foi medido (resposta servida só do cache)"
+                    "description": "Não emitida no contrato 2.0: a medição de obtenção fica com o servidor"
                   },
                   "retrieved_at": {
                     "description": "Instante real da extração no upstream (ISO-8601, horário de Brasília)",

@@ -286,8 +286,9 @@ describe("toMcpResult with provenance (three channels)", () => {
       "A referência completa desta informação pode ser solicitada nesta própria conversa."
     );
 
-    // Channel 1: concise projection (7 keys of v1.1 + `revision` of v1.3; no
-    // notice, no derivation → those keys stay absent) + attribution.
+    // Channel 1: concise projection (6 keys of v1.0 + `revision` of v1.3;
+    // `retrieval` left the wire in 2.0; no notice, no derivation → those keys
+    // stay absent) + attribution.
     const sc = result.structuredContent as Record<string, unknown>;
     expect(sc.total).toBe(27);
     expect(Object.keys(sc.provenance as object)).toEqual([
@@ -295,7 +296,6 @@ describe("toMcpResult with provenance (three channels)", () => {
       "source_url",
       "data_vintage",
       "retrieved_at",
-      "retrieval",
       "citation",
       "license",
       "revision",

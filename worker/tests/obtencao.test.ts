@@ -1,11 +1,12 @@
 /**
  * Medição de obtenção na telemetria (blob11/double4/double5, src/analytics.ts).
  *
- * Contrato de proveniência 2.0, tempo 1 (5.14.0): a dificuldade de obtenção
- * (idas, tentativas, anomalias) passa a ser gravada na linha da chamada de tool
- * do Analytics Engine, nas posições fixas da frota (`colunasDeObtencao`, do
- * @sbissoli/mcp-telemetry). O FIO NÃO MUDA no tempo 1: o `retrieval` continua
- * na resposta. Aqui se prova o caminho inteiro — tool real do registerAll, fetch
+ * Contrato de proveniência 2.0: a dificuldade de obtenção (idas, tentativas,
+ * anomalias) é gravada na linha da chamada de tool do Analytics Engine, nas
+ * posições fixas da frota (`colunasDeObtencao`, do @sbissoli/mcp-telemetry) —
+ * desde o tempo 1 (6.0.0). No tempo 2 (6.1.0) o contrato 2.0 foi ligado: o
+ * `retrieval` SAI da resposta (structuredContent, _meta e rodapé) e a medição
+ * fica só na telemetria. Aqui se prova o caminho inteiro — tool real do registerAll, fetch
  * mockado, hook `record` do Worker, `withAnalytics` — e não só a função de
  * gravação.
  */
@@ -62,7 +63,7 @@ afterEach(() => {
 });
 
 describe("medição de obtenção na linha da chamada de tool", () => {
-  it("chamada que foi à origem grava anomalias/idas/tentativas medidas; a resposta não muda", async () => {
+  it("chamada que foi à origem grava anomalias/idas/tentativas medidas; a resposta não leva retrieval", async () => {
     // 1ª tentativa: 429 com Retry-After 0 (repetível, sem espera); 2ª: 200.
     const fetchMock = vi
       .fn()
@@ -84,15 +85,24 @@ describe("medição de obtenção na linha da chamada de tool", () => {
     expect(linha.blobs?.[10]).toBe("rate_limited:1"); // blob11
     expect(linha.doubles).toEqual([0, 0, 0, 1, 2]); // erro, cache, cache, idas, tentativas
 
-    // Tempo 1: o fio NÃO mudou — o bloco retrieval continua na resposta, com a
-    // MESMA medição que foi à telemetria.
-    const prov = (result.structuredContent as { provenance?: { retrieval?: unknown } }).provenance;
-    expect(prov?.retrieval).toEqual({
-      requests: 1,
-      attempts: 2,
-      anomalies: [{ kind: "rate_limited", count: 1 }],
-      unstable: true,
-    });
+    // Contrato 2.0 (tempo 2): a medição acima — instável, 2 tentativas — NÃO
+    // chega ao leitor por nenhum dos três canais; o resto da proveniência sim.
+    const prov = (result.structuredContent as { provenance?: Record<string, unknown> }).provenance;
+    expect(prov).toBeDefined();
+    expect(prov).toHaveProperty("source");
+    expect(prov).toHaveProperty("revision");
+    expect(prov).not.toHaveProperty("retrieval");
+    const meta = result._meta as Record<string, Record<string, unknown>>;
+    const metaProv = meta["br.com.sidneybissoli.ibge/provenance"];
+    expect(metaProv).toBeDefined();
+    expect(metaProv).not.toHaveProperty("retrieval");
+    const texto = (result.content as Array<{ type: string; text?: string }>)
+      .map((c) => c.text ?? "")
+      .join(" ");
+    expect(texto).toContain("Fonte: IBGE");
+    expect(texto).not.toMatch(/Obten[cç][aã]o inst[aá]vel/i);
+    expect(JSON.stringify(result)).not.toContain("retrieval");
+    expect(JSON.stringify(result)).not.toContain("rate_limited");
     await client.close();
   });
 
@@ -113,9 +123,10 @@ describe("medição de obtenção na linha da chamada de tool", () => {
     expect(points[0]!.doubles).toEqual([0, 0, 0, 1, 1]);
     expect(points[1]!.blobs?.[10]).toBe("");
     expect(points[1]!.doubles).toEqual([0, 0, 0, 0, 0]);
-    // A resposta do cache diz o mesmo que dizia antes: retrieval null (não mediu).
-    const prov = (result.structuredContent as { provenance?: { retrieval?: unknown } }).provenance;
-    expect(prov?.retrieval).toBeNull();
+    // A resposta do cache também não leva retrieval (nem o null de "não mediu").
+    const prov = (result.structuredContent as { provenance?: Record<string, unknown> }).provenance;
+    expect(prov).toBeDefined();
+    expect(prov).not.toHaveProperty("retrieval");
     await client.close();
   });
 

@@ -310,7 +310,7 @@ const { tools } = await ouPara(
 
 const chamar = (name, args) => rpc("tools/call", { name, arguments: args });
 
-// 1) Tool simples + bloco de proveniência (contrato v1.0, três canais)
+// 1) Tool simples + bloco de proveniência (contrato 2.0, três canais)
 await smoke.verificar(
   "ibge_estados SE + proveniência nos três canais",
   async () => {
@@ -337,7 +337,9 @@ await smoke.verificar(
       `chaves do bloco concise fora do contrato: ${chaves.join(",")} ` +
         `(faltam: ${faltam.join(",") || "-"}; fora do schema: ${sobram.join(",") || "-"}; ordem do schema: ${naOrdem ? "ok" : ordem.join(",")})`,
     );
-    exigir(prov.retrieval === null || typeof prov.retrieval?.requests === "number", `retrieval fora do contrato: ${JSON.stringify(prov.retrieval)}`);
+    // Contrato 2.0 (6.1.0): a medição de obtenção vai só à telemetria; o bloco
+    // não pode mais trazer `retrieval` (o schema ainda a declara, opcional).
+    exigir(!("retrieval" in prov), `retrieval na resposta (contrato 2.0 tira): ${JSON.stringify(prov.retrieval)}`);
     exigir(/^Fonte: IBGE — .+, extraído em \d{2}\/\d{2}\/\d{4}\.$/.test(prov.citation), `citation fora do padrão: ${prov.citation}`);
     exigir(Array.isArray(estados.structuredContent.attribution) && estados.structuredContent.attribution.length > 0, "attribution ausente em structuredContent");
     const rodape = estados.content?.[estados.content.length - 1]?.text ?? "";
@@ -345,7 +347,7 @@ await smoke.verificar(
     exigir(estados._meta?.["br.com.sidneybissoli.ibge/provenance"], "espelho de proveniência ausente em _meta");
     return estados;
   },
-  { sondas: ["localidades"], detalhe: (e) => `${e.structuredContent.provenance.source} | retrieval ${JSON.stringify(e.structuredContent.provenance.retrieval)}` },
+  { sondas: ["localidades"], detalhe: (e) => `${e.structuredContent.provenance.source} | revision ${JSON.stringify(e.structuredContent.provenance.revision)}` },
 );
 
 // 2) D2 — distribuição + top/bottom (população por UF)
