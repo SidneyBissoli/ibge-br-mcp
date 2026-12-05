@@ -246,33 +246,6 @@ export type ToolUsageRecorder = (
 ) => void;
 
 /**
- * The same `McpServer`, except that every handler registered through
- * `registerTool` runs inside the call's network collector (`comColetorDeRede`).
- * Used only for the tools whose registration lives in a portfolio package
- * (`search`/`fetch`, `@sbissoli/mcp-search`), so the usage hook the package
- * calls from inside its handler can read the retrieval measurement. Every other
- * member is the original, bound to the original server.
- */
-function servidorComColetor(server: McpServer): McpServer {
-  return new Proxy(server, {
-    get(alvo, chave) {
-      if (chave === "registerTool") {
-        return (...args: unknown[]) => {
-          const ultimo = args.length - 1;
-          const cb = args[ultimo];
-          if (typeof cb === "function") {
-            args[ultimo] = (...a: unknown[]) => comColetorDeRede(() => Promise.resolve(cb(...a)));
-          }
-          return (alvo.registerTool as (...x: unknown[]) => unknown).apply(alvo, args);
-        };
-      }
-      const valor = Reflect.get(alvo, chave, alvo);
-      return typeof valor === "function" ? valor.bind(alvo) : valor;
-    },
-  });
-}
-
-/**
  * Registers every tool, resource, and prompt onto a given `McpServer`. Kept
  * separate from `createServer` so an alternative transport (e.g. the Cloudflare
  * Worker in `worker/`, which builds its own `McpServer` with hosted metadata)
@@ -1114,12 +1087,12 @@ Behavior: read-only and idempotent — a live GET against the public IBGE APIs (
   // document text come from `src/tools/deep-research.ts`. Same annotations,
   // provenance channels and usage telemetry as the tools above.
   //
-  // Retrieval telemetry for these two: the package calls `record` itself, from
-  // inside the handler it registers. The server it receives opens the call's
-  // network collector around each handler (`comColetorDeRede`, the same scope
-  // `handle` opens above), so the `record` passed below runs inside it and can
-  // read the measurement. Only the handler is wrapped; the result is untouched.
-  registerDeepResearchTools(servidorComColetor(server), {
+  // Retrieval telemetry for these two: the package calls `record` itself.
+  // `withinCall` (mcp-search 0.11.0) runs the handler AND both `record` calls
+  // inside the call's network collector (`comColetorDeRede`, the same scope
+  // `handle` opens above), so the `record` passed below reads the measurement.
+  registerDeepResearchTools(server, {
+    withinCall: (run) => comColetorDeRede(run),
     search: searchParaFabrica,
     fetch: fetchParaFabrica,
     corpus: "IBGE (Brazilian official statistics: SIDRA tables, municipalities, known indicators)",

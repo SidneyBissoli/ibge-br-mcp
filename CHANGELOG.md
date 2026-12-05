@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.0.1] - 2026-12-04
+
+### Changed
+
+- **`search`/`fetch` recebem o coletor de rede da chamada pela opção `withinCall` do
+  `@sbissoli/mcp-search` 0.11.0**, que roda o handler e as duas chamadas do `record` dentro do mesmo
+  escopo. Sai o `Proxy` local sobre `registerTool` (`servidorComColetor`) que a 6.0.0 usava para isso: o
+  pacote passou a oferecer a costura, e o servidor não precisa mais interceptar o `McpServer`. A medição
+  de obtenção gravada na telemetria é a mesma (o teste de `tests/call-shape.test.ts` prova, e falha se o
+  `withinCall` sair). Superfície MCP inalterada.
+- Dependências: `@sbissoli/mcp-search` ^0.11.0 e, no Worker, `@sbissoli/mcp-telemetry` ^0.2.1.
+
 ## [6.0.0] - 2026-12-04
 
 Tempo 1 do contrato de proveniência 2.0: o servidor sobe para as bibliotecas do contrato 2.0 e **o fio
