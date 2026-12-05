@@ -7,6 +7,8 @@
  * parâmetros de tool ou qualquer dado do usuário.
  */
 
+import type { ObtencaoMedida } from "@sbissoli/mcp-telemetry";
+
 export type UsageKind =
   | "request" // requisição aceita nas rotas não-públicas (nome = pathname)
   | "auth_failure"
@@ -26,6 +28,12 @@ export interface UsageEvent {
 export interface FormaDaChamada {
   params: string;
   classe: string;
+  /**
+   * Medição de obtenção da chamada (idas, tentativas, anomalias) — vai SÓ ao
+   * Analytics Engine (blob11/double4/double5), nunca ao UsageTracker nem à
+   * resposta. `null`/ausente = a chamada não foi à origem. Ver src/analytics.ts.
+   */
+  obtencao?: ObtencaoMedida | null;
 }
 
 export type RecordUsage = (kind: UsageKind, name?: string, forma?: FormaDaChamada) => void;

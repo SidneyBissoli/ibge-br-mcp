@@ -1,7 +1,7 @@
 {
   "identifier": "sidneybissoli-ibge-br-mcp",
   "name": "IBGE Brasil MCP",
-  "version": "5.13.0",
+  "version": "6.0.0",
   "description": "MCP server giving AI assistants live, sourced access to Brazilian public data — geography, census, economy and health — from the official IBGE APIs. Exact figures with provenance, not approximations.",
   "author": "Sidney da Silva Pereira Bissoli",
   "authorUrl": "https://github.com/SidneyBissoli",
@@ -279,7 +279,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -633,7 +632,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -1193,7 +1191,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -1576,7 +1573,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -2032,7 +2028,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -2389,7 +2384,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -2968,7 +2962,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -3338,7 +3331,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -3696,7 +3688,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -4258,7 +4249,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -4684,7 +4674,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -5088,7 +5077,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -5402,7 +5390,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -5742,7 +5729,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -6099,7 +6085,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -6506,7 +6491,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -7024,7 +7008,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -7389,7 +7372,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -7960,7 +7942,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -8383,7 +8364,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -8750,7 +8730,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -9073,7 +9052,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],
@@ -9369,7 +9347,6 @@
               "source_url",
               "data_vintage",
               "retrieved_at",
-              "retrieval",
               "citation",
               "license"
             ],

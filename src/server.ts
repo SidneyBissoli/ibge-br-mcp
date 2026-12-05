@@ -13,6 +13,8 @@ import pkg from "../package.json" with { type: "json" };
 import { registerDeepResearchTools } from "@sbissoli/mcp-search";
 import { toMcpResult, type StructuredToolResult } from "./structured.js";
 import { comProveniencia } from "./provenance.js";
+import { comColetorDeRede, medicaoDaChamada } from "./retry.js";
+import type { RetrievalInput } from "@sbissoli/mcp-provenance";
 
 import {
   estadosSchema,
@@ -227,6 +229,14 @@ export function createServer(): McpServer {
 export interface FormaDaChamada {
   params: string;
   classe: string;
+  /**
+   * A medição de obtenção DESTA chamada (idas, tentativas, anomalias), crua,
+   * ou `null` quando ela não foi à origem. Vai à telemetria (blob11/double4/
+   * double5 no Worker), nunca à resposta: lida dentro do escopo do coletor
+   * por `handle`, e viaja só por este hook — fora de `structuredContent`,
+   * `content` e `_meta`.
+   */
+  obtencao?: RetrievalInput | null;
 }
 
 export type ToolUsageRecorder = (
@@ -236,40 +246,82 @@ export type ToolUsageRecorder = (
 ) => void;
 
 /**
+ * The same `McpServer`, except that every handler registered through
+ * `registerTool` runs inside the call's network collector (`comColetorDeRede`).
+ * Used only for the tools whose registration lives in a portfolio package
+ * (`search`/`fetch`, `@sbissoli/mcp-search`), so the usage hook the package
+ * calls from inside its handler can read the retrieval measurement. Every other
+ * member is the original, bound to the original server.
+ */
+function servidorComColetor(server: McpServer): McpServer {
+  return new Proxy(server, {
+    get(alvo, chave) {
+      if (chave === "registerTool") {
+        return (...args: unknown[]) => {
+          const ultimo = args.length - 1;
+          const cb = args[ultimo];
+          if (typeof cb === "function") {
+            args[ultimo] = (...a: unknown[]) => comColetorDeRede(() => Promise.resolve(cb(...a)));
+          }
+          return (alvo.registerTool as (...x: unknown[]) => unknown).apply(alvo, args);
+        };
+      }
+      const valor = Reflect.get(alvo, chave, alvo);
+      return typeof valor === "function" ? valor.bind(alvo) : valor;
+    },
+  });
+}
+
+/**
  * Registers every tool, resource, and prompt onto a given `McpServer`. Kept
  * separate from `createServer` so an alternative transport (e.g. the Cloudflare
  * Worker in `worker/`, which builds its own `McpServer` with hosted metadata)
  * can reuse the exact same registrations.
  */
 export function registerAll(server: McpServer, record?: ToolUsageRecorder): void {
-  /** Wraps a tool impl into the registered handler, instrumented via `record`. */
+  /**
+   * Wraps a tool impl into the registered handler, instrumented via `record`.
+   *
+   * The network collector of the call is opened HERE (`comColetorDeRede`; the
+   * `withMetrics` inside the impl reuses it), so the hook still runs inside the
+   * call's scope and can read the retrieval measurement (`medicaoDaChamada`)
+   * for the telemetry row — after the impl returned or threw.
+   */
   const handle =
     <A>(name: string, fn: (args: A) => Promise<StructuredToolResult>) =>
-    async (args: A) => {
-      try {
-        const result = toMcpResult(await fn(args));
-        const forma = { params: paramNames(args), classe: "" };
-        record?.("tool_call", name, forma);
-        if (result.isError === true) {
-          // A classe que a tool anexou pelo TIPO do erro vence a frase; a frase
-          // fica para o erro que nasceu sem tipo. Ver CLASSE_DO_ERRO.
-          const classe = classeAnexada(result) ?? classifyError(errorText(result));
-          record?.("tool_error", name, { ...forma, classe });
-        }
-        return result;
-      } catch (error) {
-        // `classifyThrown` e não `classifyError`: aqui o OBJETO do erro existe,
-        // e o tipo dele separa bug nosso (`TypeError` & cia. -> `defeito`) de
-        // condição da fonte. Pela mensagem, um `TypeError` caía em `outro`.
-        const forma = {
-          params: paramNames(args),
-          classe: classifyThrown(error),
-        };
-        record?.("tool_call", name, forma);
-        record?.("tool_error", name, forma);
-        throw error;
+    (args: A) =>
+      comColetorDeRede(() => handleNoColetor(name, fn, args));
+
+  const handleNoColetor = async <A>(
+    name: string,
+    fn: (args: A) => Promise<StructuredToolResult>,
+    args: A
+  ) => {
+    try {
+      const result = toMcpResult(await fn(args));
+      const forma = { params: paramNames(args), classe: "", obtencao: medicaoDaChamada() };
+      record?.("tool_call", name, forma);
+      if (result.isError === true) {
+        // A classe que a tool anexou pelo TIPO do erro vence a frase; a frase
+        // fica para o erro que nasceu sem tipo. Ver CLASSE_DO_ERRO.
+        const classe = classeAnexada(result) ?? classifyError(errorText(result));
+        record?.("tool_error", name, { ...forma, classe });
       }
-    };
+      return result;
+    } catch (error) {
+      // `classifyThrown` e não `classifyError`: aqui o OBJETO do erro existe,
+      // e o tipo dele separa bug nosso (`TypeError` & cia. -> `defeito`) de
+      // condição da fonte. Pela mensagem, um `TypeError` caía em `outro`.
+      const forma = {
+        params: paramNames(args),
+        classe: classifyThrown(error),
+        obtencao: medicaoDaChamada(),
+      };
+      record?.("tool_call", name, forma);
+      record?.("tool_error", name, forma);
+      throw error;
+    }
+  };
 
   // Register ibge_estados tool
   server.registerTool(
@@ -1061,7 +1113,13 @@ Behavior: read-only and idempotent — a live GET against the public IBGE APIs (
   // and descriptions come from the portfolio package; the IBGE index and the
   // document text come from `src/tools/deep-research.ts`. Same annotations,
   // provenance channels and usage telemetry as the tools above.
-  registerDeepResearchTools(server, {
+  //
+  // Retrieval telemetry for these two: the package calls `record` itself, from
+  // inside the handler it registers. The server it receives opens the call's
+  // network collector around each handler (`comColetorDeRede`, the same scope
+  // `handle` opens above), so the `record` passed below runs inside it and can
+  // read the measurement. Only the handler is wrapped; the result is untouched.
+  registerDeepResearchTools(servidorComColetor(server), {
     search: searchParaFabrica,
     fetch: fetchParaFabrica,
     corpus: "IBGE (Brazilian official statistics: SIDRA tables, municipalities, known indicators)",
@@ -1077,7 +1135,12 @@ Behavior: read-only and idempotent — a live GET against the public IBGE APIs (
     // A classe de uma EXCEÇÃO pelo tipo (mcp-search 0.8.0); a declarada
     // (`error.classe`) o pacote lê antes deste e da frase.
     classifyThrown,
-    ...(record !== undefined ? { record } : {}),
+    ...(record !== undefined
+      ? {
+          record: (kind: "tool_call" | "tool_error", name: string, forma?: FormaDaChamada) =>
+            record(kind, name, forma && { ...forma, obtencao: medicaoDaChamada() }),
+        }
+      : {}),
   });
 
   // Reference catalogs (roadmap 1.6) and analysis templates

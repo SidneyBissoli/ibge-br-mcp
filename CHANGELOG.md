@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.0.0] - 2026-12-04
+
+Tempo 1 do contrato de proveniência 2.0: o servidor sobe para as bibliotecas do contrato 2.0 e **o fio
+não muda** — continua emitindo o contrato 1.3, com o bloco `retrieval` em toda resposta, byte a byte como
+antes.
+
+### Changed
+
+- **Major porque o schema do bloco de proveniência deixou de garantir `retrieval`.** Com
+  `@sbissoli/mcp-provenance` 0.5.0 (preparação do contrato 2.0, em que a dificuldade de obtenção sai da
+  resposta), o `outputSchema` publicado de todas as tools passa a declarar `retrieval` sem exigi-lo, e a
+  descrição do bloco conciso deixa de falar em diagnóstico de origem. A trava de superfície
+  (`quebrasDeContrato` do `@sbissoli/mcp-surface`) classifica um campo que deixa de ser garantido como
+  quebra de contrato, por isso a versão é major. Nenhuma resposta mudou: o `retrieval` continua sendo
+  emitido com a mesma medição.
+- Dependências: `@sbissoli/mcp-provenance` ^0.5.0, `@sbissoli/mcp-upstream` ^0.5.3 e, no Worker,
+  `@sbissoli/mcp-telemetry` ^0.2.0.
+
+### Added
+
+- **A telemetria do Worker passou a gravar a medição de obtenção** de cada chamada de tool nas posições
+  fixas da frota: `blob11` = anomalias superadas (`"rate_limited:1"`), `double4` = idas à origem,
+  `double5` = tentativas somadas (`double2`/`double3` gravam 0; este servidor não mede cache por
+  chamada). A medição é lida dentro do escopo do coletor de rede da chamada: o `handle` do `registerAll`
+  abre o coletor (o `withMetrics` de dentro o reusa) e a entrega ao hook de uso pela forma da chamada
+  (`forma.obtencao`), um canal que não passa por `structuredContent`, `content` nem `_meta`. `search` e
+  `fetch`, registrados pelo `@sbissoli/mcp-search`, recebem o mesmo escopo, porque o servidor passado ao
+  pacote embrulha cada handler no coletor. Chamada servida do cache e linhas de protocolo gravam `""`, 0, 0.
+
 ## [5.13.0] - 2026-12-04
 
 ### Changed

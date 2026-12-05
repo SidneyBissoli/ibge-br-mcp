@@ -212,9 +212,12 @@ describe("a costura do search/fetch com o pacote", () => {
       await client.close();
     }
     const doFetch = vistos.filter(([, nome]) => nome === "fetch");
+    // `obtencao` (5.14.0): a medição da chamada viaja junto, para a
+    // telemetria — as duas idas que montam o índice do acervo, sem anomalia.
+    const obtencao = { requests: 2, attempts: 2, anomalies: [] };
     expect(doFetch).toEqual([
-      ["tool_call", "fetch", { params: "id", classe: "" }],
-      ["tool_error", "fetch", { params: "id", classe: "nao_encontrado" }],
+      ["tool_call", "fetch", { params: "id", classe: "", obtencao }],
+      ["tool_error", "fetch", { params: "id", classe: "nao_encontrado", obtencao }],
     ]);
   });
 });

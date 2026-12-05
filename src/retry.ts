@@ -47,6 +47,7 @@ import {
   type UpstreamRequestInit,
 } from "@sbissoli/mcp-upstream";
 import { currentCall, withCall } from "@sbissoli/mcp-upstream/als";
+import type { RetrievalInput } from "@sbissoli/mcp-provenance";
 import { REQUEST_TIMEOUT_MS } from "./config.js";
 import type { ErrorClass } from "./call-shape.js";
 
@@ -364,6 +365,17 @@ function upstreamIbge(): Upstream {
  */
 export function comColetorDeRede<T>(fn: () => Promise<T>): Promise<T> {
   return currentCall() ? fn() : withCall(upstreamIbge(), () => fn());
+}
+
+/**
+ * A medição de obtenção da chamada corrente (idas, tentativas, anomalias), crua,
+ * ou `null` fora de um coletor ou sem ida à origem (cache puro). É o que a
+ * telemetria grava em blob11/double4/double5 (contrato de proveniência 2.0: a
+ * dificuldade de obtenção é do construtor, não do usuário) — lida DENTRO do
+ * escopo da chamada, pelo `handle` de `registerAll` (src/server.ts).
+ */
+export function medicaoDaChamada(): RetrievalInput | null {
+  return currentCall()?.retrieval() ?? null;
 }
 
 /** O coletor da chamada corrente; fora de uma, um descartável (a ida ainda tem política). */
