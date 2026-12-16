@@ -39,6 +39,9 @@ interface CalendarioResponse {
   items: CalendarioItem[];
 }
 
+/** Page size that brings the whole calendar in one request (2,454 events on 2026-12-16). */
+const TODOS_OS_EVENTOS = 10000;
+
 export const calendarioSchema = z.object({
   de: z.string().optional().describe("Data inicial no formato DD/MM/AAAA (ex: '01/01/2024')"),
   ate: z.string().optional().describe("Data final no formato DD/MM/AAAA (ex: '31/12/2024')"),
@@ -119,9 +122,12 @@ export async function ibgeCalendario(input: CalendarioInput): Promise<Structured
       }
 
       // The source has no text filter here: it IGNORES `busca` and answers the whole calendar
-      // (measured 2026-12-16). What it filters by is the product id, in the path ("9171|9173").
+      // (measured 2026-12-16). What it filters by is ONE product id, in the path: given several
+      // ("9171|9173") it counts right but answers one row per product, with the title of one event
+      // and the date of another. So several products are filtered here, over the whole period.
       const termo = input.produto?.trim();
       let caminho = "";
+      let varios: Set<number> | undefined;
       if (termo) {
         const catalogo = await cachedFetch<ProdutoIbge[]>(
           IBGE_API.PRODUTOS,
@@ -129,24 +135,29 @@ export async function ibgeCalendario(input: CalendarioInput): Promise<Structured
           CACHE_TTL.STATIC
         );
         const produtos = produtosDoTermo(comProdutosDoCalendario(catalogo), termo);
-        if (produtos.length === 0) {
+        const [primeiro, ...outros] = produtos;
+        if (!primeiro) {
           return erroNaoEncontrado(formatProdutoDesconhecido(termo));
         }
-        caminho = `/${produtos.map((p) => p.id).join("%7C")}`;
+        if (outros.length === 0) caminho = `/${primeiro.id}`;
+        else varios = new Set(produtos.map((p) => p.id));
       }
 
+      const pagina = input.pagina || 1;
+      const quantidade = input.quantidade || 20;
       const queryString = buildQueryString({
         de,
         ate,
         tipo: tipoValue,
-        page: input.pagina || 1,
-        qtd: input.quantidade || 20,
+        page: varios ? 1 : pagina,
+        qtd: varios ? TODOS_OS_EVENTOS : quantidade,
       });
 
       const url = `${IBGE_API.CALENDARIO}${caminho}?${queryString}`;
       const key = cacheKey(url);
 
-      const data = await cachedFetch<CalendarioResponse>(url, key, CACHE_TTL.SHORT);
+      const lido = await cachedFetch<CalendarioResponse>(url, key, CACHE_TTL.SHORT);
+      const data = varios ? paginaDosProdutos(lido, varios, pagina, quantidade) : lido;
 
       if (!data.items || data.items.length === 0) {
         return erroNaoEncontrado(formatNoResults(input));
@@ -185,6 +196,28 @@ export async function ibgeCalendario(input: CalendarioInput): Promise<Structured
       return erroDefeito("Erro desconhecido ao consultar calendário do IBGE.");
     }
   });
+}
+
+/** Page of the events of several products, cut from the whole period (the source's order is kept). */
+function paginaDosProdutos(
+  lido: CalendarioResponse,
+  produtos: ReadonlySet<number>,
+  pagina: number,
+  quantidade: number
+): CalendarioResponse {
+  if (lido.items.length < lido.count) {
+    throw new Error(
+      `a fonte devolveu ${lido.items.length} de ${lido.count} eventos; o filtro ficaria incompleto`
+    );
+  }
+  const doTermo = lido.items.filter((i) => produtos.has(i.produto_id));
+  const inicio = (pagina - 1) * quantidade;
+  return {
+    count: doTermo.length,
+    page: pagina,
+    totalPages: Math.max(1, Math.ceil(doTermo.length / quantidade)),
+    items: doTermo.slice(inicio, inicio + quantidade),
+  };
 }
 
 /**

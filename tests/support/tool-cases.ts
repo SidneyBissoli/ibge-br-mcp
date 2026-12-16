@@ -262,6 +262,19 @@ export const TOOL_CASES: ToolCase[] = [
     },
   },
   {
+    id: "calendario-pnad-2024",
+    tool: "ibge_calendario",
+    args: { produto: "PNAD", de: "01/01/2024", ate: "31/12/2024", quantidade: 100 },
+    fontes: ["calendario"],
+    protege: "vários produtos: cada evento inteiro e todos eles (com vários códigos a fonte agrupa e mistura título e data)",
+    check: (s) => {
+      assert.equal(s.eventos.length, s.total, "todos os eventos, não um por produto");
+      const mensais = s.eventos.filter((e: Json) => /Contínua Mensal/.test(e.titulo));
+      assert.equal(mensais.length, 12);
+      todos(s.eventos, (e: Json) => e.dataDivulgacao.slice(6, 10) === "2024", "datas de 2024");
+    },
+  },
+  {
     id: "calendario-abate-2025",
     tool: "ibge_calendario",
     args: { produto: "abate", de: "01/01/2025", ate: "31/12/2025" },
@@ -269,6 +282,7 @@ export const TOOL_CASES: ToolCase[] = [
     protege: "as divulgações do abate, cujos produtos o catálogo do IBGE não lista",
     check: (s) => {
       assert.ok(s.total >= 4, `pelo menos uma por trimestre, veio ${s.total}`);
+      assert.equal(s.eventos.length, Math.min(s.total, 20));
       todos(s.eventos, (e: Json) => /Abate de Animais/.test(e.produto), "só o abate");
     },
   },

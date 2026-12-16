@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.3.2] - 2026-12-16
+
+### Fixed
+
+- **`ibge_calendario` com termo que abrange vários produtos (PNAD, PIB, PIM, Censo).** Na 6.3.1 os códigos iam juntos no caminho; a fonte conta certo, mas devolve uma linha por produto, com o título de um evento e a data de outro. Com mais de um produto, o calendário do período é lido inteiro e filtrado no servidor: cada evento sai como a fonte o publica, e a paginação é a dos eventos filtrados. Um produto só (IPCA) continua pelo caminho e não foi afetado.
+
 ## [6.3.1] - 2026-12-16
 
 ### Fixed
