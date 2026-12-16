@@ -1,6 +1,6 @@
 # Privacy Policy — ibge-br-mcp
 
-**Effective date:** 2026-08-08 · **Service:** `https://ibge.sidneybissoli.com` (remote MCP server)
+**Effective date:** 2026-12-15 · **Service:** `https://ibge.sidneybissoli.com` (remote MCP server)
 
 This service provides read-only access to Brazilian public statistics and
 geographic data from IBGE (Instituto Brasileiro de Geografia e Estatística).
@@ -8,18 +8,23 @@ It requires no account, no login, and no API key.
 
 ## What we collect
 
-- **Nothing that identifies you.** The server does not log query content, tool
-  parameters, request bodies, or any user data.
-- **Aggregate usage metrics only:** event type (request, tool call, tool error,
+- **Nothing that identifies you.** The server does not log query content, the
+  values of tool parameters, request bodies, or any user data.
+- **Aggregate usage metrics:** event type (request, tool call, tool error,
   auth failure, rate-limited), tool or route name, and daily counts. These
   aggregates contain no IP addresses and no query content, and are publicly
   visible at `/metrics`.
+- **Per-call telemetry:** for each call we record the tool name, the outcome
+  (and error class), the names of the parameters used (never their values), the
+  country and the network organisation of the request as reported by
+  Cloudflare, and how many requests to IBGE it took. No IP address and no query
+  content are recorded.
 - **MCP session id and client name:** on each `initialize` the server issues
   a random session id (UUID v4) and the client echoes it on later requests. It
-  is kept only in the aggregate usage telemetry, to link the messages of one
-  handshake; it is not stored server-side and identifies neither a person nor
-  a device. The name of the client software declared in the handshake
-  (`clientInfo.name`, normalised) is recorded on the handshake line only.
+  is kept only in the usage telemetry, to link the messages of one handshake; it
+  is not stored anywhere else and identifies neither a person nor a device.
+  The name of the client software declared in the handshake (`clientInfo.name`,
+  normalised) is recorded on the handshake line only.
 - **Rate limiting** uses the client IP in ephemeral in-process memory only
   (token bucket). It is never persisted or logged by the application.
 
