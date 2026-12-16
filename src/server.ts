@@ -444,7 +444,7 @@ Territorial levels:
 - 7: Metropolitan Region
 
 Examples:
-- Brazil population 2023: tabela="6579", periodos="2023"
+- Brazil population 2025: tabela="6579", periodos="2025"
 - Population by state: tabela="6579", nivel_territorial="3"
 - Census 2022 by municipality: tabela="9514", nivel_territorial="6", localidades="3550308"
 
@@ -590,7 +590,7 @@ Use this tool to understand table structure BEFORE querying data with ibge_sidra
 Examples:
 - Population table metadata: tabela="6579"
 - Census 2022 metadata: tabela="9514"
-- PNAD unemployment: tabela="4714"
+- PNAD unemployment: tabela="4099"
 
 Use this after finding a table code (ibge_sidra_tabelas) and before querying with ibge_sidra.
 

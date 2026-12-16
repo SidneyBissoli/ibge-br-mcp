@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.4.2] - 2026-12-16
+
+### Fixed
+
+- **`ibge_sidra_metadados`: o exemplo de desemprego aponta a tabela certa.** A descrição dava a 4714, que é de população, área e densidade; a taxa de desocupação é a 4099.
+- **`ibge_sidra`: o exemplo de população usa um ano que existe.** A descrição e o README pediam 2023 na tabela 6579, que pula de 2021 para 2024, e a consulta voltava vazia. Passou a 2025. A conferência semanal com a fonte agora roda os exemplos das descrições.
+
 ## [6.4.1] - 2026-12-16
 
 ### Fixed
