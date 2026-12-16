@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.4.1] - 2026-12-16
+
+### Fixed
+
+- **`search`: o município vem antes das tabelas que o citam.** "São Paulo" abria com três tabelas, e 221 dos 5.298 nomes de município não abriam no próprio município. Nome que também é palavra comum do catálogo ("saúde", "natal") fica com a última vaga da página, depois do assunto.
+- **`search`: ano na pergunta não é código de tabela.** "população censo 2022" abria com a tabela 2022, de moradores por dormitório. "2022" sozinho e "tabela 2022" seguem achando a tabela.
+
+Os dois consertos vêm do `@sbissoli/mcp-search` 0.11.1.
+
 ## [6.4.0] - 2026-12-16
 
 ### Changed
