@@ -46,6 +46,16 @@ describe("MCP server protocol surface", () => {
         expect(tool.title, `tool ${tool.name} title should differ from name`).not.toBe(tool.name);
       }
     });
+
+    // The Claude Connectors Directory reads `annotations.title`, not the tool's
+    // own `title`: a tool with only the latter is listed as "Missing title".
+    it("mirrors every display title into annotations.title", async () => {
+      const { tools } = await client.listTools();
+
+      for (const tool of tools) {
+        expect(tool.annotations?.title, `tool ${tool.name}`).toBe(tool.title);
+      }
+    });
   });
 
   /**

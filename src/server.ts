@@ -157,6 +157,33 @@ const READ_ONLY: ToolAnnotations = {
 };
 
 /**
+ * Makes `server` publish each tool's `title` in `annotations.title` too.
+ *
+ * MCP has two places for a display name: the tool's own `title` and the older
+ * `annotations.title`. The Claude Connectors Directory reads only the second
+ * (its policy, item 5E, asks for it), so a tool with just `title` is listed as
+ * "Missing title annotation". Deriving one from the other keeps a single
+ * source per tool, and wrapping `registerTool` — instead of editing every
+ * registration — also covers `search`/`fetch`, which `@sbissoli/mcp-search`
+ * registers with one annotations object shared by both.
+ */
+function mirrorTitleIntoAnnotations(server: McpServer): void {
+  type RegisterArgs = Parameters<McpServer["registerTool"]>;
+  const registerTool = server.registerTool.bind(server) as (
+    ...args: RegisterArgs
+  ) => ReturnType<McpServer["registerTool"]>;
+  const withTitle = (...[name, config, handler]: RegisterArgs) =>
+    registerTool(
+      name,
+      config.title === undefined
+        ? config
+        : { ...config, annotations: { ...config.annotations, title: config.title } },
+      handler
+    );
+  server.registerTool = withTitle as McpServer["registerTool"];
+}
+
+/**
  * POLÍTICA: todo esquema de entrada registrado aqui leva `.strict()`, e por
  * isso RECUSA parâmetro que não existe.
  *
@@ -252,6 +279,8 @@ export type ToolUsageRecorder = (
  * can reuse the exact same registrations.
  */
 export function registerAll(server: McpServer, record?: ToolUsageRecorder): void {
+  mirrorTitleIntoAnnotations(server);
+
   /**
    * Wraps a tool impl into the registered handler, instrumented via `record`.
    *
