@@ -399,11 +399,11 @@ ibge_paises(tipo="listar", regiao="americas")
 Query SIDRA tables (IBGE's Automatic Recovery System).
 
 ```
-# Brazil population in 2023
-ibge_sidra(tabela="6579", periodos="2023")
+# Brazil population in 2025
+ibge_sidra(tabela="6579", periodos="2025")
 
 # Population by state
-ibge_sidra(tabela="6579", nivel_territorial="3", periodos="2023")
+ibge_sidra(tabela="6579", nivel_territorial="3", periodos="2025")
 
 # Census 2022 for São Paulo municipality
 ibge_sidra(tabela="9514", nivel_territorial="6", localidades="3550308")

@@ -17,13 +17,13 @@
     "url": "https://github.com/SidneyBissoli/ibge-br-mcp",
     "source": "github"
   },
-  "version": "6.4.1",
+  "version": "6.4.2",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "ibge-br-mcp",
-      "version": "6.4.1",
+      "version": "6.4.2",
       "transport": {
         "type": "stdio"
       }
@@ -42,8 +42,8 @@
         "spec": "https://github.com/SidneyBissoli/mcp-br-commons/blob/main/packages/mcp-surface/SPEC.md",
         "endpoint": "https://ibge.sidneybissoli.com/mcp",
         "declared": {
-          "sha256": "36420657c229f5f1d2d97dd402d9a1dadb29179fe10aa2b28f2fc7ced7455b8e",
-          "lockedAt": "6.4.0"
+          "sha256": "967e2f0b07f1a3719d16d00ebaf3815880fd3a621923d1546a47aa8a45d7a35c",
+          "lockedAt": "6.4.2"
         },
         "anonymous": {
           "sha256": "ade1bd429bdfc63453a924614520010bb782ffd8d24fdd6483aa17d5b36b61a4",
