@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.4.0] - 2026-12-16
+
+### Changed
+
+- **`ibge_calendario` deixa de oferecer coletas de campo.** A fonte não publica nenhuma neste calendário (2.454 eventos conferidos em 16/12/2026), e a descrição prometia a consulta. Ela passa a dizer o que se obtém e em que ordem. A opção `tipo="coleta"` continua aceita, por compatibilidade, e volta vazia com a explicação.
+
 ## [6.3.3] - 2026-12-16
 
 ### Fixed

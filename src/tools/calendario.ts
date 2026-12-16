@@ -57,7 +57,7 @@ export const calendarioSchema = z.object({
     .optional()
     .default("divulgacao")
     .describe(
-      "Tipo de evento: 'divulgacao' (publicações), 'coleta' (pesquisas de campo), ou 'todos'"
+      "Não é preciso informar: o calendário do IBGE só traz divulgações (a opção 'coleta' é mantida por compatibilidade e volta vazia)"
     ),
   pagina: z.number().optional().default(1).describe("Número da página (padrão: 1)"),
   quantidade: z
@@ -80,12 +80,16 @@ export const calendarioOutputSchema = z.object({
         dataDivulgacao: z
           .string()
           .describe("Data/hora de divulgação no formato 'DD/MM/AAAA HH:MM:SS'"),
-        tipoId: z.number().describe("ID do tipo (1 = divulgação, 2 = coleta)"),
+        tipoId: z
+          .number()
+          .describe(
+            "ID do tipo na fonte (ex.: 1 = indicadores, 5 = estudos e pesquisas, 6 = geociências)"
+          ),
         tipo: z.string().describe("Descrição do tipo do evento"),
         link: z.string().optional().describe("Link para mais informações, quando disponível"),
       })
     )
-    .describe("Lista de eventos do calendário (divulgações/coletas)"),
+    .describe("Lista de divulgações do calendário"),
   total: z.number().describe("Total de eventos disponíveis para os critérios"),
   pagina: z.number().optional().describe("Página atual retornada"),
   totalPaginas: z.number().optional().describe("Total de páginas disponíveis"),
@@ -318,8 +322,10 @@ function formatCalendarioResponse(data: CalendarioResponse, input: CalendarioInp
     output += "\n";
   }
 
-  output += "---\n";
-  output += "**Legenda:** 📊 Divulgação | 📋 Coleta\n";
+  if (data.items.some((item) => item.tipo_id === TIPO_COLETA)) {
+    output += "---\n";
+    output += "**Legenda:** 📊 Divulgação | 📋 Coleta\n";
+  }
 
   if (data.totalPages > data.page) {
     output += `\n_Use pagina=${data.page + 1} para ver mais resultados._\n`;

@@ -154,7 +154,7 @@ the version SIDRA publishes at `retrieved_at`: IBGE revises published figures
 | Tool | Description |
 |:-----|:------------|
 | `ibge_noticias` | IBGE news and press releases |
-| `ibge_calendario` | IBGE release and collection calendar |
+| `ibge_calendario` | IBGE release calendar |
 
 ### ChatGPT Deep Research
 | Tool | Description |
