@@ -74,6 +74,9 @@ function corpo(url: string): unknown {
   if (url.includes("/pesquisas/") && url.includes("/resultados/")) {
     return [{ id: 1, res: [{ localidade: "x", res: { "2022": "123" } }] }];
   }
+  if (url.includes("/agregados/4714/")) {
+    return [{ id: "614", resultados: [{ series: [{ serie: { "2022": "123" } }] }] }];
+  }
   if (/\/agregados\/\d+\/metadados$/.test(url)) {
     return {
       id: 6579,
@@ -228,6 +231,14 @@ describe("ibge_cidades panorama — name (24 h) + eight indicators (1 h)", () =>
     expect(nome.served_from_cache).toBe(true);
     expect(ms(nome.retrieved_at)).toBe(T0);
     expect(p.field_sources).toHaveLength(9); // name + 8 indicators
+  });
+
+  it("densidade: the two censuses come from two APIs, one part each", async () => {
+    const r = await ibgeCidades({ tipo: "historico", municipio: "3550308", indicador: "densidade" });
+    const urls = ((r.provenance as CanonicalProvenance).field_sources ?? []).map((f) => f.source_url);
+    expect(urls).toHaveLength(2);
+    expect(urls[0]).toContain("/agregados/4714/");
+    expect(urls[1]).toContain("/indicadores/29168/");
   });
 
   it("all from cache → served_from_cache true and no retrieval (nothing measured)", async () => {

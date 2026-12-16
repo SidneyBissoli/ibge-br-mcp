@@ -317,8 +317,8 @@ export interface PesquisaDetalhe {
   nome: string;
   periodicidade?: string;
   periodos?: Array<{
-    id: string;
-    nome?: string;
+    periodo: string;
+    versao?: number;
   }>;
 }
 

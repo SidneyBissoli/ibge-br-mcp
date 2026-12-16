@@ -42,6 +42,9 @@ interface CalendarioResponse {
 /** Page size that brings the whole calendar in one request (2,454 events on 2026-12-16). */
 const TODOS_OS_EVENTOS = 10000;
 
+/** `tipo_id` of a field collection. No event carried it on 2026-12-16 (they are 1, 5, 6, 7 and 8). */
+const TIPO_COLETA = 2;
+
 export const calendarioSchema = z.object({
   de: z.string().optional().describe("Data inicial no formato DD/MM/AAAA (ex: '01/01/2024')"),
   ate: z.string().optional().describe("Data final no formato DD/MM/AAAA (ex: '31/12/2024')"),
@@ -95,14 +98,6 @@ export const calendarioOutputSchema = z.object({
 export async function ibgeCalendario(input: CalendarioInput): Promise<StructuredToolResult> {
   return withMetrics("ibge_calendario", "calendario", async () => {
     try {
-      // Build URL with query parameters
-      const tipoValue =
-        input.tipo && input.tipo !== "todos"
-          ? input.tipo === "divulgacao"
-            ? "1"
-            : "2"
-          : undefined;
-
       let de: string | undefined;
       if (input.de) {
         const parsed = parseUserDate(input.de);
@@ -121,10 +116,11 @@ export async function ibgeCalendario(input: CalendarioInput): Promise<Structured
         ate = toIbgeApiDate(parsed);
       }
 
-      // The source has no text filter here: it IGNORES `busca` and answers the whole calendar
-      // (measured 2026-12-16). What it filters by is ONE product id, in the path: given several
-      // ("9171|9173") it counts right but answers one row per product, with the title of one event
-      // and the date of another. So several products are filtered here, over the whole period.
+      // What the source honours is the period and ONE product id, in the path (measured
+      // 2026-12-16). It IGNORES `busca` and `tipo`, and given several ids ("9171|9173") it counts
+      // right but answers one row per product, with the title of one event and the date of another.
+      // It also sorts from the furthest date back. So the whole period is read once, and the rest
+      // (several products, type, order, page) is decided here.
       const termo = input.produto?.trim();
       let caminho = "";
       let varios: Set<number> | undefined;
@@ -148,18 +144,16 @@ export async function ibgeCalendario(input: CalendarioInput): Promise<Structured
       const queryString = buildQueryString({
         de,
         ate,
-        tipo: tipoValue,
-        page: varios ? 1 : pagina,
-        qtd: varios ? TODOS_OS_EVENTOS : quantidade,
+        qtd: TODOS_OS_EVENTOS,
       });
 
       const url = `${IBGE_API.CALENDARIO}${caminho}?${queryString}`;
       const key = cacheKey(url);
 
       const lido = await cachedFetch<CalendarioResponse>(url, key, CACHE_TTL.SHORT);
-      const data = varios ? paginaDosProdutos(lido, varios, pagina, quantidade) : lido;
+      const data = recortar(lido, { produtos: varios, tipo: input.tipo }, pagina, quantidade);
 
-      if (!data.items || data.items.length === 0) {
+      if (data.items.length === 0) {
         return erroNaoEncontrado(formatNoResults(input));
       }
 
@@ -198,10 +192,10 @@ export async function ibgeCalendario(input: CalendarioInput): Promise<Structured
   });
 }
 
-/** Page of the events of several products, cut from the whole period (the source's order is kept). */
-function paginaDosProdutos(
+/** The rows this call asked for: product and type filtered here, nearest date first, one page. */
+function recortar(
   lido: CalendarioResponse,
-  produtos: ReadonlySet<number>,
+  filtro: { produtos?: ReadonlySet<number>; tipo: CalendarioInput["tipo"] },
   pagina: number,
   quantidade: number
 ): CalendarioResponse {
@@ -210,14 +204,47 @@ function paginaDosProdutos(
       `a fonte devolveu ${lido.items.length} de ${lido.count} eventos; o filtro ficaria incompleto`
     );
   }
-  const doTermo = lido.items.filter((i) => produtos.has(i.produto_id));
+  const doPedido = lido.items.filter(
+    (i) =>
+      (!filtro.produtos || filtro.produtos.has(i.produto_id)) &&
+      (!filtro.tipo ||
+        filtro.tipo === "todos" ||
+        (i.tipo_id === TIPO_COLETA) === (filtro.tipo === "coleta"))
+  );
+  const ordenados = maisProximosPrimeiro(doPedido);
   const inicio = (pagina - 1) * quantidade;
   return {
-    count: doTermo.length,
+    count: ordenados.length,
     page: pagina,
-    totalPages: Math.max(1, Math.ceil(doTermo.length / quantidade)),
-    items: doTermo.slice(inicio, inicio + quantidade),
+    totalPages: Math.max(1, Math.ceil(ordenados.length / quantidade)),
+    items: ordenados.slice(inicio, inicio + quantidade),
   };
+}
+
+/** Today as "AAAA-MM-DD" in Brasília time (fixed -03:00: no DST since 2019). */
+function hojeEmBrasilia(): string {
+  return new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+/** "DD/MM/AAAA HH:MM:SS" → "AAAA-MM-DD HH:MM:SS", which sorts as text. */
+function dataOrdenavel(value: string): string {
+  const { day, month, year } = splitDivulgacao(value);
+  return `${year}-${month}-${day} ${(value || "").split(" ")[1] ?? ""}`;
+}
+
+/**
+ * From today on, the nearest first; then what is already out, the latest first. The source sorts by
+ * date descending, so the first page opened with the release furthest away.
+ */
+function maisProximosPrimeiro(itens: CalendarioItem[]): CalendarioItem[] {
+  const hoje = hojeEmBrasilia();
+  const comData = itens.map((item) => ({ item, data: dataOrdenavel(item.data_divulgacao) }));
+  const crescente = (a: { data: string }, b: { data: string }): number =>
+    a.data < b.data ? -1 : a.data > b.data ? 1 : 0;
+  return [
+    ...comData.filter((e) => e.data >= hoje).sort(crescente),
+    ...comData.filter((e) => e.data < hoje).sort((a, b) => crescente(b, a)),
+  ].map((e) => e.item);
 }
 
 /**
@@ -241,19 +268,12 @@ function formatCalendarioResponse(data: CalendarioResponse, input: CalendarioInp
   }
   output += `**Total:** ${data.count} eventos | Página ${data.page} de ${data.totalPages}\n\n`;
 
-  // Group by month for better readability.
+  // Group by month for better readability, in the order of the rows (nearest first), and apart
+  // from what is already out: the current month can have both.
   // data_divulgacao comes as "DD/MM/AAAA HH:MM:SS" — parse it directly rather
   // than via new Date(), which does not reliably parse that non-ISO format.
-  const byMonth: Record<string, CalendarioItem[]> = {};
-
-  for (const item of data.items) {
-    const { month, year } = splitDivulgacao(item.data_divulgacao);
-    const monthKey = `${year}-${month}`;
-    if (!byMonth[monthKey]) {
-      byMonth[monthKey] = [];
-    }
-    byMonth[monthKey].push(item);
-  }
+  const hoje = hojeEmBrasilia();
+  const grupos: Array<{ titulo: string; items: CalendarioItem[] }> = [];
 
   const monthNames: Record<string, string> = {
     "01": "Janeiro",
@@ -270,9 +290,17 @@ function formatCalendarioResponse(data: CalendarioResponse, input: CalendarioInp
     "12": "Dezembro",
   };
 
-  for (const [monthKey, items] of Object.entries(byMonth).sort()) {
-    const [year, month] = monthKey.split("-");
-    output += `### ${monthNames[month]} ${year}\n\n`;
+  for (const item of data.items) {
+    const { month, year } = splitDivulgacao(item.data_divulgacao);
+    const futuro = dataOrdenavel(item.data_divulgacao) >= hoje;
+    const titulo = `${monthNames[month]} ${year}${futuro ? " — a partir de hoje" : ""}`;
+    const ultimo = grupos.at(-1);
+    if (ultimo?.titulo === titulo) ultimo.items.push(item);
+    else grupos.push({ titulo, items: [item] });
+  }
+
+  for (const { titulo, items } of grupos) {
+    output += `### ${titulo}\n\n`;
 
     const rows = items.map((item) => {
       const { day, month } = splitDivulgacao(item.data_divulgacao);
@@ -308,9 +336,13 @@ function formatProdutoDesconhecido(termo: string): string {
   );
 }
 
-function formatNoResults(_input: CalendarioInput): string {
+function formatNoResults(input: CalendarioInput): string {
   let output = "## Calendário de Divulgações do IBGE\n\n";
   output += "Nenhum evento encontrado para os critérios informados.\n\n";
+  if (input.tipo === "coleta") {
+    output +=
+      "O IBGE não está publicando coletas de campo neste calendário, só divulgações: consulte sem o filtro de coleta.\n\n";
+  }
 
   output += "### Sugestões\n\n";
   output += "- Verifique o formato das datas (DD/MM/AAAA)\n";
@@ -324,9 +356,7 @@ function formatNoResults(_input: CalendarioInput): string {
   output += "# Divulgações do IPCA\n";
   output += 'ibge_calendario(produto="IPCA")\n\n';
   output += "# Calendário de 2024\n";
-  output += 'ibge_calendario(de="01/01/2024", ate="31/12/2024")\n\n';
-  output += "# Apenas coletas de campo\n";
-  output += 'ibge_calendario(tipo="coleta")\n';
+  output += 'ibge_calendario(de="01/01/2024", ate="31/12/2024")\n';
   output += "```\n";
 
   return output;

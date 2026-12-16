@@ -1,0 +1,90 @@
+{
+  "caso": "cidades-salario-bh",
+  "tool": "ibge_cidades",
+  "args": {
+    "tipo": "historico",
+    "municipio": "3106200",
+    "indicador": "salario_medio"
+  },
+  "gravadoEm": "2026-12-16T15:33:47.276Z",
+  "interacoes": [
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/-/indicadores/29765/resultados/3106200",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "id": 29765,
+          "res": [
+            {
+              "localidade": "310620",
+              "res": {
+                "2006": "3,8",
+                "2007": "3.7",
+                "2008": "3.9",
+                "2009": "3.7",
+                "2010": "3.6",
+                "2011": "3.7",
+                "2012": "3.5",
+                "2013": "3.5",
+                "2014": "3.6",
+                "2015": "3.7",
+                "2016": "3.5",
+                "2017": "3.6",
+                "2018": "3.6",
+                "2019": "3.4",
+                "2020": "3.4",
+                "2021": "3.5"
+              },
+              "notas": {
+                "2006": null,
+                "2007": null,
+                "2008": null,
+                "2009": null,
+                "2010": null,
+                "2011": null,
+                "2012": null,
+                "2013": null,
+                "2014": null,
+                "2015": null,
+                "2016": null,
+                "2017": null,
+                "2018": null,
+                "2019": null,
+                "2020": null,
+                "2021": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/-/indicadores/143558/resultados/3106200",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "id": 143558,
+          "res": [
+            {
+              "localidade": "310620",
+              "res": {
+                "2022": "3.4",
+                "2023": "3.3",
+                "2024": "3.2"
+              },
+              "notas": {
+                "2022": null,
+                "2023": null,
+                "2024": null
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -255,9 +255,10 @@ export const TOOL_CASES: ToolCase[] = [
     tool: "ibge_calendario",
     args: { produto: "IPCA", de: "01/01/2024", ate: "31/12/2024" },
     fontes: ["calendario"],
-    protege: "as 12 divulgações do IPCA em 2024, e só elas (até a 6.3.0 o filtro era ignorado e vinha o calendário inteiro)",
+    protege: "as 12 divulgações do IPCA em 2024, a mais recente primeiro, e só elas (até a 6.3.0 o filtro era ignorado e vinha o calendário inteiro)",
     check: (s) => {
       assert.equal(s.total, 12);
+      assert.equal(s.eventos[0].dataDivulgacao.slice(3, 10), "12/2024");
       todos(s.eventos, (e: Json) => e.produto === "Índice Nacional de Preços ao Consumidor Amplo", "só o IPCA");
     },
   },
@@ -352,6 +353,55 @@ export const TOOL_CASES: ToolCase[] = [
       const n = Number(String(pop.valor).replace(/\D/g, ""));
       assert.ok(n > 11_000_000 && n < 13_000_000, `população ${n}`);
       assert.match(String(pop.ano), /^20\d\d$/);
+    },
+  },
+  {
+    id: "cidades-panorama-bh",
+    tool: "ibge_cidades",
+    args: { tipo: "panorama", municipio: "3106200" },
+    fontes: ["cidades", "agregados"],
+    protege: "o painel inteiro: os 8 indicadores, com IDH e a densidade do Censo 2022 (até a 6.3.2 faltavam três e a densidade era a de 2010)",
+    check: (s) => {
+      assert.equal(s.indicadores.length, 8, s.indicadores.map((i: Json) => i.nome).join(", "));
+      const de = (nome: string) => s.indicadores.find((i: Json) => i.nome.startsWith(nome));
+      assert.deepEqual(de("Densidade"), { nome: "Densidade demográfica", valor: "6.988,18 hab/km²", ano: "2022" });
+      assert.deepEqual(de("IDH"), { nome: "IDH Municipal", valor: "0,81", ano: "2010" });
+      assert.match(de("Taxa de escolarização").valor, /^9\d(,\d)?%$/);
+      assert.match(de("Salário médio").valor, /^\d(,\d)? salários mínimos$/);
+    },
+  },
+  {
+    id: "cidades-densidade-bh",
+    tool: "ibge_cidades",
+    args: { tipo: "historico", municipio: "3106200", indicador: "densidade" },
+    fontes: ["cidades", "agregados"],
+    protege: "a densidade dos dois censos, 2022 (SIDRA 4714) e 2010",
+    check: (s) => {
+      assert.deepEqual(s.indicadores.map((i: Json) => [i.ano, i.valor]), [["2022", "6988.18"], ["2010", "7167.00"]]);
+    },
+  },
+  {
+    id: "cidades-despesas-bh",
+    tool: "ibge_cidades",
+    args: { tipo: "historico", municipio: "3106200", indicador: "despesas" },
+    fontes: ["cidades"],
+    protege: "despesas empenhadas (até a 6.3.2 vinha a receita de capital, ~1% do valor)",
+    check: (s) => {
+      const de2023 = s.indicadores.find((i: Json) => i.ano === "2023");
+      assert.ok(Number(de2023.valor) > 16e9 && Number(de2023.valor) < 18e9, de2023.valor);
+    },
+  },
+  {
+    id: "cidades-salario-bh",
+    tool: "ibge_cidades",
+    args: { tipo: "historico", municipio: "3106200", indicador: "salario_medio" },
+    fontes: ["cidades"],
+    protege: "salário médio em salários mínimos, com a série antiga nomeada à parte (quebra do CEMPRE em 2022)",
+    check: (s) => {
+      const de = (ano: string) => s.indicadores.find((i: Json) => i.ano === ano);
+      assert.equal(de("2022").valor, "3.4");
+      assert.equal(de("2021").valor, "3.5");
+      assert.notEqual(de("2021").nome, de("2022").nome);
     },
   },
   // ── Deep Research ────────────────────────────────────────────────────────

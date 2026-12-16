@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.3.3] - 2026-12-16
+
+### Fixed
+
+- **`ibge_calendario` começa pelo mais próximo.** A fonte ordena da data mais distante para trás, e a primeira página abria com divulgações de três meses adiante. Agora vem o que sai de hoje em diante, o mais próximo primeiro, e depois o que já saiu, o mais recente primeiro. O período é lido uma vez, e página e ordem se decidem no servidor.
+- **`ibge_calendario`: o tipo filtra de verdade.** A fonte ignora `tipo`, e pedir coletas devolvia divulgações. Hoje ela não publica coleta nenhuma neste calendário, e a resposta diz isso.
+- **`ibge_cidades`: o painel volta a ter os oito indicadores.** IDH, escolarização e salário médio saíam do painel em silêncio, porque eram pedidos à pesquisa errada. A densidade passa a ser a do Censo 2022 (SIDRA 4714); o histórico traz também a de 2010.
+- **`ibge_cidades`: `despesas` devolvia a receita de capital.** O código era o 28142; as despesas orçamentárias empenhadas são o 29749. O rótulo das receitas passa a ser o da fonte.
+- **`ibge_cidades`: salário médio em salários mínimos, não em reais,** e, como o pessoal ocupado, com a série anterior a 2022 nomeada à parte: o Cadastro Central de Empresas mudou de metodologia naquele ano.
+- **`ibge_cidades tipo="pesquisas"`: os nomes são os da fonte.** A 21 aparecia como Censo Demográfico (é Finanças públicas), a 33 como Cadastro Central de Empresas (é a Sinopse municipal), a 39 como Pesquisa Nacional de Saúde (é a taxa de mortalidade infantil), a 40 como Censo Escolar (é o IDEB). A 19, o Cadastro de verdade, respondia erro e agora lista os indicadores.
+
+### Removed
+
+- **`ibge_cidades`: `idhm_renda`, `idhm_longevidade` e `idhm_educacao`,** que a API do IBGE não serve mais e só devolviam vazio.
+
 ## [6.3.2] - 2026-12-16
 
 ### Fixed
