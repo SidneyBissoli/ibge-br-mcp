@@ -1,0 +1,426 @@
+{
+  "caso": "cidades-panorama-bh",
+  "tool": "ibge_cidades",
+  "args": {
+    "tipo": "panorama",
+    "municipio": "3106200"
+  },
+  "gravadoEm": "2026-12-16T15:33:46.073Z",
+  "interacoes": [
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios/3106200",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": {
+        "id": 3106200,
+        "nome": "Belo Horizonte",
+        "microrregiao": {
+          "id": 31030,
+          "nome": "Belo Horizonte",
+          "mesorregiao": {
+            "id": 3107,
+            "nome": "Metropolitana de Belo Horizonte",
+            "UF": {
+              "id": 31,
+              "sigla": "MG",
+              "nome": "Minas Gerais",
+              "regiao": {
+                "id": 3,
+                "sigla": "SE",
+                "nome": "Sudeste"
+              }
+            }
+          }
+        },
+        "regiao-imediata": {
+          "id": 310001,
+          "nome": "Belo Horizonte",
+          "regiao-intermediaria": {
+            "id": 3101,
+            "nome": "Belo Horizonte",
+            "UF": {
+              "id": 31,
+              "sigla": "MG",
+              "nome": "Minas Gerais",
+              "regiao": {
+                "id": 3,
+                "sigla": "SE",
+                "nome": "Sudeste"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/33/indicadores/29171/resultados/3106200",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "id": 29171,
+          "res": [
+            {
+              "localidade": "310620",
+              "res": {
+                "2010": null,
+                "2011": "2385640",
+                "2012": "2395785",
+                "2013": "2479165",
+                "2014": "2491109",
+                "2015": "2502557",
+                "2016": "2513451",
+                "2017": "2523794",
+                "2018": "2501576",
+                "2019": "2512070",
+                "2020": "2521564",
+                "2021": "2530701",
+                "2022": null,
+                "2023": null,
+                "2024": "2416339",
+                "2025": "2415872",
+                "2026": "2415451"
+              },
+              "notas": {
+                "2010": null,
+                "2011": null,
+                "2012": null,
+                "2013": null,
+                "2014": null,
+                "2015": null,
+                "2016": null,
+                "2017": null,
+                "2018": null,
+                "2019": null,
+                "2020": null,
+                "2021": null,
+                "2022": null,
+                "2023": null,
+                "2024": null,
+                "2025": null,
+                "2026": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/10111/indicadores/329756/resultados/3106200",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "id": 329756,
+          "res": [
+            {
+              "localidade": "310620",
+              "res": {
+                "1991": "0.602",
+                "2000": "0.726",
+                "2010": "0.810"
+              },
+              "notas": {
+                "1991": null,
+                "2000": null,
+                "2010": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/33/indicadores/29167/resultados/3106200",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "id": 29167,
+          "res": [
+            {
+              "localidade": "310620",
+              "res": {
+                "2010": null,
+                "2011": null,
+                "2012": null,
+                "2013": null,
+                "2014": null,
+                "2015": null,
+                "2016": null,
+                "2017": "331.401",
+                "2018": "331.401",
+                "2019": "331.354",
+                "2020": "331.354",
+                "2021": "331.354",
+                "2022": "331.354",
+                "2023": "331.354",
+                "2024": "331.354",
+                "2025": "331.337",
+                "2026": null
+              },
+              "notas": {
+                "2010": null,
+                "2011": null,
+                "2012": null,
+                "2013": null,
+                "2014": null,
+                "2015": null,
+                "2016": null,
+                "2017": null,
+                "2018": null,
+                "2019": null,
+                "2020": null,
+                "2021": null,
+                "2022": null,
+                "2023": null,
+                "2024": null,
+                "2025": null,
+                "2026": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/39/indicadores/30279/resultados/3106200",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "id": 30279,
+          "res": [
+            {
+              "localidade": "310620",
+              "res": {
+                "2006": "12.85",
+                "2007": "11.69",
+                "2008": "11.74",
+                "2009": "11.02",
+                "2010": "11.37",
+                "2011": "10.44",
+                "2012": "10.68",
+                "2013": "9.62",
+                "2014": "9.96",
+                "2015": "10.07",
+                "2016": "9.31",
+                "2017": "9.99",
+                "2018": "9.86",
+                "2019": "10.49",
+                "2020": "9.28",
+                "2021": "9.63",
+                "2022": "9.55",
+                "2023": "10.37",
+                "2024": "10.73",
+                "2025": "11.33"
+              },
+              "notas": {
+                "2006": null,
+                "2007": null,
+                "2008": null,
+                "2009": null,
+                "2010": null,
+                "2011": null,
+                "2012": null,
+                "2013": null,
+                "2014": null,
+                "2015": null,
+                "2016": null,
+                "2017": null,
+                "2018": null,
+                "2019": null,
+                "2020": null,
+                "2021": null,
+                "2022": null,
+                "2023": null,
+                "2024": null,
+                "2025": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/-/indicadores/143558/resultados/3106200",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "id": 143558,
+          "res": [
+            {
+              "localidade": "310620",
+              "res": {
+                "2022": "3.4",
+                "2023": "3.3",
+                "2024": "3.2"
+              },
+              "notas": {
+                "2022": null,
+                "2023": null,
+                "2024": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/38/indicadores/47001/resultados/3106200",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "id": 47001,
+          "res": [
+            {
+              "localidade": "310620",
+              "res": {
+                "1999": null,
+                "2000": null,
+                "2001": null,
+                "2002": null,
+                "2003": null,
+                "2004": null,
+                "2005": null,
+                "2006": null,
+                "2007": null,
+                "2008": null,
+                "2009": null,
+                "2010": "24922.95",
+                "2011": "27797.65",
+                "2012": "31167.37",
+                "2013": "33167.40",
+                "2014": "35024.13",
+                "2015": "34888.30",
+                "2016": "35169.76",
+                "2017": "35252.90",
+                "2018": "36830.29",
+                "2019": "38692.4",
+                "2020": "38691.55",
+                "2021": "41854.36",
+                "2022": "49828.85",
+                "2023": "56227.29"
+              },
+              "notas": {
+                "1999": null,
+                "2000": null,
+                "2001": null,
+                "2002": null,
+                "2003": null,
+                "2004": null,
+                "2005": null,
+                "2006": null,
+                "2007": null,
+                "2008": null,
+                "2009": null,
+                "2010": null,
+                "2011": null,
+                "2012": null,
+                "2013": null,
+                "2014": null,
+                "2015": null,
+                "2016": null,
+                "2017": null,
+                "2018": null,
+                "2019": null,
+                "2020": null,
+                "2021": null,
+                "2022": null,
+                "2023": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/4714/periodos/all/variaveis/614?localidades=N6%5B3106200%5D",
+      "status": 200,
+      "contentType": "application/json",
+      "json": [
+        {
+          "id": "614",
+          "variavel": "Densidade demográfica",
+          "unidade": "Habitante por quilômetro quadrado",
+          "resultados": [
+            {
+              "classificacoes": [],
+              "series": [
+                {
+                  "localidade": {
+                    "id": "3106200",
+                    "nivel": {
+                      "id": "N6",
+                      "nome": "Município"
+                    },
+                    "nome": "Belo Horizonte (MG)"
+                  },
+                  "serie": {
+                    "2022": "6988.18"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/10058/indicadores/60045/resultados/3106200",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "id": 60045,
+          "res": [
+            {
+              "localidade": "310620",
+              "res": {
+                "2010": "97.6",
+                "2014": null,
+                "2015": null,
+                "2016": null,
+                "2017": null,
+                "2018": null,
+                "2019": null,
+                "2020": null,
+                "2021": null,
+                "2022": "98.67",
+                "2023": null,
+                "2024": null,
+                "2012-2014": null
+              },
+              "notas": {
+                "2010": null,
+                "2014": null,
+                "2015": null,
+                "2016": null,
+                "2017": null,
+                "2018": null,
+                "2019": null,
+                "2020": null,
+                "2021": null,
+                "2022": null,
+                "2023": null,
+                "2024": null,
+                "2012-2014": null
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -47,34 +47,187 @@ function listingPayload(tipo: string): Record<string, unknown> {
   return { tipo, indicadores: [] };
 }
 
-// Indicadores principais do panorama (usados em cidades.ibge.gov.br)
-const INDICADORES_PANORAMA: Record<string, { id: number; pesquisa: string; nome: string }> = {
-  populacao: { id: 29171, pesquisa: "33", nome: "População estimada" },
-  densidade: { id: 29168, pesquisa: "33", nome: "Densidade demográfica" },
-  escolarizacao: { id: 60045, pesquisa: "40", nome: "Taxa de escolarização 6-14 anos" },
-  idh: { id: 30255, pesquisa: "37", nome: "IDH Municipal" },
-  mortalidade: { id: 30279, pesquisa: "39", nome: "Mortalidade infantil" },
-  pib_per_capita: { id: 47001, pesquisa: "38", nome: "PIB per capita" },
-  salario_medio: { id: 29765, pesquisa: "33", nome: "Salário médio mensal" },
-  populacao_ocupada: { id: 29763, pesquisa: "33", nome: "Pessoal ocupado" },
-  receitas: { id: 28141, pesquisa: "33", nome: "Receitas realizadas" },
-  despesas: { id: 28142, pesquisa: "33", nome: "Despesas empenhadas" },
-  idhm_renda: { id: 30257, pesquisa: "37", nome: "IDHM Renda" },
-  idhm_longevidade: { id: 30259, pesquisa: "37", nome: "IDHM Longevidade" },
-  idhm_educacao: { id: 30261, pesquisa: "37", nome: "IDHM Educação" },
-  area: { id: 29167, pesquisa: "33", nome: "Área territorial" },
+/** Where one series of an indicator is read. */
+interface FonteIndicador {
+  /** Id in the source: the indicator of the Pesquisas API, or "table/variable" of the SIDRA. */
+  id: string;
+  fonte: "PESQUISAS" | "AGREGADOS";
+  url: (municipio: string) => string;
+  /** Name of this series, when it is not comparable with the others of the same indicator. */
+  nome?: string;
+}
+
+interface Indicador {
+  nome: string;
+  /** The current series first: it is the one the panel shows. */
+  fontes: [FonteIndicador, ...FonteIndicador[]];
+}
+
+const daPesquisa = (pesquisa: string, id: number | string, nome?: string): FonteIndicador => ({
+  id: String(id),
+  fonte: "PESQUISAS",
+  url: (municipio) => `${IBGE_API.PESQUISAS}/${pesquisa}/indicadores/${id}/resultados/${municipio}`,
+  nome,
+});
+
+const doSidra = (tabela: string, variavel: string): FonteIndicador => ({
+  id: `${tabela}/${variavel}`,
+  fonte: "AGREGADOS",
+  url: (municipio) =>
+    `${IBGE_API.AGREGADOS}/${tabela}/periodos/all/variaveis/${variavel}?localidades=N6%5B${municipio}%5D`,
+});
+
+// Indicadores do painel, cada um conferido na fonte pelo nome e pelo valor em
+// 16/12/2026 (Belo Horizonte, São Paulo, Brasília, Amajari). A pesquisa "-" é
+// o curinga da API: o CEMPRE (19) responde 400 pelo próprio código, porque a
+// série mudou de versão em 2022. A densidade do Censo 2022 só existe no SIDRA.
+const INDICADORES_PANORAMA: Record<string, Indicador> = {
+  populacao: { nome: "População estimada", fontes: [daPesquisa("33", 29171)] },
+  densidade: {
+    nome: "Densidade demográfica",
+    fontes: [doSidra("4714", "614"), daPesquisa("33", 29168)],
+  },
+  escolarizacao: {
+    nome: "Taxa de escolarização 6-14 anos",
+    fontes: [daPesquisa("10058", 60045)],
+  },
+  idh: { nome: "IDH Municipal", fontes: [daPesquisa("10111", 329756)] },
+  mortalidade: { nome: "Mortalidade infantil", fontes: [daPesquisa("39", 30279)] },
+  pib_per_capita: { nome: "PIB per capita", fontes: [daPesquisa("38", 47001)] },
+  salario_medio: {
+    nome: "Salário médio mensal (salários mínimos)",
+    fontes: [
+      daPesquisa("-", 143558),
+      daPesquisa("-", 29765, "Salário médio mensal (salários mínimos), série até 2021"),
+    ],
+  },
+  populacao_ocupada: {
+    nome: "Pessoal ocupado",
+    fontes: [daPesquisa("-", 143514), daPesquisa("-", 29763, "Pessoal ocupado, série até 2021")],
+  },
+  receitas: {
+    nome: "Receitas orçamentárias brutas realizadas (R$)",
+    fontes: [daPesquisa("21", 28141)],
+  },
+  despesas: {
+    nome: "Despesas orçamentárias brutas empenhadas (R$)",
+    fontes: [daPesquisa("21", 29749)],
+  },
+  area: { nome: "Área territorial", fontes: [daPesquisa("33", 29167)] },
 };
 
-// Pesquisas principais disponíveis
+// Pesquisas principais disponíveis, com o nome que a fonte dá a cada código
+// (`/api/v1/pesquisas`, 16/12/2026).
 const PESQUISAS_PRINCIPAIS = [
-  { id: "33", nome: "Cadastro Central de Empresas" },
-  { id: "37", nome: "Índice de Desenvolvimento Humano Municipal" },
+  { id: "10058", nome: "Panorama municipal" },
+  { id: "33", nome: "Sinopse municipal" },
+  { id: "10101", nome: "Panorama censo 2022" },
+  { id: "10111", nome: "Índice de Desenvolvimento Humano municipal" },
   { id: "38", nome: "Produto Interno Bruto dos Municípios" },
-  { id: "39", nome: "Pesquisa Nacional de Saúde" },
-  { id: "40", nome: "Censo Escolar" },
-  { id: "36", nome: "Pesquisa de Informações Básicas Municipais" },
-  { id: "21", nome: "Censo Demográfico" },
+  { id: "39", nome: "Taxa de mortalidade infantil" },
+  { id: "40", nome: "Índice de Desenvolvimento da Educação Básica" },
+  { id: "21", nome: "Finanças públicas" },
+  { id: "19", nome: "Cadastro Central de Empresas" },
+  { id: "1", nome: "MUNIC - Perfil dos Municípios Brasileiros" },
 ];
+
+/** What either source answers for one municipality. */
+type RespostaDaFonte = Array<
+  | PesquisaResultado
+  | { resultados: Array<{ series: Array<{ serie: Record<string, string | null> }> }> }
+>;
+
+type Linha = { nome: string; ano: string; valor: string };
+
+/** Symbols the IBGE writes where there is no number. */
+const SEM_VALOR = new Set(["-", "..", "...", "X"]);
+
+/** Year → value of the answer, latest first, without the years that carry no number. */
+function serieDe(data: RespostaDaFonte | null, nome: string): Linha[] {
+  const item = data?.[0];
+  if (!item) return [];
+  const serie = "resultados" in item ? item.resultados[0]?.series[0]?.serie : item.res?.[0]?.res;
+  return Object.entries(serie ?? {})
+    .filter(([, v]) => v !== null && !SEM_VALOR.has(String(v)))
+    .map(([ano, v]) => ({ nome, ano, valor: String(v) }))
+    .sort((a, b) => b.ano.localeCompare(a.ano));
+}
+
+/** Every series of an indicator, latest year first, with the provenance of each read. */
+async function lerIndicador(
+  indicador: Indicador,
+  municipio: string,
+  pesquisa: string
+): Promise<{ linhas: Linha[]; provenance: ReturnType<typeof provenienciaIbge> }> {
+  const lidas = await Promise.all(
+    indicador.fontes.map(async (fonte) => {
+      const url = fonte.url(municipio);
+      const data = await cachedFetch<RespostaDaFonte>(url, cacheKey(url), CACHE_TTL.MEDIUM);
+      return { fonte, url, linhas: serieDe(data, fonte.nome ?? indicador.nome) };
+    })
+  );
+  const comDado = lidas.filter((l) => l.linhas.length > 0);
+  const principal = comDado[0] ?? lidas[0];
+  return {
+    linhas: lidas.flatMap((l) => l.linhas).sort((a, b) => b.ano.localeCompare(a.ano)),
+    provenance: provenienciaIbge({
+      fonte: principal?.fonte.fonte ?? "PESQUISAS",
+      url: principal?.url ?? IBGE_API.PESQUISAS,
+      chaveCache: principal && cacheKey(principal.url),
+      pesquisa,
+      dataset: principal?.fonte.id,
+      ...(comDado.length > 1
+        ? {
+            partes: comDado.map((l) => ({
+              fields: l.linhas.map((linha) => `indicadores[${linha.nome}, ${linha.ano}]`),
+              url: l.url,
+              dataset: l.fonte.id,
+            })),
+          }
+        : {}),
+    }),
+  };
+}
+
+/** Year/value table; names the series when there is more than one. */
+function tabelaPorAno(linhas: Linha[]): string {
+  const variasSeries = new Set(linhas.map((l) => l.nome)).size > 1;
+  return createMarkdownTable(
+    variasSeries ? ["Ano", "Valor", "Série"] : ["Ano", "Valor"],
+    linhas.map((l) => (variasSeries ? [l.ano, l.valor, l.nome] : [l.ano, l.valor])),
+    { alignment: variasSeries ? ["center", "right", "left"] : ["center", "right"] }
+  );
+}
+
+/** The value as the panel writes it, with its unit. */
+function valorNoPainel(indKey: string, valor: string): string {
+  // The source itself mixes "3,8" and "3.7" in the same series.
+  const num = Number(valor.replace(",", "."));
+  if (Number.isNaN(num)) return valor;
+  const ate = (casas: number): string => formatNumber(num, { maximumFractionDigits: casas });
+  switch (indKey) {
+    case "populacao":
+      return `${formatNumber(num)} pessoas`;
+    case "area":
+      return `${ate(2)} km²`;
+    case "densidade":
+      return `${ate(2)} hab/km²`;
+    case "pib_per_capita":
+      return `R$ ${ate(2)}`;
+    case "salario_medio":
+      return `${ate(1)} salários mínimos`;
+    case "idh":
+      return ate(3);
+    case "escolarizacao":
+      return `${ate(1)}%`;
+    case "mortalidade":
+      // A unidade do IBGE é óbitos por mil nascidos vivos, não porcentagem:
+      // "14,5%" lia como 14,5% das crianças, ~15x o valor real.
+      return `${ate(1)} óbitos por mil nascidos vivos`;
+    default:
+      return formatNumber(num);
+  }
+}
 
 /**
  * Consulta indicadores municipais via API de Pesquisas do IBGE
@@ -186,91 +339,34 @@ async function panoramaMunicipio(codigoMunicipio: string): Promise<StructuredToo
   // (pesquisa 40, indicador 60045) e `salario_medio` (33/29765) estavam nesse
   // estado — o panorama não respondia para município nenhum. Painel com 6 de 8
   // indicadores é muito melhor que painel nenhum.
-  type BuscaPanorama = {
-    indKey: string;
-    indInfo: (typeof INDICADORES_PANORAMA)[string];
-    url: string;
-    data: PesquisaResultado[] | null;
-  };
+  type BuscaPanorama = { indKey: string; nome: string; id: string; url: string; linhas: Linha[] };
 
   const respostas: BuscaPanorama[] = await Promise.all(
-    indicadoresParaBuscar
-      .filter((indKey) => INDICADORES_PANORAMA[indKey])
-      .map(async (indKey) => {
-        const indInfo = INDICADORES_PANORAMA[indKey];
-        const url = `${IBGE_API.PESQUISAS}/${indInfo.pesquisa}/indicadores/${indInfo.id}/resultados/${codigoMunicipio}`;
-        try {
-          const key = cacheKey(url);
-          const data = await cachedFetch<PesquisaResultado[]>(
-            url,
-            key,
-            CACHE_TTL.MEDIUM,
-            RETRY_PRESETS.QUICK
-          );
-          return { indKey, indInfo, url, data };
-        } catch {
-          // Indicador indisponível sai do painel; não leva os outros junto.
-          return { indKey, indInfo, url, data: null };
-        }
-      })
+    indicadoresParaBuscar.map(async (indKey) => {
+      const { nome, fontes } = INDICADORES_PANORAMA[indKey];
+      const [atual] = fontes;
+      const url = atual.url(codigoMunicipio);
+      try {
+        const data = await cachedFetch<RespostaDaFonte>(
+          url,
+          cacheKey(url),
+          CACHE_TTL.MEDIUM,
+          RETRY_PRESETS.QUICK
+        );
+        return { indKey, nome, id: atual.id, url, linhas: serieDe(data, nome) };
+      } catch {
+        // Indicador indisponível sai do painel; não leva os outros junto.
+        return { indKey, nome, id: atual.id, url, linhas: [] };
+      }
+    })
   );
 
   // The indicators that actually produced a row of the panel — the only ones
   // the provenance may point at (one that failed or came empty is not here).
-  const noPainel: BuscaPanorama[] = [];
-
-  for (const resposta of respostas) {
-    const { indKey, indInfo, data } = resposta;
-    try {
-      if (data && data.length > 0 && data[0].res && data[0].res.length > 0) {
-        const resultado = data[0].res[0].res;
-        const anos = Object.keys(resultado).sort().reverse();
-
-        for (const ano of anos) {
-          const valor = resultado[ano];
-          if (valor !== null && valor !== "-" && valor !== "...") {
-            let valorFormatado = String(valor);
-
-            // Formatar números
-            if (!isNaN(Number(valor))) {
-              const num = Number(valor);
-              if (indKey === "populacao" || indKey === "populacao_ocupada") {
-                valorFormatado = formatNumber(num) + " pessoas";
-              } else if (indKey === "area") {
-                valorFormatado = formatNumber(num, { maximumFractionDigits: 2 }) + " km²";
-              } else if (indKey === "densidade") {
-                valorFormatado = formatNumber(num, { maximumFractionDigits: 2 }) + " hab/km²";
-              } else if (indKey === "pib_per_capita" || indKey === "salario_medio") {
-                valorFormatado = "R$ " + formatNumber(num, { maximumFractionDigits: 2 });
-              } else if (indKey === "idh" || indKey.startsWith("idhm")) {
-                valorFormatado = formatNumber(num, { maximumFractionDigits: 3 });
-              } else if (indKey === "escolarizacao") {
-                valorFormatado = formatNumber(num, { maximumFractionDigits: 1 }) + "%";
-              } else if (indKey === "mortalidade") {
-                // A unidade do IBGE é óbitos por mil nascidos vivos, não
-                // porcentagem: "14,5%" lia como 14,5% das crianças, ~15x o
-                // valor real.
-                valorFormatado =
-                  formatNumber(num, { maximumFractionDigits: 1 }) +
-                  " óbitos por mil nascidos vivos";
-              } else {
-                valorFormatado = formatNumber(num);
-              }
-            }
-
-            resultados.push({
-              nome: indInfo.nome,
-              valor: valorFormatado,
-              ano,
-            });
-            noPainel.push(resposta);
-            break;
-          }
-        }
-      }
-    } catch {
-      // Ignorar erros individuais
-    }
+  const noPainel = respostas.filter((r) => r.linhas.length > 0);
+  for (const { indKey, nome, linhas } of noPainel) {
+    const [ultima] = linhas;
+    resultados.push({ nome, valor: valorNoPainel(indKey, ultima.valor), ano: ultima.ano });
   }
 
   // Provenance: the panorama merges up to nine reads — the name (Localidades,
@@ -288,9 +384,9 @@ async function panoramaMunicipio(codigoMunicipio: string): Promise<StructuredToo
     pesquisa: "Cidades@ — panorama municipal",
     partes: [
       ...noPainel.map((r) => ({
-        fields: [`indicadores[${r.indInfo.nome}]`],
+        fields: [`indicadores[${r.nome}]`],
         url: r.url,
-        dataset: String(r.indInfo.id),
+        dataset: r.id,
       })),
       ...(nomeDaFonte ? [{ fields: ["nome"], url: localidadeUrl }] : []),
     ],
@@ -355,19 +451,14 @@ async function consultarIndicador(
       );
     }
 
-    const url = `${IBGE_API.PESQUISAS}/${indicadorInfo.pesquisa}/indicadores/${indicadorInfo.id}/resultados/${municipio}`;
-    const key = cacheKey(url);
-    const data = await cachedFetch<PesquisaResultado[]>(url, key, CACHE_TTL.MEDIUM);
+    const { linhas, provenance } = await lerIndicador(
+      indicadorInfo,
+      municipio,
+      `Cidades@ — indicador ${indicadorInfo.nome}`
+    );
+    const indicadores = linhas.slice(0, 20);
 
-    const provenance = provenienciaIbge({
-      fonte: "PESQUISAS",
-      url,
-      chaveCache: key,
-      pesquisa: `Cidades@ — indicador ${indicadorInfo.nome}`,
-      dataset: String(indicadorInfo.id),
-    });
-
-    if (!data || data.length === 0) {
+    if (indicadores.length === 0) {
       return {
         markdown: ValidationErrors.emptyResult("ibge_cidades"),
         structured: { tipo: "indicador", municipio, nome: indicadorInfo.nome, indicadores: [] },
@@ -375,31 +466,9 @@ async function consultarIndicador(
       };
     }
 
-    let output = `## ${indicadorInfo.nome}\n\n`;
-    output += `**Município:** ${municipio}\n\n`;
-
-    const indicadores: Array<{ nome: string; valor: string; ano?: string }> = [];
-
-    if (data[0].res && data[0].res.length > 0) {
-      const resultado = data[0].res[0].res;
-      const entries = Object.entries(resultado)
-        .filter(([, v]) => v !== null && v !== "-" && v !== "...")
-        .sort(([a], [b]) => b.localeCompare(a))
-        .slice(0, 20);
-
-      output += createMarkdownTable(
-        ["Ano", "Valor"],
-        entries.map(([ano, valor]) => [ano, String(valor)]),
-        { alignment: ["center", "right"] }
-      );
-
-      for (const [ano, valor] of entries) {
-        indicadores.push({ nome: indicadorInfo.nome, valor: String(valor), ano });
-      }
-    }
-
     return {
-      markdown: output,
+      markdown:
+        `## ${indicadorInfo.nome}\n\n**Município:** ${municipio}\n\n` + tabelaPorAno(indicadores),
       structured: { tipo: "indicador", municipio, nome: indicadorInfo.nome, indicadores },
       provenance,
     };
@@ -424,7 +493,15 @@ async function listarPesquisas(pesquisaId?: string): Promise<StructuredToolResul
       }
 
       // Buscar indicadores da pesquisa
-      const indicadoresUrl = `${IBGE_API.PESQUISAS}/${pesquisaId}/indicadores`;
+      // A survey whose periods do not share a version (the CEMPRE, 19) answers 400 to the
+      // plain listing: then it is the listing of the latest period.
+      const periodos = pesquisa.periodos ?? [];
+      const ultimo = periodos.at(-1);
+      const doPeriodo =
+        ultimo && new Set(periodos.map((p) => p.versao)).size > 1
+          ? `/periodos/${ultimo.periodo}`
+          : "";
+      const indicadoresUrl = `${IBGE_API.PESQUISAS}/${pesquisaId}${doPeriodo}/indicadores`;
       const indicadoresKey = cacheKey(indicadoresUrl);
       const indicadores = await cachedFetch<PesquisaIndicador[]>(
         indicadoresUrl,
@@ -497,70 +574,32 @@ async function historicoIndicador(
   municipio: string,
   indicador: string
 ): Promise<StructuredToolResult> {
-  // Verificar se é um alias
-  const indicadorInfo = INDICADORES_PANORAMA[indicador.toLowerCase()];
-  const pesquisa = indicadorInfo?.pesquisa || "-";
-  const indicadorId = indicadorInfo?.id || indicador;
-  const indicadorNome = indicadorInfo?.nome || `Indicador ${indicador}`;
+  // Alias do painel, ou o ID de qualquer indicador da API de Pesquisas
+  const indicadorInfo: Indicador = INDICADORES_PANORAMA[indicador.toLowerCase()] ?? {
+    nome: `Indicador ${indicador}`,
+    fontes: [daPesquisa("-", indicador)],
+  };
+  const { nome } = indicadorInfo;
+  const { linhas, provenance } = await lerIndicador(
+    indicadorInfo,
+    municipio,
+    `Cidades@ — histórico do indicador ${nome}`
+  );
 
-  const url = `${IBGE_API.PESQUISAS}/${pesquisa}/indicadores/${indicadorId}/resultados/${municipio}`;
-  const key = cacheKey(url);
-
-  const data = await cachedFetch<PesquisaResultado[]>(url, key, CACHE_TTL.MEDIUM);
-
-  const provenance = provenienciaIbge({
-    fonte: "PESQUISAS",
-    url,
-    chaveCache: key,
-    pesquisa: `Cidades@ — histórico do indicador ${indicadorNome}`,
-    dataset: String(indicadorId),
-  });
-
-  if (!data || data.length === 0 || !data[0].res || data[0].res.length === 0) {
+  if (linhas.length === 0) {
     return {
       markdown: ValidationErrors.emptyResult(
         "ibge_cidades",
         `Nenhum histórico encontrado para o indicador ${indicador}`
       ),
-      structured: { tipo: "historico", municipio, nome: indicadorNome, indicadores: [] },
+      structured: { tipo: "historico", municipio, nome, indicadores: [] },
       provenance,
     };
   }
-
-  let output = `## Histórico: ${indicadorNome}\n\n`;
-  output += `**Município:** ${municipio}\n\n`;
-
-  const resultado = data[0].res[0].res;
-  const entries = Object.entries(resultado)
-    .filter(([, v]) => v !== null && v !== "-" && v !== "...")
-    .sort(([a], [b]) => b.localeCompare(a));
-
-  if (entries.length === 0) {
-    return {
-      markdown: ValidationErrors.emptyResult("ibge_cidades"),
-      structured: { tipo: "historico", municipio, nome: indicadorNome, indicadores: [] },
-      provenance,
-    };
-  }
-
-  output += createMarkdownTable(
-    ["Ano", "Valor"],
-    entries.map(([ano, valor]) => [ano, String(valor)]),
-    { alignment: ["center", "right"] }
-  );
 
   return {
-    markdown: output,
-    structured: {
-      tipo: "historico",
-      municipio,
-      nome: indicadorNome,
-      indicadores: entries.map(([ano, valor]) => ({
-        nome: indicadorNome,
-        valor: String(valor),
-        ano,
-      })),
-    },
+    markdown: `## Histórico: ${nome}\n\n**Município:** ${municipio}\n\n` + tabelaPorAno(linhas),
+    structured: { tipo: "historico", municipio, nome, indicadores: linhas },
     provenance,
   };
 }
@@ -570,7 +609,7 @@ function listarIndicadoresDisponiveis(): StructuredToolResult {
   output += "Os seguintes indicadores podem ser consultados por município:\n\n";
 
   const rows = Object.entries(INDICADORES_PANORAMA).map(([alias, info]) => [
-    String(info.id),
+    info.fontes[0].id,
     info.nome,
     alias,
   ]);

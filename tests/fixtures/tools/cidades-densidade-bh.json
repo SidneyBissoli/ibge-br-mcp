@@ -1,0 +1,99 @@
+{
+  "caso": "cidades-densidade-bh",
+  "tool": "ibge_cidades",
+  "args": {
+    "tipo": "historico",
+    "municipio": "3106200",
+    "indicador": "densidade"
+  },
+  "gravadoEm": "2026-12-16T15:33:46.335Z",
+  "interacoes": [
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/33/indicadores/29168/resultados/3106200",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "id": 29168,
+          "res": [
+            {
+              "localidade": "310620",
+              "res": {
+                "2010": "7167.00",
+                "2011": null,
+                "2012": null,
+                "2013": null,
+                "2014": null,
+                "2015": null,
+                "2016": null,
+                "2017": null,
+                "2018": null,
+                "2019": null,
+                "2020": null,
+                "2021": null,
+                "2022": null,
+                "2023": null,
+                "2024": null,
+                "2025": null,
+                "2026": null
+              },
+              "notas": {
+                "2010": null,
+                "2011": null,
+                "2012": null,
+                "2013": null,
+                "2014": null,
+                "2015": null,
+                "2016": null,
+                "2017": null,
+                "2018": null,
+                "2019": null,
+                "2020": null,
+                "2021": null,
+                "2022": null,
+                "2023": null,
+                "2024": null,
+                "2025": null,
+                "2026": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/4714/periodos/all/variaveis/614?localidades=N6%5B3106200%5D",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "id": "614",
+          "variavel": "Densidade demográfica",
+          "unidade": "Habitante por quilômetro quadrado",
+          "resultados": [
+            {
+              "classificacoes": [],
+              "series": [
+                {
+                  "localidade": {
+                    "id": "3106200",
+                    "nivel": {
+                      "id": "N6",
+                      "nome": "Município"
+                    },
+                    "nome": "Belo Horizonte (MG)"
+                  },
+                  "serie": {
+                    "2022": "6988.18"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

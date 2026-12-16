@@ -1,0 +1,58 @@
+{
+  "caso": "cidades-despesas-bh",
+  "tool": "ibge_cidades",
+  "args": {
+    "tipo": "historico",
+    "municipio": "3106200",
+    "indicador": "despesas"
+  },
+  "gravadoEm": "2026-12-16T15:33:47.145Z",
+  "interacoes": [
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/21/indicadores/29749/resultados/3106200",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "id": 29749,
+          "res": [
+            {
+              "localidade": "310620",
+              "res": {
+                "2013": "8806532880.00",
+                "2014": "9159144743.00",
+                "2015": "9128986037.00",
+                "2016": "9066518491.00",
+                "2017": "10036417544.00",
+                "2018": "10398791811.00",
+                "2019": "11515430817.00",
+                "2020": "12345890316.00",
+                "2021": "13658976039.00",
+                "2022": "15163430394.43",
+                "2023": "16802852453.25",
+                "2024": "19420989197.95",
+                "2025": "20631992768.2"
+              },
+              "notas": {
+                "2013": null,
+                "2014": null,
+                "2015": null,
+                "2016": null,
+                "2017": null,
+                "2018": null,
+                "2019": null,
+                "2020": null,
+                "2021": null,
+                "2022": null,
+                "2023": null,
+                "2024": null,
+                "2025": null
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

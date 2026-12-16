@@ -5,7 +5,7 @@
     "tipo": "panorama",
     "municipio": "3550308"
   },
-  "gravadoEm": "2026-12-02T03:12:25.395Z",
+  "gravadoEm": "2026-12-16T15:33:44.235Z",
   "interacoes": [
     {
       "metodo": "GET",
@@ -55,9 +55,140 @@
     },
     {
       "metodo": "GET",
-      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/33/indicadores/29171/resultados/3550308",
+      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/-/indicadores/143558/resultados/3550308",
       "status": 200,
       "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "id": 143558,
+          "res": [
+            {
+              "localidade": "355030",
+              "res": {
+                "2022": "4.4",
+                "2023": "4.1",
+                "2024": "4.0"
+              },
+              "notas": {
+                "2022": null,
+                "2023": null,
+                "2024": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/10058/indicadores/60045/resultados/3550308",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "id": 60045,
+          "res": [
+            {
+              "localidade": "355030",
+              "res": {
+                "2010": "96",
+                "2014": null,
+                "2015": null,
+                "2016": null,
+                "2017": null,
+                "2018": null,
+                "2019": null,
+                "2020": null,
+                "2021": null,
+                "2022": "97.72",
+                "2023": null,
+                "2024": null,
+                "2012-2014": null
+              },
+              "notas": {
+                "2010": null,
+                "2014": null,
+                "2015": null,
+                "2016": null,
+                "2017": null,
+                "2018": null,
+                "2019": null,
+                "2020": null,
+                "2021": null,
+                "2022": null,
+                "2023": null,
+                "2024": null,
+                "2012-2014": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/10111/indicadores/329756/resultados/3550308",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "json": [
+        {
+          "id": 329756,
+          "res": [
+            {
+              "localidade": "355030",
+              "res": {
+                "1991": "0.626",
+                "2000": "0.733",
+                "2010": "0.805"
+              },
+              "notas": {
+                "1991": null,
+                "2000": null,
+                "2010": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/4714/periodos/all/variaveis/614?localidades=N6%5B3550308%5D",
+      "status": 200,
+      "contentType": "application/json",
+      "json": [
+        {
+          "id": "614",
+          "variavel": "Densidade demográfica",
+          "unidade": "Habitante por quilômetro quadrado",
+          "resultados": [
+            {
+              "classificacoes": [],
+              "series": [
+                {
+                  "localidade": {
+                    "id": "3550308",
+                    "nivel": {
+                      "id": "N6",
+                      "nome": "Município"
+                    },
+                    "nome": "São Paulo (SP)"
+                  },
+                  "serie": {
+                    "2022": "7528.26"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "metodo": "GET",
+      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/33/indicadores/29171/resultados/3550308",
+      "status": 200,
+      "contentType": "application/json",
       "json": [
         {
           "id": 29171,
@@ -109,124 +240,9 @@
     },
     {
       "metodo": "GET",
-      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/33/indicadores/29167/resultados/3550308",
-      "status": 200,
-      "contentType": "application/json; charset=utf-8",
-      "json": [
-        {
-          "id": 29167,
-          "res": [
-            {
-              "localidade": "355030",
-              "res": {
-                "2010": null,
-                "2011": null,
-                "2012": null,
-                "2013": null,
-                "2014": null,
-                "2015": null,
-                "2016": null,
-                "2017": "1521.110",
-                "2018": "1521.110",
-                "2019": "1521.110",
-                "2020": "1521.110",
-                "2021": "1521.202",
-                "2022": "1521.202",
-                "2023": "1521.202",
-                "2024": "1521.202",
-                "2025": "1522.683",
-                "2026": null
-              },
-              "notas": {
-                "2010": null,
-                "2011": null,
-                "2012": null,
-                "2013": null,
-                "2014": null,
-                "2015": null,
-                "2016": null,
-                "2017": null,
-                "2018": null,
-                "2019": null,
-                "2020": null,
-                "2021": null,
-                "2022": null,
-                "2023": null,
-                "2024": null,
-                "2025": null,
-                "2026": null
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "metodo": "GET",
-      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/33/indicadores/29168/resultados/3550308",
-      "status": 200,
-      "contentType": "application/json; charset=utf-8",
-      "json": [
-        {
-          "id": 29168,
-          "res": [
-            {
-              "localidade": "355030",
-              "res": {
-                "2010": "7398.26",
-                "2011": null,
-                "2012": null,
-                "2013": null,
-                "2014": null,
-                "2015": null,
-                "2016": null,
-                "2017": null,
-                "2018": null,
-                "2019": null,
-                "2020": null,
-                "2021": null,
-                "2022": null,
-                "2023": null,
-                "2024": null,
-                "2025": null,
-                "2026": null
-              },
-              "notas": {
-                "2010": null,
-                "2011": null,
-                "2012": null,
-                "2013": null,
-                "2014": null,
-                "2015": null,
-                "2016": null,
-                "2017": null,
-                "2018": null,
-                "2019": null,
-                "2020": null,
-                "2021": null,
-                "2022": null,
-                "2023": null,
-                "2024": null,
-                "2025": null,
-                "2026": null
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "metodo": "GET",
-      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/37/indicadores/30255/resultados/3550308",
-      "status": 200,
-      "contentType": "application/json; charset=utf-8",
-      "json": []
-    },
-    {
-      "metodo": "GET",
       "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/38/indicadores/47001/resultados/3550308",
       "status": 200,
-      "contentType": "application/json; charset=utf-8",
+      "contentType": "application/json",
       "json": [
         {
           "id": 47001,
@@ -296,7 +312,7 @@
       "metodo": "GET",
       "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/39/indicadores/30279/resultados/3550308",
       "status": 200,
-      "contentType": "application/json; charset=utf-8",
+      "contentType": "application/json",
       "json": [
         {
           "id": 30279,
@@ -354,63 +370,57 @@
     },
     {
       "metodo": "GET",
-      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/40/indicadores/60045/resultados/3550308",
-      "status": 500,
+      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/33/indicadores/29167/resultados/3550308",
+      "status": 200,
       "contentType": "application/json",
-      "json": {
-        "statusCode": 500,
-        "message": "Internal server error"
-      }
-    },
-    {
-      "metodo": "GET",
-      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/33/indicadores/29765/resultados/3550308",
-      "status": 500,
-      "contentType": "application/json",
-      "json": {
-        "statusCode": 500,
-        "message": "Internal server error"
-      }
-    },
-    {
-      "metodo": "GET",
-      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/40/indicadores/60045/resultados/3550308",
-      "status": 500,
-      "contentType": "application/json",
-      "json": {
-        "statusCode": 500,
-        "message": "Internal server error"
-      }
-    },
-    {
-      "metodo": "GET",
-      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/33/indicadores/29765/resultados/3550308",
-      "status": 500,
-      "contentType": "application/json",
-      "json": {
-        "statusCode": 500,
-        "message": "Internal server error"
-      }
-    },
-    {
-      "metodo": "GET",
-      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/40/indicadores/60045/resultados/3550308",
-      "status": 500,
-      "contentType": "application/json",
-      "json": {
-        "statusCode": 500,
-        "message": "Internal server error"
-      }
-    },
-    {
-      "metodo": "GET",
-      "url": "https://servicodados.ibge.gov.br/api/v1/pesquisas/33/indicadores/29765/resultados/3550308",
-      "status": 500,
-      "contentType": "application/json",
-      "json": {
-        "statusCode": 500,
-        "message": "Internal server error"
-      }
+      "json": [
+        {
+          "id": 29167,
+          "res": [
+            {
+              "localidade": "355030",
+              "res": {
+                "2010": null,
+                "2011": null,
+                "2012": null,
+                "2013": null,
+                "2014": null,
+                "2015": null,
+                "2016": null,
+                "2017": "1521.110",
+                "2018": "1521.110",
+                "2019": "1521.110",
+                "2020": "1521.110",
+                "2021": "1521.202",
+                "2022": "1521.202",
+                "2023": "1521.202",
+                "2024": "1521.202",
+                "2025": "1522.683",
+                "2026": null
+              },
+              "notas": {
+                "2010": null,
+                "2011": null,
+                "2012": null,
+                "2013": null,
+                "2014": null,
+                "2015": null,
+                "2016": null,
+                "2017": null,
+                "2018": null,
+                "2019": null,
+                "2020": null,
+                "2021": null,
+                "2022": null,
+                "2023": null,
+                "2024": null,
+                "2025": null,
+                "2026": null
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
