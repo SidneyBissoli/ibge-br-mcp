@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.3.1] - 2026-12-16
+
+### Fixed
+
+- **`ibge_calendario` filtra por produto de verdade.** O `produto` ia à fonte como `busca`, que a API de Calendário ignora: "IPCA" devolvia o calendário inteiro, com o filtro declarado na resposta. O termo passa a ser resolvido pelo catálogo de produtos do IBGE (`/api/v1/produtos`: sigla, nome e pesquisa) e o pedido vai pelos códigos, no caminho, que é o filtro que a fonte tem. "IPCA" não traz o IPCA-15 nem o IPCA-E; "PNAD" traz as Contínuas; "PIB" traz as contas nacionais, regionais e municipais. Termo sem produto correspondente vira "não encontrado", em vez do calendário inteiro.
+- **`ibge_calendario`: outra `quantidade` é outra consulta.** A chave do cache não a incluía, e o segundo pedido recebia a página do primeiro.
+
 ## [6.3.0] - 2026-12-16
 
 ### Added

@@ -251,6 +251,28 @@ export const TOOL_CASES: ToolCase[] = [
     },
   },
   {
+    id: "calendario-ipca-2024",
+    tool: "ibge_calendario",
+    args: { produto: "IPCA", de: "01/01/2024", ate: "31/12/2024" },
+    fontes: ["calendario"],
+    protege: "as 12 divulgações do IPCA em 2024, e só elas (até a 6.3.0 o filtro era ignorado e vinha o calendário inteiro)",
+    check: (s) => {
+      assert.equal(s.total, 12);
+      todos(s.eventos, (e: Json) => e.produto === "Índice Nacional de Preços ao Consumidor Amplo", "só o IPCA");
+    },
+  },
+  {
+    id: "calendario-abate-2025",
+    tool: "ibge_calendario",
+    args: { produto: "abate", de: "01/01/2025", ate: "31/12/2025" },
+    fontes: ["calendario"],
+    protege: "as divulgações do abate, cujos produtos o catálogo do IBGE não lista",
+    check: (s) => {
+      assert.ok(s.total >= 4, `pelo menos uma por trimestre, veio ${s.total}`);
+      todos(s.eventos, (e: Json) => /Abate de Animais/.test(e.produto), "só o abate");
+    },
+  },
+  {
     id: "cnae-6201501",
     tool: "ibge_cnae",
     args: { codigo: "6201-5/01" },

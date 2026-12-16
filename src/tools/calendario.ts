@@ -13,6 +13,11 @@ import {
 } from "../errors.js";
 import type { StructuredToolResult } from "../structured.js";
 import { provenienciaIbge } from "../provenance.js";
+import {
+  comProdutosDoCalendario,
+  produtosDoTermo,
+  type ProdutoIbge,
+} from "../calendario-produtos.js";
 
 // Types for calendar data — field names match the IBGE v3 /calendario API response.
 interface CalendarioItem {
@@ -113,23 +118,33 @@ export async function ibgeCalendario(input: CalendarioInput): Promise<Structured
         ate = toIbgeApiDate(parsed);
       }
 
+      // The source has no text filter here: it IGNORES `busca` and answers the whole calendar
+      // (measured 2026-12-16). What it filters by is the product id, in the path ("9171|9173").
+      const termo = input.produto?.trim();
+      let caminho = "";
+      if (termo) {
+        const catalogo = await cachedFetch<ProdutoIbge[]>(
+          IBGE_API.PRODUTOS,
+          cacheKey(IBGE_API.PRODUTOS),
+          CACHE_TTL.STATIC
+        );
+        const produtos = produtosDoTermo(comProdutosDoCalendario(catalogo), termo);
+        if (produtos.length === 0) {
+          return erroNaoEncontrado(formatProdutoDesconhecido(termo));
+        }
+        caminho = `/${produtos.map((p) => p.id).join("%7C")}`;
+      }
+
       const queryString = buildQueryString({
         de,
         ate,
-        busca: input.produto,
         tipo: tipoValue,
         page: input.pagina || 1,
         qtd: input.quantidade || 20,
       });
 
-      const url = `${IBGE_API.CALENDARIO}?${queryString}`;
-      const key = cacheKey("calendario", {
-        de: input.de,
-        ate: input.ate,
-        produto: input.produto,
-        tipo: input.tipo,
-        pagina: input.pagina,
-      });
+      const url = `${IBGE_API.CALENDARIO}${caminho}?${queryString}`;
+      const key = cacheKey(url);
 
       const data = await cachedFetch<CalendarioResponse>(url, key, CACHE_TTL.SHORT);
 
@@ -250,6 +265,14 @@ function formatCalendarioResponse(data: CalendarioResponse, input: CalendarioInp
   }
 
   return output;
+}
+
+function formatProdutoDesconhecido(termo: string): string {
+  return (
+    "## Calendário de Divulgações do IBGE\n\n" +
+    `Nenhum produto do IBGE corresponde a "${termo}".\n\n` +
+    "Use a sigla ou o nome da pesquisa (ex.: IPCA, INPC, PNAD, PIB, PMC, Censo), ou consulte sem o filtro de produto.\n"
+  );
 }
 
 function formatNoResults(_input: CalendarioInput): string {
