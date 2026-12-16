@@ -856,23 +856,17 @@ Behavior: read-only and idempotent — a live GET against the public IBGE Locali
     "ibge_calendario",
     {
       title: "Calendário de divulgações",
-      description: `Queries IBGE release and collection calendar.
+      description: `Queries the IBGE release calendar: what comes out next and what has already been published.
 
 Features:
-- List upcoming survey releases
+- List upcoming releases, the nearest first; past ones follow, the latest first
 - Filter by product (IPCA, PNAD, GDP, etc.)
 - Filter by period
-- Distinguish releases from field collections
-
-Event types:
-- **Release**: Publication of survey results
-- **Collection**: Field research period
 
 Examples:
 - Upcoming releases: (no parameters)
 - IPCA releases: produto="IPCA"
 - 2024 calendar: de="01/01/2024", ate="31/12/2024"
-- Field collections: tipo="coleta"
 
 Use a different tool when:
 - Already-published news and releases → ibge_noticias

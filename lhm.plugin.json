@@ -1,7 +1,7 @@
 {
   "identifier": "sidneybissoli-ibge-br-mcp",
   "name": "IBGE Brasil MCP",
-  "version": "6.3.3",
+  "version": "6.4.0",
   "description": "MCP server giving AI assistants live, sourced access to Brazilian public data — geography, census, economy and health — from the official IBGE APIs. Exact figures with provenance, not approximations.",
   "author": "Sidney da Silva Pereira Bissoli",
   "authorUrl": "https://github.com/SidneyBissoli",
@@ -318,7 +318,7 @@
         "readOnlyHint": true,
         "title": "Calendário de divulgações"
       },
-      "description": "Queries IBGE release and collection calendar.\n\nFeatures:\n- List upcoming survey releases\n- Filter by product (IPCA, PNAD, GDP, etc.)\n- Filter by period\n- Distinguish releases from field collections\n\nEvent types:\n- **Release**: Publication of survey results\n- **Collection**: Field research period\n\nExamples:\n- Upcoming releases: (no parameters)\n- IPCA releases: produto=\"IPCA\"\n- 2024 calendar: de=\"01/01/2024\", ate=\"31/12/2024\"\n- Field collections: tipo=\"coleta\"\n\nUse a different tool when:\n- Already-published news and releases → ibge_noticias\n\nBehavior: read-only and idempotent — a live GET against the public IBGE Calendário API. Returns a Markdown list.",
+      "description": "Queries the IBGE release calendar: what comes out next and what has already been published.\n\nFeatures:\n- List upcoming releases, the nearest first; past ones follow, the latest first\n- Filter by product (IPCA, PNAD, GDP, etc.)\n- Filter by period\n\nExamples:\n- Upcoming releases: (no parameters)\n- IPCA releases: produto=\"IPCA\"\n- 2024 calendar: de=\"01/01/2024\", ate=\"31/12/2024\"\n\nUse a different tool when:\n- Already-published news and releases → ibge_noticias\n\nBehavior: read-only and idempotent — a live GET against the public IBGE Calendário API. Returns a Markdown list.",
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -347,7 +347,7 @@
           },
           "tipo": {
             "default": "divulgacao",
-            "description": "Tipo de evento: 'divulgacao' (publicações), 'coleta' (pesquisas de campo), ou 'todos'",
+            "description": "Não é preciso informar: o calendário do IBGE só traz divulgações (a opção 'coleta' é mantida por compatibilidade e volta vazia)",
             "enum": [
               "divulgacao",
               "coleta",
@@ -371,7 +371,7 @@
             "type": "array"
           },
           "eventos": {
-            "description": "Lista de eventos do calendário (divulgações/coletas)",
+            "description": "Lista de divulgações do calendário",
             "items": {
               "additionalProperties": false,
               "properties": {
@@ -396,7 +396,7 @@
                   "type": "string"
                 },
                 "tipoId": {
-                  "description": "ID do tipo (1 = divulgação, 2 = coleta)",
+                  "description": "ID do tipo na fonte (ex.: 1 = indicadores, 5 = estudos e pesquisas, 6 = geociências)",
                   "type": "number"
                 },
                 "titulo": {
