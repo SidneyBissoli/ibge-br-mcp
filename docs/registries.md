@@ -40,7 +40,7 @@ ficha DIGITADA (alguém escreveu na interface, e apodrece em silêncio):
 | npm | `package.json` | Sim, a cada publish |
 | Glama | rastreia o repositório | Sim |
 | LobeHub | `lhm.plugin.json` | Sim, desde que o arquivo esteja certo |
-| Smithery | **digitada** na plataforma | **Não** |
+| Smithery | ficha congelada: virou diretório estático em 2026, sem conta nem edição | **Não** |
 | MseeP | **cópia** do README guardada por eles | **Não** |
 | awesome-mcp-servers | uma linha no README deles | Não — só por PR |
 
@@ -54,5 +54,5 @@ Duas armadilhas confirmadas na prática:
   `scripts/sync-version.mjs`, então o `npm version` o espelha.
 
 Depois de um release que mexa no README, nas descrições ou na superfície de
-ferramentas, reconferir Smithery e MseeP à mão — são as duas que nenhum
-automatismo alcança.
+ferramentas, reconferir o MseeP à mão — é a que nenhum automatismo alcança. A ficha
+da Smithery não se edita mais (só por contato com quem mantém o diretório).
